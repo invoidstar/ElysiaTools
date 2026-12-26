@@ -6,3 +6,4 @@ export function isFutureDeadline(event:DeadlineEvent,now?:number):boolean;
 export function hasUpcomingDeadline(rows:DeadlineRow[],now?:number):boolean;
 export function pickNextDeadline(rows:DeadlineRow[],now?:number):DeadlineRow|undefined;
 export function upcomingMainDeadlines(rows:DeadlineRow[],now?:number,limit?:number):DeadlineRow[];
+export function nextEntryAfterRegistration(rows:DeadlineRow[],current:DeadlineRow,now?:number):DeadlineRow|undefined;

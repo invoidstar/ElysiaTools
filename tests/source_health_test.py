@@ -312,5 +312,168 @@ class SourceHealthTest(unittest.TestCase):
         self.assertEqual(leads[0]["communityDateHint"], "2027-01-14")
 
 
+
+class DiscoveryTest(unittest.TestCase):
+    def setUp(self):
+        from datetime import date
+        self.today = date(2026, 12, 26)
+        self.discovery = load("discovery", "scripts/sync/discover_editions.py")
+        self.catalogue = [{"id":"demo", "acronym":"DEMO", "ccf":"A",
+                           "website":"https://example.org/series"}]
+        self.edition = {"conferenceId":"demo", "year":2027, "sourceId":"home",
+                        "verifiedAt":"2026-11-01", "website":"https://example.org/2027"}
+        self.paper = {"kind":"paper", "original":"2027-01-10"}
+        self.main = {"id":"main", "role":"primary", "events":[self.paper]}
+        self.row = {"year":2027, "link":"https://example.org/2027"}
+
+    def leads(self, rows, tracks=()):
+        records = [("conference/AI/demo.yml", {"title":"DEMO", "confs":rows})]
+        editions = [{**self.edition, "tracks":tracks}] if tracks else []
+        return self.discovery.find_leads(self.catalogue, editions, [], records, self.today, "a"*40)
+
+    def queue(self, tracks=(), reviews=None):
+        editions = [{**self.edition, "tracks":tracks}] if tracks else []
+        return self.discovery.weekly_review_queue(self.catalogue, editions, self.today, reviews or {"year":2027}, [
+            {"id":"page", "url":"https://example.org/verified"},
+        ])
+
+    def test_known_paper_does_not_hide_abstract_or_another_track(self):
+        row = {**self.row, "timeline":[
+            {"abstract_deadline":"2027-01-10", "deadline":"2027-01-18"}]}
+        workshop = {"id":"workshop", "role":"special",
+                    "events":[{**self.paper, "original":"2027-01-18"}]}
+        lead = self.leads([row], [self.main, workshop])[0]
+        self.assertEqual(lead["kind"], "check-cycle")
+        self.assertEqual([(x["kind"],x["date"]) for x in lead["hints"]],
+                         [("abstract","2027-01-10"),("paper","2027-01-18")])
+        # A real one-day zone offset in the same track should be silent.
+        explicit = {**self.row, "timeline":[{"comment":"Workshop", "deadline":"2027-01-17"}]}
+        self.assertFalse(self.leads([explicit], [self.main, workshop]))
+        self.assertTrue(self.leads([explicit], [self.main]))
+
+    def test_cycle_identity_and_dates_cannot_be_spliced_across_tracks(self):
+        first = {**self.main,"id":"cycle-1", "events":[
+            {"kind":"abstract","original":"2027-01-01"}, self.paper]}
+        second = {**self.main,"id":"cycle-2", "events":[
+            {"kind":"abstract","original":"2027-01-12"},
+            {"kind":"paper","original":"2027-01-21"}]}
+        mixed = {"abstract_deadline":"2027-01-01","deadline":"2027-01-21"}
+        self.assertTrue(self.leads([{**self.row,"timeline":[mixed]}],[first,second]))
+        tagged = {**self.row, "timeline":[{**mixed,"comment":"Round 2"}]}
+        hints = self.leads([tagged], [first,second])[0]["hints"]
+        self.assertEqual([(h["kind"],h["date"]) for h in hints],[("abstract","2027-01-01")])
+
+    def test_multiple_rows_and_links_preserved_in_earliest_first_order(self):
+        first = {**self.row, "timeline":[{"deadline":"2027-03-02","comment":"Round 2"}]}
+        early = {**self.row,"link":"https://example.org/early",
+                 "timeline":[{"abstract_deadline":"2026-12-25","deadline":"2027-01-01"},
+                             {"deadline":"2027-02-01"}]}
+        lead, = self.leads([first,early,first])
+        self.assertEqual(lead["candidateUrl"], early["link"])
+        self.assertEqual(lead["communityDateHint"], "2027-01-01")
+        self.assertEqual(lead["hintCount"], 3)
+        self.assertEqual([h["date"] for h in lead["hints"]],
+                         ["2027-01-01","2027-02-01","2027-03-02"])
+        self.assertEqual(lead["hints"][-1]["candidateUrl"], first["link"])
+        self.assertEqual(lead["hints"][-1]["label"], "Round 2")
+        self.assertEqual([lead], self.leads([early, first]))
+
+    def test_rolling_route_never_generates_a_fixed_deadline_request(self):
+        track = {**self.main, "mode":"rolling", "events":[], "pending":["No fixed date"]}
+        hint = {"deadline":"2027-01-31"}
+        self.assertFalse(self.queue([track]))
+        self.assertFalse(self.leads([{**self.row,"timeline":[hint]}], [track]))
+        workshop = {**hint,"comment":"Workshop"}
+        self.assertTrue(self.leads([{**self.row,"timeline":[workshop]}], [track]))
+
+    def test_community_registration_and_commitment_do_not_mask_each_other(self):
+        track = {**self.main, "events":[{"kind":"commitment","original":"2027-01-10"}]}
+        hint = {"deadline":"2027-01-10","comment":"ARR commitment"}
+        self.assertFalse(self.leads([{**self.row,"timeline":[hint]}], [track]))
+        registration = {**hint,"comment":"Paper registration"}
+        lead, = self.leads([{**self.row,"timeline":[registration]}], [track])
+        self.assertEqual(lead["hints"][0]["kind"],"abstract")
+
+    def test_expired_dates_do_not_reappear_as_undated_future_editions(self):
+        for expired in ["2026-12-25","2026-04-01","2028-01-03"]:
+            self.assertFalse(self.leads([{**self.row,"timeline":[{"deadline":expired}]}]))
+        pending, = self.leads([{**self.row,"timeline":[{"deadline":"TBD"}]}])
+        self.assertIsNone(pending["communityDateHint"])
+        self.assertFalse(self.leads([self.row],[self.main]))
+
+    def test_dated_hints_rank_by_date_then_grade_before_kind(self):
+        self.catalogue.extend([{"id":"b","acronym":"B","ccf":"B"},
+                               {"id":"c","acronym":"C","ccf":"C"}])
+        records = [("conference/AI/file.yml", {"title":title, "confs":[
+            {**self.row, "timeline":[{"deadline":day}]}]})
+            for title, day in [("B","2027-01-04"),("DEMO","2027-01-04"),("C","2027-01-02")]]
+        leads = self.discovery.find_leads(self.catalogue, [{**self.edition,"tracks":[self.main]}],
+                                         [], records, self.today,"a"*40)
+        self.assertEqual([x["conferenceId"] for x in leads],["c","demo","b"])
+
+    def test_queue_uses_registered_evidence_and_tracks_only_initial_deadlines(self):
+        event = {**self.paper, "sourceId":"page"}
+        main = {**self.main, "id":"main", "sourceId":"track", "events":[event,
+            {"kind":"revision","original":"2027-01-07"},
+            {"kind":"paper","original":"2026-12-25"},
+            {"kind":"supplement","original":"2027-01-05"},
+            {"kind":"commitment","original":"2027-01-06"}]}
+        secondary = {"id":"demo","role":"special","events":[
+            {"kind":"abstract","original":"2027-01-25"}]}
+        rows = self.queue([secondary,main])
+        self.assertEqual([x["eventKind"] for x in rows],["paper","abstract"])
+        self.assertEqual(rows[0]["sourceUrl"],"https://example.org/verified")
+        self.assertEqual(rows[1]["sourceId"], "home")
+        self.assertEqual(rows[1]["date"], "2027-01-25")
+
+    def test_queue_only_rechecks_unresolved_primary_submissions(self):
+        pending = {**self.main, "id":"winter", "events":[], "pending":["Winter papers"]}
+        stale = {**self.main, "events":[{**self.paper,"original":"2027-02-01"}]}
+        closed = {**self.main,"events":[{**self.paper,"original":"2026-11-01"}],
+                  "pending":["Camera-ready deadline"]}
+        tracks = [pending, stale, closed, {**pending, "role":"special"},
+                  {**pending, "mode":"rolling"},{**stale, "role":"special"}]
+        self.assertEqual([x["kind"] for x in self.queue(tracks)],["pending","stale"])
+        self.edition["meetingEnd"] = "2026-12-25"
+        self.assertFalse(self.queue(tracks))
+
+    def test_missing_grade_a_retries_after_a_month_and_stops_on_publication(self):
+        self.catalogue.append({"id":"b","acronym":"B","ccf":"B"})
+        gap = {"conferenceId":"demo","verifiedAt":"2026-11-26","sourceId":"page",
+               "reason":"当届待确认"}
+        reviews = {"year":2027,"checkedAt":"2026-12-26","gaps":[gap]}
+        row, = self.queue(reviews=reviews)
+        self.assertEqual((row["kind"],row["year"],row["reason"]),("unverified-a",2027,"当届待确认"))
+        self.assertEqual(row["sourceUrl"],"https://example.org/verified")
+        self.assertFalse(self.queue([{**self.main,"mode":"rolling"}],reviews))
+        gap["verifiedAt"] = "2026-12-25"
+        self.assertFalse(self.queue(reviews=reviews))
+
+    def test_offline_cli_writes_only_bounded_reports_even_for_failed_archive(self):
+        import json
+        from unittest.mock import patch
+        module = self.discovery
+        files = {}
+        data = {"conferences":[{"id":f"a{i}","acronym":f"A{i}","ccf":"A"}
+                               for i in range(module.MAX_REVIEWS + 4)],
+                "editions":[], "sources":[], "edition-reviews":{}}
+        def save(path, text, **_):
+            files[path.name] = text
+        with patch.object(module,"data",side_effect=data.__getitem__), \
+                patch.object(Path,"write_text",new=save), patch("builtins.print"), \
+                patch.object(module,"read_archive",side_effect=ValueError("broken")) as read:
+            module.main(["--official-only"])
+            read.assert_not_called()
+            first = json.loads(files["edition-candidates.json"])
+            self.assertEqual(first["communityStatus"],"not-requested")
+            self.assertEqual(len(first["officialReviewQueue"]),module.MAX_REVIEWS)
+            self.assertEqual(first["officialReviewCount"],module.MAX_REVIEWS+4)
+            self.assertIn("Weekly organizer review",files["edition-candidates.md"])
+            module.main(["broken.tar.gz","a"*40])
+            failed = json.loads(files["edition-candidates.json"])
+            self.assertEqual(failed["communityStatus"],"unavailable")
+            self.assertEqual(first["officialReviewQueue"],failed["officialReviewQueue"])
+            self.assertEqual(set(files),{"edition-candidates.json","edition-candidates.md"})
+
 if __name__=="__main__":
     unittest.main()

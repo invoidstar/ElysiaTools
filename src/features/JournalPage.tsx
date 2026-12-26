@@ -7,7 +7,7 @@ import { MetricCoverage, useMetricCoverage } from '../components/MetricCoverage'
 import { journalTierOptions, matchesJournalRankFilters, rankPreview, numericJif, compareJif, inJifRange } from '../lib/journalFilters.mjs';
 import type { AcademicState, Journal } from '../types';
 
-import { latestJournalRate, rateLabel } from '../components/JournalAcceptance';
+import { latestJournalRate, rateLabel, disclosureLabels, rateCount } from '../components/JournalAcceptance';
 import './journal.css';
 
 const metricNames = {cas:'中科院',xinrui:'新锐',jcr:'JCR',jif:'JIF'};
@@ -49,6 +49,7 @@ export function JournalPage({ journals, loading, error, retry, academic, toggleF
   const [indexed,setIndexed]=useState('');
   const [minJif,setMinJif]=useState('');
   const [maxJif,setMaxJif]=useState('');
+  const [period,setPeriod]=useState('');
   const [hasRate,setHasRate]=useState(false);
   const [sort,setSort]=useState('ccf');
   const [grade, setGrade] = useState('');
@@ -106,14 +107,14 @@ export function JournalPage({ journals, loading, error, retry, academic, toggleF
       (!oa || j.oa === oa) &&
       (!publisher || j.publisher === publisher) &&
       (!indexed || j.indexing?.includes(indexed)) &&
-      (!hasRate || latestJournalRate(j.id)) &&
+      (!hasRate || (latestJournalRate(j.id) && (!period || latestJournalRate(j.id)?.disclosure===period))) &&
       inJifRange(facets.jif.get(j.id) ?? null,minJif,maxJif) &&
       matchesJournalRankFilters(j,indicator,dataStatus,tier,subject)
-    ), [rankedJournals,searchIndex,searchQuery,grade,field,oa,publisher,indicator,tier,dataStatus,indexed,hasRate,facets,minJif,maxJif,subject]);
+    ), [rankedJournals,searchIndex,searchQuery,grade,field,oa,publisher,indicator,tier,dataStatus,indexed,hasRate,period,facets,minJif,maxJif,subject]);
 
   function reset() {
     setKeyword(''); setGrade(''); setField(''); setOa(''); setPublisher(''); setIndicator('');
-    setTier(''); setDataStatus(''); setIndexed(''); setHasRate(false); setSubject('');
+    setTier(''); setDataStatus(''); setIndexed(''); setHasRate(false); setPeriod(''); setSubject('');
     setSort('ccf'); setMinJif(''); setMaxJif(''); setLimit(18);
   }
   const setFilter = (setter: (value: string) => void, value: string) => { setter(value); setLimit(18); };
@@ -198,7 +199,12 @@ export function JournalPage({ journals, loading, error, retry, academic, toggleF
         {(minJif||maxJif)&&<p className="filter-footnote" role="status">
           {minJif && maxJif && Number(minJif)>Number(maxJif) ? '最低值超过最高值，请调整范围。':'含上下限。只筛选具有明确数值的记录。'}
         </p>}
-        <label className="history-check"><input type="checkbox" checked={hasRate} onChange={e=>{setHasRate(e.target.checked);setLimit(18);}}/>仅显示有官方录用率的期刊</label>
+        <label className="history-check"><input type="checkbox" checked={hasRate} onChange={e=>{setHasRate(e.target.checked);setPeriod('');setLimit(18);}}/>仅显示有官方录用率的期刊（{rateCount} 本）</label>
+        {hasRate && <select className="select-input" aria-label="录用率统计口径" value={period}
+          onChange={e=>{setPeriod(e.target.value);setLimit(18);}}>
+          <option value="">全部披露口径</option>
+          {Object.entries(disclosureLabels).map(([k,label])=><option key={k} value={k}>{label}</option>)}
+        </select>}
         <details className="journal-advanced">
           <summary>收录数据库、出版商和开放获取</summary>
           <label className="filter-label" htmlFor="jour-indexed">收录数据库</label>

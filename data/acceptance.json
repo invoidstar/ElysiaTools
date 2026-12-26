@@ -11664,5 +11664,61 @@
     "sourceId": "hist-neurips-2026-official-fact-sheet",
     "note": "NeurIPS 2026 final fact sheet, page 2. The organizer reports 7,899 accepted out of 30,709. This supersedes the earlier RIKEN AIP report of 7,900 (hist-neurips-2026-institution).",
     "provenance": "official-verified"
+  },
+  {
+    "conferenceId": "siggraph",
+    "year": 2024,
+    "track": "Technical Papers · Journal + Conference",
+    "submissions": 844,
+    "accepted": 252,
+    "rate": 29.86,
+    "sourceId": "hist-siggraph-2024-publisher",
+    "provenance": "publisher-verified",
+    "note": "ACM TOG 卷首前言的公开副本。118 篇期刊论文与 134 篇会议论文，按两轨合计统计。"
+  },
+  {
+    "conferenceId": "vr",
+    "year": 2025,
+    "track": "TVCG 专刊入选 · 非全会",
+    "submissions": 785,
+    "accepted": 136,
+    "rate": 17.32,
+    "sourceId": "hist-vr-2025-publisher",
+    "provenance": "publisher-verified",
+    "note": "统一投稿池中入选 TVCG 专刊的比例，不含仅进入会议论文集的论文。",
+    "scopeLabel": "TVCG 专刊入选率"
+  },
+  {
+    "conferenceId": "ubicomp",
+    "year": 2016,
+    "track": "UbiComp 2016 · Papers",
+    "submissions": 389,
+    "accepted": 101,
+    "rate": 25.96,
+    "sourceId": "hist-ubicomp-2016-publisher",
+    "provenance": "publisher-verified",
+    "note": "ACM 论文页面的会议录用统计，属期刊制之前的历史数据，不能用作 IMWUT 的录用率。"
+  },
+  {
+    "conferenceId": "acm-sigops-atc-usenix-atc",
+    "year": 2024,
+    "track": "USENIX ATC · 全部论文轨道",
+    "submissions": 488,
+    "accepted": 77,
+    "rate": 15.78,
+    "sourceId": "hist-acm-sigops-atc-usenix-atc-2024-official",
+    "provenance": "official-verified",
+    "note": "包括短文与部署系统论文，分母包含直接拒稿。"
+  },
+  {
+    "conferenceId": "acm-sigops-atc-usenix-atc",
+    "year": 2025,
+    "track": "USENIX ATC · 全部论文轨道",
+    "submissions": 634,
+    "accepted": 100,
+    "rate": 15.77,
+    "sourceId": "hist-acm-sigops-atc-usenix-atc-2025-official",
+    "provenance": "official-verified",
+    "note": "按原 USENIX ATC 全轨道统计，包含短文与部署系统论文。"
   }
 ]

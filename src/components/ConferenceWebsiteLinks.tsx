@@ -14,7 +14,7 @@ export function ConferenceWebsiteLinks({conference,edition,site}:Props){
     <div className="link-stack">
       {generic
         ? <a className="source-link" href={generic} target="_blank" rel="noopener noreferrer">
-            <Globe2 size={15}/> {curated?'会议官网':'最近已收录届次网站'}
+            <Globe2 size={15}/> {curated?'会议官网或主办方资料':'最近已收录届次网站'}
             {latest&&!curated?' · '+latest.year:''} <ExternalLink size={13}/>
           </a>
         : <span className="muted small-text">尚无经来源记录的会议官网。</span>}
@@ -22,11 +22,11 @@ export function ConferenceWebsiteLinks({conference,edition,site}:Props){
     </div>
     {years.length>0&&<>
       <div className="conference-sites-subheading"><History size={14}/>
-        已收录的年度官网 · {years.length} 届
+        已收录的各届资料 · {years.length} 届
       </div>
       <div className="conference-sites-years">
         {years.map(site=><a key={site.year} href={site.url} target="_blank" rel="noopener noreferrer"
-          title={site.source==='ccfddl'?'CCFDDL 社区整理的年度会议网址':'人工核验的当届会议官网'}
+          title={site.source==='ccfddl'?'CCFDDL 社区整理的年度会议网址':'当届官方资料或主办方入口'}
           className={'conference-sites-year '+(site.source==='curated-edition'?'verified':'community')}>
           {site.year} <ExternalLink size={12}/>
         </a>)}

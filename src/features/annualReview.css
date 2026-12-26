@@ -1,0 +1,49 @@
+.annual-review {
+  display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px 24px;
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  padding:15px 20px;margin-bottom:12px;box-shadow:var(--shadow)
+}
+.review-title {display:grid;gap:8px;font-size:15px}
+.review-title a,.submission-tools button {
+  display:inline-flex;align-items:center;gap:5px;color:var(--primary-dark);font-size:12px
+}
+.review-choices {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.review-choices button {
+  border-radius:10px;display:grid;justify-items:center;gap:5px;color:var(--text);
+  background:var(--surface-soft);font-size:12px;padding:10px 0;line-height:1.25
+}
+.review-choices b {font-size:21px;font-variant-numeric:tabular-nums}
+.review-choices button:hover,.review-choices [aria-pressed=true],
+.submission-tools button:hover:enabled,.submission-tools [aria-pressed=true] {
+  background:var(--primary-soft);color:var(--primary-dark);box-shadow:inset 0 0 0 1px var(--primary)
+}
+.review-note,.review-reason {font-size:12px;color:var(--muted);line-height:1.6}
+.review-note {grid-column:2}
+.review-reason {display:block;white-space:normal;max-width:290px;overflow-wrap:anywhere;margin-top:5px}
+.submission-tools {display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 10px}
+.submission-tools button {border-radius:8px;border:1px solid var(--line);padding:8px 10px;background:var(--surface)}
+.submission-tools .export-submissions {margin-left:auto}
+@media (max-width:850px) {
+  .annual-review {display:flex;flex-direction:column;align-items:stretch;padding:12px}
+  .review-title {display:flex;justify-content:space-between;align-items:center}
+  .review-choices {gap:4px}
+  .review-choices button {font-size:11px}
+  .submission-tools>span {display:none}
+}
+@media (max-width:540px) {
+  .review-choices {grid-template-columns:repeat(4,minmax(0,1fr))}
+  .review-choices button:first-child {grid-column:1/-1;display:flex;justify-content:center;align-items:center;padding:5px}
+  .review-reason {max-width:100%;text-align:left}
+  .submission-tools {gap:5px}
+  .submission-tools button {padding:7px;font-size:11px}
+  .review-choices b {font-size:17px}
+}
+
+.conference-page .deadline-cell .deadline-sub {white-space:normal;line-height:1.5}
+@media (max-width:540px) {
+  .conference-page .page-intro {margin-bottom:16px}
+  .conference-page .page-intro>p {display:none}
+  .conference-page .page-intro h1 {margin-bottom:0}
+  .conference-page .submission-tools .export-submissions {padding:7px 5px}
+  .conference-page .review-note {font-size:11px}
+}

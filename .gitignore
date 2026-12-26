@@ -21,3 +21,7 @@ public/data/journal-universe.json
 public/data/journal-coverage.json
 
 public/data/journal-diagnostics.json
+
+# Generated from the reviewed conference catalogue
+public/data/conference-review.json
+public/data/ccf-a-review.csv

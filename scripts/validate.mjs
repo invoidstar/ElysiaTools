@@ -70,6 +70,8 @@ for (const row of journalRates) {
   check(journalIds.has(row.journalId) || /^journal-[0-9a-f]{18}$/.test(row.journalId), 'invalid journal identity');
   check(row.source?.trim() && row.url?.startsWith('https://') && row.scope?.trim() && yyyyMmDd(row.verifiedAt), 'missing journal acceptance evidence');
   check(row.year===null || (Number.isInteger(row.year) && row.year>=1900 && row.year<=Number(row.verifiedAt.slice(0,4))), 'invalid journal acceptance year');
+  check(['annual','typical','snapshot'].includes(row.disclosure) && (row.disclosure==='annual')===(row.year!==null),
+    'journal disclosure period mismatch: '+row.journalId);
   check(Number.isFinite(row.rate) && row.rate>=0 && row.rate<=100, 'invalid journal acceptance rate');
 }
 unique(editions.map(e => e.id), 'edition');
@@ -93,14 +95,22 @@ for (const e of editions) {
   tracks += e.tracks.length;
   for (const t of e.tracks) {
     check(['primary','special'].includes(t.role),'track requires explicit primary or special role: '+e.id+'/'+t.id);
-    if(t.registrationRequired) check(t.events.some(ev=>ev.kind==='abstract'),'missing mandatory abstract date: '+e.id+'/'+t.id);
+    const key=e.id+'/'+t.id;
+    check(t.mode==null || (t.mode==='rolling' && !t.events.some(ev=>['paper','abstract'].includes(ev.kind)) && t.pending.length),
+      'rolling track needs a policy and cannot contain a fixed submission: '+key);
+    if(t.registrationRequired) {
+      const registration=t.events.find(ev=>ev.kind==='abstract');
+      const paper=t.events.find(ev=>ev.kind==='paper');
+      check(registration && (!paper || (registration.utc && paper.utc ? registration.utc<=paper.utc :
+        registration.original.slice(0,10)<=paper.original.slice(0,10))), 'invalid registration sequence: '+key);
+    }
     check(t.id && t.name && Array.isArray(t.pending) && Array.isArray(t.events), 'bad track: ' + t.id);
     check(t.events.length || t.pending.some(v => v.trim()), 'empty track needs a pending item: ' + e.id + '/' + t.id);
     if (t.sourceId) source(t.sourceId, t.id);
     unique(t.events.map(ev => ev.id), 'events in ' + e.id + '/' + t.id);
     for (const event of t.events) {
       events++;
-      check(event.id && event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision','finalization'].includes(event.kind), 'bad event: ' + event.id);
+      check(event.id && event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision','finalization','preparation','payment'].includes(event.kind), 'bad event: ' + event.id);
       check(['minute','date'].includes(event.precision), 'missing precision: ' + event.id);
       const context = e.id + '/' + t.id + '/' + event.id;
       if (event.timezone != null) {

@@ -17,13 +17,17 @@ The initial CCF facts were curated from the formal directory with reference to a
 - **data/editions.json:** annual Conference Edition with meeting dates and location. It contains separately identified Submission Track and Deadline Event objects.
 - **data/journals.json:** Journal with stable ID, verified identifiers, publisher, OA state, grade and per-system Journal Indicator records if available.
 - **data/acceptance.json:** source-backed historical acceptance data with year, track, submissions, accepted and rate (when officially published).
-- **data/journal-acceptance.json** stores publisher-confirmed rates, year (null for a typical value), reporting scope, URL and verification date. Keep these separate from ratings and publication counts.
+- **data/journal-acceptance.json** stores publisher-confirmed rates, year (null for an editorial estimate or undated snapshot), disclosure type (annual, typical or snapshot), reporting scope, URL and verification date. Keep these separate from ratings and publication counts.
 - **data/ccf-coverage.json:** formal edition and row-count contract (386 conference rows / 295 journal rows / 10 subjects).
 - **data/sources.json:** Source Record with stable ID, link, type, owner, verification date and notes.
 
 No entity should use its free-text name alone as a join key.
 
 Each track declares its role (primary or special). Keep rolling deadlines in separate submission cycles so a previous abstract cutoff cannot block the following month. Set registrationRequired only when required by the official call. The entry filter excludes tracks with an elapsed recorded abstract or enrollment date, including optional ones. This conservative filter does not guarantee eligibility.
+
+The target year and unresolved CCF A entries are stored in **data/edition-reviews.json**. Keep exactly one edition or documented gap per A conference. As a new year is prepared, preserve all existing edition records. Remove a gap once there is evidence for the edition. Update checkedAt after reviewing changes. The build regenerates the JSON report and CCF A CSV. Run npm run review to regenerate locally. Evidence counts include closed submissions. Statistics on restricted subsets must carry their scope into list labels and details.
+
+Use mode rolling only for a primary call with no fixed deadline. Represent monthly and multi-round calls as distinct tracks. A missing time or an ambiguous zone cannot generate a precise UTC event. Preparation, fee payment, revisions, ARR commitments and final copies never qualify as initial submissions. For registrations recorded as mandatory, check the preceding abstract and paper dates together.
 
 ## 3. Deadline representation
 

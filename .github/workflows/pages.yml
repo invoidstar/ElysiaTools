@@ -34,7 +34,7 @@ jobs:
       - name: Verify offline journal audit utility
         run: python3 -m py_compile scripts/sync/audit_metric_csv.py
       - name: Source monitor state-machine regression tests
-        run: python3 -m unittest discover -s tests -p 'source_health_test.py'
+        run: python3 -m unittest discover -s tests -p '*_test.py'
       - name: Run data tests
         run: npm test
       - name: Download pinned journal data sources

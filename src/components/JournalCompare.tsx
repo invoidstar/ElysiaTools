@@ -42,7 +42,7 @@ export function JournalCompare({ journals, academic, onClose, toggleCompare }: P
       ['CAS 2025 historical division', ...selected.map(j=>indicator(j,'cas'))],
       ['Independent XinRui 2026 division', ...selected.map(j=>indicator(j,'xinrui'))],
       ['Acceptance rate (%)', ...rates.map(r=>String(r?.rate ?? ''))],
-      ['Acceptance period', ...rates.map(r=>r ? String(r.year ?? 'Typical, approximate, year unspecified') : '')],
+      ['Acceptance period', ...rates.map(r=>r ? String(r.year ?? (r.disclosure==='snapshot' ? 'Publisher snapshot, year unspecified' : 'Typical, approximate, year unspecified')) : '')],
       ['Acceptance scope', ...rates.map(r=>r?.scope ?? '')],
       ['Acceptance source URL', ...rates.map(r=>r?.url ?? '')],
       ['Acceptance verified', ...rates.map(r=>r?.verifiedAt ?? '')],

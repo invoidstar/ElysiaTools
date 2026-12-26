@@ -107,3 +107,15 @@ test('acceptance data is independently dated, explicitly scoped and deduplicated
     if(r.year===null) assert.match(r.scope,/典型|未注明/);
   }
 });
+
+test('journal yearly figures, editorial estimates and undated metric snapshots remain separate',()=>{
+  const rates=JSON.parse(readFileSync(new URL('../data/journal-acceptance.json',import.meta.url),'utf8'));
+  assert.ok(new Set(rates.map(r=>r.journalId)).size>=22);
+  for(const r of rates){
+    assert.ok(['annual','snapshot','typical'].includes(r.disclosure));
+    assert.equal(r.disclosure==='annual',Number.isInteger(r.year));
+  }
+  assert.ok(rates.some(r=>r.journalId==='ral' && r.disclosure==='annual'));
+  assert.ok(rates.some(r=>r.journalId==='tasae' && r.disclosure==='typical'));
+  assert.ok(rates.some(r=>r.journalId==='iet-cvi' && r.disclosure==='snapshot'));
+});
