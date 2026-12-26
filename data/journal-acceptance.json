@@ -6,7 +6,8 @@
     "scope": "当年发出的录用决定数占全部决定数的比例。",
     "source": "IEEE RAS · RA-L FAQ",
     "url": "https://www.ieee-ras.org/publications/ra-l/faq/",
-    "verifiedAt": "2026-12-26"
+    "verifiedAt": "2026-12-26",
+    "disclosure": "annual"
   },
   {
     "journalId": "ral",
@@ -15,7 +16,8 @@
     "scope": "当年发出的录用决定数占全部决定数的比例。",
     "source": "IEEE RAS · RA-L FAQ",
     "url": "https://www.ieee-ras.org/publications/ra-l/faq/",
-    "verifiedAt": "2026-12-26"
+    "verifiedAt": "2026-12-26",
+    "disclosure": "annual"
   },
   {
     "journalId": "tro",
@@ -24,7 +26,8 @@
     "scope": "录用决定数占全部决定数的典型比例。编辑部未注明统计年份，仅供参考。",
     "source": "IEEE RAS · T-RO FAQ",
     "url": "https://www.ieee-ras.org/publications/t-ro/t-ro-faq/",
-    "verifiedAt": "2026-12-26"
+    "verifiedAt": "2026-12-26",
+    "disclosure": "typical"
   },
   {
     "journalId": "jslhr",
@@ -33,6 +36,197 @@
     "scope": "出版方公布的年度录用率，未在该页列出分子和分母。",
     "source": "ASHA · About JSLHR",
     "url": "https://pubs.asha.org/jslhr/aboutjslhr",
-    "verifiedAt": "2026-12-26"
+    "verifiedAt": "2026-12-26",
+    "disclosure": "annual"
+  },
+  {
+    "journalId": "tasae",
+    "year": null,
+    "rate": 25,
+    "scope": "IEEE RAS 在 2026 年介绍页给出的约数，未注明独立统计年度。",
+    "source": "IEEE RAS · T-ASE",
+    "url": "https://www.ieee-ras.org/publications/t-ase/",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "typical"
+  },
+  {
+    "journalId": "computational-intelligence",
+    "year": null,
+    "rate": 4,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/14678640",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "expert-systems",
+    "year": null,
+    "rate": 3,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/14680394",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-signal-processing",
+    "year": null,
+    "rate": 35,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/17519683",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-cvi",
+    "year": null,
+    "rate": 13,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/17519640",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "ijis",
+    "year": null,
+    "rate": 14,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/1098111x",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "jasist",
+    "year": null,
+    "rate": 6,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://acsjournals.onlinelibrary.wiley.com/journal/23301643",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "cgf",
+    "year": null,
+    "rate": 16,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/14678659",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-ipr",
+    "year": null,
+    "rate": 33,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/17519667",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-intelligent-transport-systems",
+    "year": null,
+    "rate": 39,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/17519578",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-communications",
+    "year": null,
+    "rate": 32,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/17518636",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "networks",
+    "year": null,
+    "rate": 5,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/10970037",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iet-information-security",
+    "year": null,
+    "rate": 32,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/17518717",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "scn",
+    "year": null,
+    "rate": 15,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/2037",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "iets",
+    "year": null,
+    "rate": 26,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://ietresearch.onlinelibrary.wiley.com/journal/ietsfw",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "journal-of-software-evolution-and-process",
+    "year": null,
+    "rate": 12,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/20477481",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "spe",
+    "year": null,
+    "rate": 8,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/1097024x",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "stvr",
+    "year": null,
+    "rate": 4,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/10991689",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
+  },
+  {
+    "journalId": "concurrency-and-computation-practice-and-experience",
+    "year": null,
+    "rate": 10,
+    "scope": "出版方按最终决定日期统计，分母为同期收到最终决定的稿件。指标页未注明统计年度。",
+    "source": "Wiley · Journal Metrics",
+    "url": "https://onlinelibrary.wiley.com/journal/15320634",
+    "verifiedAt": "2026-12-26",
+    "disclosure": "snapshot"
   }
 ]

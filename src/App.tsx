@@ -2,7 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { ArrowRight, CalendarDays, Check, Github, Globe2, LibraryBig, Menu, Moon, Search, Sparkles, Star, Sun, Wrench, X } from 'lucide-react';
 import { HomePage } from './features/HomePage';
 import { ConferencePage } from './features/ConferencePage';
-import { emptyConferenceFilters, stateLabels, type State, type ConferenceFilters } from './lib/conferenceView';
+import { reviewLabels, type ReviewKey } from './lib/annualReview.mjs';
+import { reviewYear, emptyConferenceFilters, stateLabels, type State, type ConferenceFilters } from './lib/conferenceView';
 import { AcademicPage } from './features/AcademicPage';
 import { ToolsPage } from './features/ToolsPage';
 import { calendarICS } from './lib/ics';
@@ -58,7 +59,8 @@ export default function App() {
   const [toast, setToast] = useState('');
 
   const activePage = route.split('/')[0] || 'home';
-  const detailId = route.split('/')[1];
+  const [,detailId,third,fourth] = route.split('/');
+  const explicitYear = /^\d{4}$/.test(third||'') ? Number(third) : undefined;
 
   useEffect(() => {
     const listener = () => { setRoute(initialRoute()); setMobileMenu(false); };
@@ -144,14 +146,14 @@ export default function App() {
   function saveFilter() {
     const f = confFilters;
     if(academic.savedFilters.length>=20){setToast('已保存 20 组条件，请先删除不再使用的筛选');return;}
-    const label = [f.keyword || '会议', f.grade ? 'CCF ' + f.grade : '', f.field, f.status==='entry'?'排除已过摘要的轮次':f.status==='recorded' ? '有年度资料' : stateLabels[f.status as State],f.track==='primary'?'主会':f.track==='special'?'专项':'',f.scope==='next'?'最近节点':'',f.historyOnly?'有录用统计':'',f.from,f.to].filter(Boolean).join(' · ').slice(0, 60);
+    const label = [f.keyword || '会议', f.review ? reviewYear+' '+reviewLabels[f.review as ReviewKey] : '', f.grade ? 'CCF ' + f.grade : '', f.field, f.status==='entry'?'排除已过摘要的轮次':f.status==='recorded' ? '有年度资料' : stateLabels[f.status as State],f.track==='primary'?'主会':f.track==='special'?'专项':'',f.scope==='next'?'最近节点':'',f.historyOnly?'有录用统计':'',f.from,f.to].filter(Boolean).join(' · ').slice(0, 60);
     setAcademic(prev => ({ ...prev, savedFilters: [...prev.savedFilters, { ...f,id: String(Date.now()), label }] }));
     setToast('已保存当前会议筛选');
   }
   function restoreFilter(id: string) {
     const filter = academic.savedFilters.find(f => f.id === id);
     if (!filter) return;
-    setConfFilters({ ...emptyConferenceFilters, keyword: filter.keyword, grade: filter.grade, field: filter.field, status: filter.status || '', from: filter.from || '', to: filter.to || '',historyOnly:!!filter.historyOnly,track:filter.track||'',scope:filter.scope||'next' });
+    setConfFilters({ ...emptyConferenceFilters, keyword: filter.keyword, grade: filter.grade, field: filter.field, status: filter.status || '', from: filter.from || '', to: filter.to || '',review:filter.review||'',historyOnly:!!filter.historyOnly,track:filter.track||'',scope:filter.scope||'next' });
     navigate('conference');
   }
   function exportCalendar() {
@@ -207,7 +209,7 @@ export default function App() {
       {!menu.some(item=>item.id===activePage) && <section className="unknown-route"><Search size={30}/><h2>暂未找到该页面</h2><button className="primary-button" onClick={()=>navigate('home')}>返回首页 <ArrowRight size={16}/></button></section>}
       </Suspense>
     </main>
-    <footer className="site-footer"><div className="footer-inner"><div className="footer-identity"><span className="footer-mark">E.</span><div><strong>ElysiaTools</strong><small>Research, Made Easier.</small></div></div><div className="footer-links"><button onClick={()=>navigate('conference')}>Conferences</button><button onClick={()=>navigate('journal')}>Journals</button><button onClick={()=>navigate('academic')}>My Academic</button><a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener noreferrer">CCF Source</a><a href="https://github.com/invoidstar/ElysiaTools" target="_blank" rel="noopener noreferrer">GitHub</a></div><div className="footer-bottom"><span>© 2026 ElysiaTools · Open source, built for research.</span><span><Check size={14}/> GitHub Pages · Static &amp; Privacy-first</span></div></div></footer>
+    <footer className="site-footer"><div className="footer-inner"><div className="footer-identity"><span className="footer-mark">E.</span><div><strong>ElysiaTools</strong><small>Research, Made Easier.</small></div></div><div className="footer-links"><button onClick={()=>navigate('conference')}>Conferences</button><button onClick={()=>navigate('journal')}>Journals</button><button onClick={()=>navigate('academic')}>My Academic</button><a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener noreferrer">CCF Source</a><a href="https://github.com/invoidstar/ElysiaTools" target="_blank" rel="noopener noreferrer">GitHub</a></div><div className="footer-bottom"><span>© 2026 ElysiaTools · v2.0.0</span><span><Check size={14}/> GitHub Pages · Static &amp; Privacy-first</span></div></div></footer>
     {backup && <div className="drawer-backdrop"><section className="import-preview" role="dialog" aria-modal="true" aria-label="确认导入">
       <h2>导入科研备份</h2>
       <p>备份含 {backup.conferences.length} 场会议、{backup.journals.length} 本期刊、{backup.compare.length} 本对比和 {backup.savedFilters.length} 组筛选。</p>
@@ -217,7 +219,7 @@ export default function App() {
         <button className="primary-button" onClick={()=>{setAcademic(prev=>mergeAcademic(prev,backup));setBackup(null);setToast('已合并备份');}}>合并备份</button></div>
     </section></div>}
     <Suspense fallback={null}>
-    {((activePage === 'conference' || activePage === 'journal') && detailId) && <DetailDrawer key={route} initialTrack={route.split('/')[2]} journalRecord={activePage==='journal'?journalList.find(j=>j.id===detailId):undefined} kind={activePage} id={detailId} onClose={()=>navigate(activePage)} academic={academic} toggleFavorite={toggleFavorite} toggleCompare={toggleCompare} zone={zone} now={now}/>}
+    {((activePage === 'conference' || activePage === 'journal') && detailId) && <DetailDrawer key={route} initialYear={explicitYear} initialTrack={explicitYear ? fourth : third} journalRecord={activePage==='journal'?journalList.find(j=>j.id===detailId):undefined} kind={activePage} id={detailId} onClose={()=>navigate(activePage)} academic={academic} toggleFavorite={toggleFavorite} toggleCompare={toggleCompare} zone={zone} now={now}/>}
     {compareOpen && <JournalCompare journals={journalList} academic={academic} toggleCompare={toggleCompare} onClose={()=>setCompareOpen(false)}/>}
     </Suspense>
     {toast && <div className="toast" role="status"><Check size={17}/>{toast}</div>}

@@ -116,3 +116,88 @@ test('rolling submission windows separate registered authors from future entry p
   assert.equal(find(results({track:'primary'}),'icdcs').row.event.precision,'date');
   assert.equal(find(results({track:'primary'}),'sig-metrics').row.track.id,'cycle-3');
 });
+
+test('annual CCF A review partitions the catalogue and separates undated or rolling calls',async()=>{
+  const {reviewYear,annualCounts}=await load('conferenceView');
+  const grouped=['dated','rolling','pending','tracking'].flatMap(review=>{
+    const subset=results({review});
+    assert.equal(subset.length,annualCounts[review]);
+    return subset;
+  });
+  const ids=conferences.filter(c=>c.ccf==='A').map(c=>c.id).sort();
+  assert.deepEqual(grouped.map(r=>r.conf.id).sort(),ids);
+  assert.equal(annualCounts.all,ids.length);
+  assert.equal(results({review:'all',historyOnly:true}).length,ids.length);
+  for(const item of grouped) {
+    assert.equal(item.conf.ccf,'A');
+    if(item.edition)assert.equal(item.edition.year,reviewYear);
+    else assert.ok(item.gap?.reason);
+  }
+  for(const r of results({review:'dated'}))
+    assert.ok(r.events.some(e=>isSubmissionEvent(e.event) && isPrimaryTrack(e.track)));
+  for(const r of results({review:'rolling'})) {
+    assert.equal(r.state,'rolling');
+    assert.equal(r.row,undefined);
+  }
+  assert.ok(!results({review:'all',grade:'B'}).length);
+});
+
+test('annual status measures evidence even when a meeting has only revisions or a special call', async()=>{
+  const {reviewStatus}=await import('../src/lib/annualReview.mjs');
+  const track=(role,kind,mode)=>({role,mode,events:kind?[{kind}]:[]});
+  assert.equal(reviewStatus(), 'tracking');
+  assert.equal(reviewStatus({tracks:[track('special','paper'),track('primary','revision')]}),'pending');
+  assert.equal(reviewStatus({tracks:[track('primary',null,'rolling')]}),'rolling');
+  assert.equal(reviewStatus({tracks:[track('primary','abstract'),track('primary')]}),'dated');
+  assert.equal(find(results({review:'dated',track:'primary'}),'sigmod').state,'closed');
+  assert.ok(!find(results({review:'dated',status:'entry',track:'primary'}),'sigmod'));
+});
+
+test('initial submission presets and ICS respect the calendar window and registration', async()=>{
+  const {upcomingWindow,submissionExport}=await load('conferenceView');
+  assert.equal(upcomingWindow('2028-02-01',30).to,'2028-03-01');
+  assert.equal(upcomingWindow('2026-12-26',30).to,'2027-01-24');
+  const period=upcomingWindow('2026-12-26',30);
+  const rows=results({review:'all',...period});
+  const exported=submissionExport(rows,now);
+  assert.equal(find(results(),'vldb').nextEntry.track.id,'research-2027-02');
+  assert.ok(!exported.some(r=>r.conference.id==='vldb' && r.track.id==='research-2027-01'));
+  for(const r of exported){
+    const day=eventDay(r.event,'Asia/Shanghai');
+    assert.ok(day>=period.from && day<=period.to);
+    assert.ok(isFutureDeadline(r.event,now) && isPrimaryTrack(r.track) && isSubmissionEvent(r.event));
+  }
+  const ics=calendarICS(exported,false);
+  assert.equal(ics.match(/BEGIN:VEVENT/g).length,exported.length);
+  assert.ok(ics.includes('ICML 2027') && !ics.includes('OpenReview'));
+  const events=editionRows(getEditions('icml').find(e=>e.year===2027)).filter(r=>isPrimaryTrack(r.track));
+  assert.equal(events.filter(r=>r.event.kind==='preparation').length,2);
+  assert.ok(events.some(r=>r.event.kind==='payment' && !r.event.utc && r.event.original==='2027-01-28'));
+  assert.equal(submissionExport([{events}],now).length,2);
+});
+
+test('review filters survive a backup, unknown presets cannot hide the catalogue',()=>{
+  const backup=normalizeAcademic({savedFilters:[
+    {id:'1',label:'A',review:'rolling',grade:'A',status:'rolling'},
+    {id:'2',label:'B',review:'bogus'}]});
+  const saved=parseAcademic(exportAcademic(backup)).savedFilters;
+  assert.equal(saved[0].review,'rolling');
+  assert.equal(saved[0].status,'rolling');
+  assert.equal(saved[1].review,'');
+});
+
+test('overlapping calls stay searchable across years without changing annual review counts',()=>{
+  const sigmod=find(results({track:'primary',status:'entry'}),'sigmod');
+  assert.equal(sigmod.edition.year,2028);
+  assert.equal(sigmod.row.event.utc,'2027-01-11T11:59:00.000Z');
+  assert.equal(sigmod.row.track.registrationRequired,true);
+  const demo=find(results({track:'special'}),'sigmod');
+  assert.equal(demo.edition.year,2027);
+  const multi=find(results({from:'2027-01-01',to:'2027-02-28'}),'sigmod');
+  assert.ok(multi.events.some(e=>e.edition.year===2027 && e.event.kind==='revision'));
+  assert.ok(multi.events.some(e=>e.edition.year===2028 && e.event.kind==='paper'));
+  const locked=find(results({review:'all'}),'sigmod');
+  assert.ok(locked.events.every(e=>e.edition.year===2027));
+  assert.equal(find(results({track:'primary'}),'pods').row.event.original,'2027-05-26T23:59');
+  assert.equal(new Set(multi.events.map(e=>[e.edition.id,e.track.id,e.event.id].join('/'))).size,multi.events.length);
+});

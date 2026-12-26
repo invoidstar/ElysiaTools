@@ -1,6 +1,6 @@
 # ElysiaTools
 
-**V1.9.0 · Conference coverage and journal acceptance updates · 2026-12-26**
+**V2.0.0 · Annual conference review and submission planning · 2026-12-26**
 
 **Research, Made Easier.** — 学术会议、期刊分区和个人科研工作台。
 
@@ -13,12 +13,26 @@ ElysiaTools uses React, TypeScript and Vite and runs exclusively on **GitHub Pag
 | Module | Features |
 | --- | --- |
 | Home | Unified search, recent submission deadlines and research shortcuts |
-| Conferences | 386 CCF conference identities, 35 annual editions across 34 conferences, 75 tracks and 303 dated events. Edition selection, track filters, local calendars and ICS |
+| Conferences | 386 CCF conference identities, 94 annual editions across 90 conferences, 209 tracks and 894 dated events. Edition selection, track filters, local calendars and ICS |
 | Journals | **23,100 unique journal identities**; name/ISSN search, CAS 2025 historical divisions, XinRui 2026 divisions, JCR 2025 quartiles, JIF 2025, CCF 2026 classifications, subject-specific filters, JIF ranges, official acceptance disclosures and comparison CSV |
 | My Academic | Browser-local favorites, notes, saved searches, optional ICS alarms and backup preview with merge or replace |
 | Tools | DOI / arXiv / ISSN resolver plus DOI (Crossref) / arXiv (OpenAlex) metadata-to-BibTeX import; local parser, dedupe, sort, copy and export |
 
 Light/dark mode and responsive layouts are included.
+
+## 2027 届会议核验
+
+[核验清单 CSV](https://invoidstar.github.io/ElysiaTools/data/ccf-a-review.csv) · [各等级已核验条目 JSON](https://invoidstar.github.io/ElysiaTools/data/conference-review.json) · [周度维护说明](docs/SOURCE_MONITOR.md)
+
+截至 2026 年 12 月 26 日，58 场 CCF A 类会议均已逐项检查。以下各列互斥，主会截稿记录包含已过日期。B、C 类仅列本次已有依据的届次，尚未全部核验。
+
+| CCF 等级 | 目录总数 | 已有主会摘要或全文日期 | 无固定截止的滚动投稿 | 已核实届次，待核实截稿 | 新届资料待核实，已登记跟踪 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A | 58 | 49 | 1 | 7 | 1 |
+| B | 132 | 17 | 0 | 1 | 0 |
+| C | 196 | 13 | 0 | 0 | 0 |
+
+点击会议页的核验数字可查看对应届次。普通检索同时查找各届日程，例如 SIGMOD 2028 的第一轮投稿发生在 2027 年 1 月。选择未来 30 或 90 天主会，筛选器将按所选时区列出未来摘要或全文，并排除已过注册或摘要的轮次。导出截稿 ICS 会包含当前筛选结果的全部未来摘要、注册和全文节点。需要修订、缴费或终稿提醒时，在详情中按届次和轨道导出完整日程。日历文件是导出时的快照。
 
 ## Journal data coverage
 
@@ -45,7 +59,7 @@ The [journal generator](scripts/sync/build_journal_universe.mjs) downloads sourc
 
 The journal index now retains **all known identities**, including the 74 original CCF/supplementary titles without any metric in the pinned annual CSVs. Each journal has a four-system status: **available**, **listed but no valid metric**, **not matched in this annual source**, or **identity conflict requiring review**. Search can filter these statuses and the detail panel shows source record numbers, match method and matching issues. The [per-journal audit](https://invoidstar.github.io/ElysiaTools/data/journal-diagnostics.json) is generated with Pages, while [coverage counters](https://invoidstar.github.io/ElysiaTools/data/journal-coverage.json) summarize each missingness class. Both reflect the pinned annual snapshot, not a real-time publisher query.
 
-The journal detail page now resolves a publisher/journal homepage on demand from the matching OpenAlex source record when a verified website is absent. OpenAlex also supplies an **automatic rolling five-year publication chart** (including the current partial year), with unavailable years shown as missing rather than zero. OpenAlex indexing is **not a publisher-certified article count** and its public API can occasionally be rate-limited. For conferences with a verified annual edition, the direct yearly homepage and that edition's official CFP are both linked; years without a verified edition are not guessed.
+The journal detail page now resolves a publisher/journal homepage on demand from the matching OpenAlex source record when a verified website is absent. OpenAlex also supplies an **automatic rolling five-year publication chart** (including the current partial year), with unavailable years shown as missing rather than zero. OpenAlex indexing is **not a publisher-certified article count** and its public API can occasionally be rate-limited. For conferences with a verified annual edition, the annual site or official series entry and available organizer evidence are linked; years without a verified edition are not guessed.
 
 ### OpenAlex request-limit handling (V1.6)
 
@@ -77,10 +91,10 @@ The former online “同步期刊评价数据” function remains removed. A sta
 [Conference calendar](https://invoidstar.github.io/ElysiaTools/#conference) · [Source checks and candidate discovery](docs/SOURCE_MONITOR.md) · [Release history](docs/ROADMAP.md)
 
 - **Annual ratings** stay on their reviewed releases. Replace a snapshot only when a new release, an official correction and the applicable evidence warrant it. A weekly check never updates these ratings.
-- **Journal acceptance** has a [separate dataset](data/journal-acceptance.json). The first four disclosures cover RA-L, T-RO and JSLHR. Undated typical rates have a distinct label. The site never derives a rate from JIF or indexed output.
-- **Conference deadlines** come from official dates or calls. The directory covers 386 names. As of 26 December 2026, 31 editions are for 2027. A recorded edition may have only meeting dates. Missing editions, announced gaps, review needs and closed rounds have separate labels.
+- **Journal acceptance** has a [separate dataset](data/journal-acceptance.json). 23 disclosures cover 22 journals. Annual rates, editorial estimates and publisher snapshots with an unspecified year have separate labels and filters. The site never derives a rate from JIF or indexed output.
+- **Conference deadlines** come from official dates or calls. The directory covers 386 names. As of 26 December 2026, 88 editions are for 2027 and 2 are for 2028. A recorded edition may have only meeting dates. Missing editions, announced gaps, review needs and closed rounds have separate labels.
 - The homepage and deadline filters prioritize abstracts, registration and paper submission. ARR commitments, revisions, supplementary material and decisions remain in timelines and calendars. An already closed registration can restrict eligibility for a future paper deadline. Verify the track requirements before planning a submission.
-- Precise deadlines follow the selected timezone across display, filtering and month view. The 160 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
+- Precise deadlines follow the selected timezone across display, filtering and month view. The 507 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
 - The [source workflow](.github/workflows/source-health.yml) monitors official calls daily. A weekly job discovers new editions and cycles and checks historical and journal sources. Candidate evidence goes into a review queue. Only reviewed changes should reach the site.
 - The data audit checks source types, timing and provenance. See the [authorization checklist](docs/PROVENANCE_AND_AUTHORIZATION.md) for evidence still required before changing provider snapshots.
 
@@ -96,6 +110,6 @@ Node.js 22+ is recommended.
 
 - npm ci
 - npm run check
-- python3 -m unittest discover -s tests -p 'source_health_test.py'
+- python3 -m unittest discover -s tests -p '*_test.py'
 
 The [Pages workflow](.github/workflows/pages.yml) builds and deploys from the **main** branch to https://invoidstar.github.io/ElysiaTools/ . It obtains the three journal data files from the pinned upstream revision during CI.

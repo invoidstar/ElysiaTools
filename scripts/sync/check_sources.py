@@ -6,6 +6,7 @@ silently changes an academic date. Verified changes create GitHub review
 issues; the original submission data always stays under human control.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 from urllib.parse import urlsplit
 from http.client import HTTPException
@@ -20,8 +21,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-MONITORED = {"official-cfp", "official-history", "publisher-history",
-             "classification", "publisher-metric", "journal-acceptance"}
+# Annual classifications and publisher citation metrics stay pinned. Series
+# pages can announce a new edition before a dedicated CFP exists.
+ARCHIVES = {"official-history", "publisher-history", "journal-acceptance"}
+MONITORED = {"official-cfp", "official-series"} | ARCHIVES
+MAX_WORKERS = 6
+HOST_DELAY = 0.35
 USER_AGENT = "ElysiaTools-SourceHealth/2 (+https://github.com/invoidstar/ElysiaTools)"
 FINGERPRINT_VERSION = 4  # HTML semantics changed: filter live countdowns and site chrome
 
@@ -29,7 +34,6 @@ FINGERPRINT_VERSION = 4  # HTML semantics changed: filter live countdowns and si
 # use an independent version so a rollout cannot generate mass alerts.
 SIGNAL_VERSION = 1
 FAILURE_THRESHOLD = 3
-ARCHIVES = {"official-history", "publisher-history", "publisher-metric", "journal-acceptance"}
 COUNTDOWN = re.compile(
     r"\b\d{1,3}\s+weeks?\s+\d{1,2}\s+days?\s+\d{1,2}:\d{2}:\d{2}\b", re.I)
 BLOCKED = re.compile(
@@ -190,7 +194,32 @@ def fetch(source):
         return {"ok": False, "error": str(error)[:250]}
 
 
-def inspect(sources, prior, get=fetch):
+def observe(sources, get, delay):
+    """Fetch one batch per host. Only the caller updates the ordered snapshot."""
+    batches = {}
+    for index, source in enumerate(sources):
+        host = (urlsplit(source["url"]).hostname or "").rstrip(".").removeprefix("www.")
+        batches.setdefault(host, []).append((index, source))
+
+    def scan_host(batch):
+        observations = []
+        for index, source in batch:
+            if observations and delay > 0:
+                time.sleep(delay)
+            observations.append((index, get(source)))
+        return observations
+
+    # Schedule large sites first to avoid a long serial tail. Workers return
+    # compact observations, never page bodies or mutable shared state.
+    ordered = [None] * len(sources)
+    with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
+        for batch in pool.map(scan_host, sorted(batches.values(), key=len, reverse=True)):
+            for index, result in batch:
+                ordered[index] = result
+    return ordered
+
+
+def inspect(sources, prior, get=fetch, *, delay=HOST_DELAY):
     # A fingerprint is comparable only with the same normalization rules.
     # Treat older cache snapshots as fresh baselines, not page changes.
     prior_version=prior.get("version")
@@ -201,13 +230,8 @@ def inspect(sources, prior, get=fetch):
     outages = dict(prior.get("outages", {}))
     now = datetime.now(timezone.utc).isoformat()
     rows=[]
-    for source in sources:
-        if source.get("kind") not in MONITORED or source.get("monitor") is False:
-            # Large static official-history archives may be manually verified
-            # without fetching a 30+ MiB historical program every day.
-            # Provenance and source URL remain available to data validation.
-            continue
-        observed=get(source)
+    targets = [s for s in sources if s.get("kind") in MONITORED and s.get("monitor") is not False]
+    for source, observed in zip(targets, observe(targets, get, delay)):
         entry={**observed,"id":source["id"],"url":source["url"],"kind":source["kind"]}
         old=previous.get(source["id"])
         sid = source["id"]
@@ -323,8 +347,9 @@ def main():
     parser.add_argument("--snapshot",default=".cache/source-health/current.json")
     parser.add_argument("--output",default="source-health-report.json")
     parser.add_argument("--markdown",default="source-health-report.md")
-    parser.add_argument("--daily", action="store_true", help="Skip static metrics and historical archives")
-    parser.add_argument("--delay",type=float,default=0.35)
+    parser.add_argument("--daily", action="store_true", help="Only check official calls and conference series")
+    parser.add_argument("--delay", type=float, default=HOST_DELAY,
+                        help="Seconds between requests to the same host (default: 0.35)")
     args=parser.parse_args()
     sources=json.loads((ROOT/"data/sources.json").read_text(encoding="utf-8"))
     try:
@@ -337,13 +362,7 @@ def main():
         journal_file = ROOT / "data/journal-acceptance.json"
         if journal_file.exists():
             sources.extend(journal_sources(json.loads(journal_file.read_text(encoding="utf-8"))))
-    def throttled(source):
-        if throttled.count:
-            time.sleep(max(0,args.delay))
-        throttled.count+=1
-        return fetch(source)
-    throttled.count=0
-    report,snapshot=inspect(sources,prior,throttled)
+    report,snapshot=inspect(sources,prior,fetch,delay=args.delay)
     # Persist the exact messages before delivery. The publisher acknowledges
     # successful sends individually; failed sends survive changes on the site.
     snapshot["pendingDelivery"] = queue_notifications(prior, report)

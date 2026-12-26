@@ -16,7 +16,10 @@ test('AoE deadline preserves official day and converts to UTC', () => {
 test('separate USENIX submission cycles cannot collide', () => {
   const usenix = editions.find(x => x.id === 'usenix-security-2027');
   assert.equal(usenix.tracks.length, 2);
-  assert.notEqual(usenix.tracks[0].events.find(e => e.kind === 'paper').utc, usenix.tracks[1].events.find(e => e.kind === 'paper').utc);
+  const papers=usenix.tracks.map(t=>t.events.find(e=>e.kind==='paper'));
+  assert.deepEqual(papers.map(e=>e.original),['2026-08-25','2027-01-26']);
+  assert.ok(papers.every(e=>e.timezone==='Etc/GMT+12' && e.precision==='date' && !e.utc));
+  assert.ok(usenix.tracks.every(t=>t.registrationRequired));
 });
 test('KDD submission cycles have independent schedules and track-specific evidence', () => {
   const kdd = editions.find(x => x.id === 'sigkdd-2027');

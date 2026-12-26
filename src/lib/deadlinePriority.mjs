@@ -51,3 +51,11 @@ export function upcomingMainDeadlines(rows,now=Date.now(),limit=20){
   // an ordinary main-conference paper deadline.
   return [...(main.length?main:filtered)].sort(byDate).slice(0,limit);
 }
+
+// When a later round remains open, keep it visible to authors who missed registration.
+export function nextEntryAfterRegistration(rows,current,now=Date.now()){
+  if(current.event.kind!=='paper' || !current.track.events.some(e=>e.kind==='abstract' && !isFutureDeadline(e,now)))return;
+  return pickNextDeadline(rows.filter(r=>r.edition.id===current.edition.id &&
+    isPrimaryTrack(r.track) && r.track!==current.track && isFutureDeadline(r.event,now) &&
+    !r.track.events.some(e=>e.kind==='abstract' && !isFutureDeadline(e,now))),now);
+}

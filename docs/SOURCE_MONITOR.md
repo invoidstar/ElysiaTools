@@ -2,8 +2,8 @@
 
 [Official source health checks](https://github.com/invoidstar/ElysiaTools/actions/workflows/source-health.yml)
 runs at 03:14 UTC. Monday through Saturday it checks active official calls and
-the classification directory. Sunday, a relevant push to main or a manual run
-also checks historical evidence, publisher metrics and journal acceptance pages,
+series pages. Sunday, a relevant push to main or a manual run
+also checks historical evidence and journal acceptance pages,
 and runs the separate read-only discovery job. Journal rankings stay pinned.
 Pull requests touching discovery or its workflow run only the read-only discovery job. This workflow never publishes candidate data to the site.
 
@@ -12,7 +12,12 @@ Pull requests touching discovery or its workflow run only the read-only discover
 1. Open the latest full run. Check both jobs and download the **edition-candidates**
    and **source-health-report** artifacts. A green job can still have unreachable
    sources. The summary and JSON report include counts and per-source states.
-2. Read the upcoming **edition** leads, then **check-cycle** hints for conferences
+2. Start with **officialReviewQueue**. It includes deadlines in the next 30 days,
+   missing main-track dates, stale primary calls and annual CCF A gaps due for
+   review. Rolling submissions with no fixed deadline are excluded. If the
+   community download or parsing fails, the independent official queue remains
+   available. The report states whether community leads were available.
+   Read the upcoming **edition** leads, then **check-cycle** hints for conferences
    already in the catalogue. Resolve their identity, track, event type and time
    zone on the organizer's website. An unlisted date may be an extension, a new
    cycle or a mistake. Use the **acceptance** leads to find organizer or publisher
@@ -38,12 +43,21 @@ Only unique catalogue matches by normalized acronym or DBLP identifier qualify.
 Conflicting identities are skipped. Future-edition hints include the next two
 calendar years. Current-year hints require an upcoming date. A known edition
 only enters the cycle queue for a future date beyond a one-day tolerance from
-recorded submission dates. Recent, missing conference acceptance years require
+recorded dates for the corresponding event type and compatible round or track. A candidate can include multiple hints. Recent, missing conference acceptance years require
 a source link and an accepted count. This misses some events, especially those
 absent from CCFDDL, tracks with matching dates or sources without visible text.
 Always review important conference series independently.
 
+Run `python3 scripts/sync/discover_editions.py --official-only` without a network
+connection to build the official queue from the checked-in catalogue. The JSON
+report keeps up to 120 official checks and 1,000 community groups. Counts include
+items outside those limits.
+
 ## Monitoring and recovery
+
+- Up to six hostnames are inspected concurrently. A single host is inspected
+  sequentially, with a 350 ms delay between requests. Results retain input order.
+  The daily checks skip annual ratings and publisher citation metrics.
 
 - The v4 full-page fingerprint and cache namespace are retained. HTML calls use
   dated milestone excerpts when available, while acceptance sources use count
@@ -64,7 +78,7 @@ Always review important conference series independently.
 - Only the notification step has a GitHub token for Issue writes. The discovery
   job is read-only. CI runs the source tests without external network requests.
 
-Run the tests with `python3 -m unittest discover -s tests -p 'source_health_test.py'`.
+Run the tests with `python3 -m unittest discover -s tests -p '*_test.py'`.
 Run `python3 scripts/sync/check_sources.py --daily` for a local report without
 publishing any Issues. Omit `--daily` for the full source list. With PyYAML
 installed, run `python3 scripts/sync/discover_editions.py SNAPSHOT.tgz REVISION`

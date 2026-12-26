@@ -2,11 +2,11 @@ export type Grade = 'A' | 'B' | 'C' | null;
 
 export interface CCFEntry { field: string; fieldZh: string; grade: 'A' | 'B' | 'C'; year: number; seq: number; }
 
-export interface AcceptanceRecord { conferenceId: string; year: number; track: string; submissions?: number | null; accepted?: number | null; rate: number; sourceId: string; note?: string; }
+export interface AcceptanceRecord { conferenceId: string; year: number; track: string; scopeLabel?: string; submissions?: number | null; accepted?: number | null; rate: number; sourceId: string; note?: string; }
 
 export interface CCFCoverage { edition: number; label: string; officialUrl: string; listedRows: number; conferenceRows: number; journalRows: number; uniqueConferences: number; uniqueCCFJournals: number; crossListedJournalNames: number; supplementalJournals: number; fields: number; compiledAt: string; policy: string; }
 export type Precision = 'minute' | 'date';
-export type Kind = 'abstract' | 'paper' | 'commitment' | 'supplement' | 'rebuttal' | 'notification' | 'camera-ready' | 'review' | 'revision' | 'finalization';
+export type Kind = 'preparation' | 'payment' | 'abstract' | 'paper' | 'commitment' | 'supplement' | 'rebuttal' | 'notification' | 'camera-ready' | 'review' | 'revision' | 'finalization';
 
 export interface SourceRecord {
   id: string;
@@ -47,6 +47,7 @@ export interface DeadlineEvent {
 
 export interface SubmissionTrack {
   role: 'primary' | 'special';
+  mode?: 'rolling';
   registrationRequired?: boolean;
   id: string;
   name: string;
@@ -124,7 +125,7 @@ export interface AcademicState {
   compare: string[];
   notes: Record<string,string>;
   reminderDays: number;
-  savedFilters: Array<{ id: string; label: string; keyword: string; grade: string; field: string; status?: string; from?: string; to?: string; historyOnly?: boolean; track?: string; scope?: string }>;
+  savedFilters: Array<{ id: string; label: string; keyword: string; grade: string; field: string; status?: string; from?: string; to?: string; historyOnly?: boolean; review?: string; track?: string; scope?: string }>;
 }
 
 export interface DeadlineRow {

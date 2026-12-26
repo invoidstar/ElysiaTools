@@ -1,0 +1,12 @@
+{
+  "year": 2027,
+  "checkedAt": "2026-12-26",
+  "gaps": [
+    {
+      "conferenceId": "crypto",
+      "sourceId": "crypto-series",
+      "reason": "IACR 已任命 2027 届程序委员会主席，尚未核实该届官方征稿日程或会期。",
+      "verifiedAt": "2026-12-26"
+    }
+  ]
+}

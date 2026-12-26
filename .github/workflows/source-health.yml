@@ -37,9 +37,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate structured data
-        run: node scripts/validate.mjs
+        run: node scripts/validate.mjs && node scripts/annual_review.mjs --check
       - name: Test source-health state machine and issue plan
-        run: python3 -m unittest discover -s tests -p 'source_health_test.py'
+        run: python3 -m unittest discover -s tests -p '*_test.py'
       - name: Restore successful observations
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -90,7 +90,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Find untracked editions and recently reported acceptance counts
+      - name: Download optional community leads
+        id: download
+        continue-on-error: true
+        timeout-minutes: 3
         shell: bash
         run: |
           set -euo pipefail
@@ -100,7 +103,19 @@ jobs:
           [[ "$rev" =~ ^[a-f0-9]{40}$ ]]
           curl -fsSL --retry 2 --max-time 40 --max-filesize 25165824 \
             "https://codeload.github.com/ccfddl/ccf-deadlines/tar.gz/$rev" -o "$RUNNER_TEMP/leads.tgz"
-          "$RUNNER_TEMP/discovery/bin/python" scripts/sync/discover_editions.py "$RUNNER_TEMP/leads.tgz" "$rev"
+          echo "rev=$rev" >> "$GITHUB_OUTPUT"
+      - name: Build official review queue and compare available community leads
+        env:
+          REVISION: ${{ steps.download.outputs.rev }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$REVISION" =~ ^[a-f0-9]{40}$ ]]; then
+            "$RUNNER_TEMP/discovery/bin/python" scripts/sync/discover_editions.py "$RUNNER_TEMP/leads.tgz" "$REVISION"
+          else
+            echo "::warning::Community download failed. Only the official review queue is available."
+            python3 scripts/sync/discover_editions.py --official-only
+          fi
           cat edition-candidates.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
