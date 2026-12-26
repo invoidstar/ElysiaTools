@@ -7,6 +7,8 @@ issues; the original submission data always stays under human control.
 """
 import argparse
 import hashlib
+from urllib.parse import urlsplit
+from http.client import HTTPException
 import html
 from html.parser import HTMLParser
 import json
@@ -19,45 +21,118 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 MONITORED = {"official-cfp", "official-history", "publisher-history",
-             "classification", "publisher-metric"}
-USER_AGENT = "ElysiaTools-SourceHealth/1.8 (+https://github.com/invoidstar/ElysiaTools)"
+             "classification", "publisher-metric", "journal-acceptance"}
+USER_AGENT = "ElysiaTools-SourceHealth/2 (+https://github.com/invoidstar/ElysiaTools)"
 FINGERPRINT_VERSION = 4  # HTML semantics changed: filter live countdowns and site chrome
+
+# V4 full-page hashes remain comparable. Changes to extracted evidence alone
+# use an independent version so a rollout cannot generate mass alerts.
+SIGNAL_VERSION = 1
+FAILURE_THRESHOLD = 3
+ARCHIVES = {"official-history", "publisher-history", "publisher-metric", "journal-acceptance"}
+COUNTDOWN = re.compile(
+    r"\b\d{1,3}\s+weeks?\s+\d{1,2}\s+days?\s+\d{1,2}:\d{2}:\d{2}\b", re.I)
+BLOCKED = re.compile(
+    r"just a moment\b|checking your browser|verify (?:that )?you are human|"
+    r"attention required!.*cloudflare|access denied|^please wait\b|"
+    r"enable javascript and cookies to continue|service unavailable|captcha challenge", re.I)
+DATED = re.compile(
+    r"\b(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z.]*\s+\d{1,2}\b|"
+    r"\b\d{1,2}(?:st|nd|rd|th)?\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z.]*\b|"
+    r"\b(?:20\d{2}[-/.])?\d{1,2}[-/]\d{1,2}\b|\b\d{1,2}:\d{2}\b|"
+    r"\b(?:aoe|anywhere on earth|utc|gmt|pst|pdt|est|edt|tba|tbd)\b", re.I)
+MILESTONE = re.compile(
+    r"paper|author|abstract|submit|submission|deadline|rebuttal|response|"
+    r"decision|notification|camera.ready|commitment|registration|review|"
+    r"revision|conflict|supplement|artifact|time zone|all dates|extension", re.I)
+STAT = re.compile(r"accept|submi|paper|publication|review", re.I)
+
 
 class ReadableHTML(HTMLParser):
     def __init__(self):
         super().__init__()
         self.suppressed = 0
         self.parts = []
+        self.rows = []
+        self.deleted = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag in {"del", "s", "strike"}:
+            self.deleted += 1
+        if tag in {"p","br","li","tr","h1","h2","h3","h4","div","dt","dd"}:
+            self.rows.append("\n")
         if tag in {"script", "style", "svg", "noscript", "nav", "footer"}:
             self.suppressed += 1
 
     def handle_endtag(self, tag):
+        if tag in {"del", "s", "strike"} and self.deleted:
+            self.deleted -= 1
+        if tag in {"p","li","tr","h1","h2","h3","h4","div","dt","dd"}:
+            self.rows.append("\n")
         if tag in {"script", "style", "svg", "noscript", "nav", "footer"} and self.suppressed:
             self.suppressed -= 1
 
     def handle_data(self, data):
         if not self.suppressed:
             self.parts.append(data)
+            if not self.deleted:
+                self.rows.append(data.strip())
+
+def digest(body):
+    return hashlib.sha256(body).hexdigest()
+
+
+def visible(body):
+    reader = ReadableHTML()
+    reader.feed(body.decode("utf-8", errors="replace"))
+    text = html.unescape(" ".join(reader.parts))
+    normalized = re.sub(r"\s+", " ", COUNTDOWN.sub("[live countdown]", text)).strip()
+    return normalized, reader
+
 
 def fingerprint(body, content_type):
     if "html" in (content_type or "").lower():
-        reader = ReadableHTML()
-        reader.feed(body.decode("utf-8", errors="replace"))
-        normalized = html.unescape(" ".join(reader.parts))
-        # ICLR-style live countdown cells change every minute despite unchanged
-        # conference dates. Keep the surrounding event label and absolute date.
-        # Only strip the full "N weeks N days HH:MM:SS" display, never
-        # standalone dates or deadline times such as "23:59 AoE".
-        normalized = re.sub(
-            r"\b\d{1,3}\s+weeks?\s+\d{1,2}\s+days?\s+\d{1,2}:\d{2}:\d{2}\b",
-            "[live countdown]",
-            normalized,
-            flags=re.IGNORECASE,
-        )
-        body = re.sub(r"\s+", " ", normalized).strip().encode("utf-8")
-    return hashlib.sha256(body).hexdigest()
+        body = visible(body)[0].encode("utf-8")
+    return digest(body)
+
+
+def signals(reader, kind):
+    """Short evidence excerpts for human review. Never parse them into dates."""
+    if kind not in {"official-cfp", "official-history", "publisher-history", "journal-acceptance"}:
+        return []
+    lines = [re.sub(r"\s+", " ", COUNTDOWN.sub("", line)).strip()
+             for line in " ".join(reader.rows).splitlines()]
+    lines = [line for line in lines if line]
+    facts = set()
+    heading = ""
+    for i, line in enumerate(lines):
+        if len(line) < 100 and re.search(r"\b(track|cycle|main conference)\b", line, re.I) and not DATED.search(line):
+            heading = line
+        if kind == "official-cfp":
+            stamp = DATED.search(line)
+            if not stamp:
+                continue
+            evidence = line
+            if not MILESTONE.search(line):
+                # Handles dates and labels in separate rows, e.g. a definition list.
+                adjacent = [lines[j] for j in (i-1, i+1) if 0 <= j < len(lines)
+                            and len(lines[j]) < 150 and not DATED.search(lines[j])
+                            and MILESTONE.search(lines[j])]
+                if not adjacent:
+                    continue
+                evidence = " ".join([*adjacent, line])
+            if heading:
+                evidence = heading + " | " + evidence
+        else:
+            if not STAT.search(line) or not re.search(r"\d[\d,.]*%|\b\d{1,3},\d{3}\b|\b\d{3,} papers",line,re.I):
+                continue
+            evidence = line
+        # Avoid silently omitting dates on long single-line or high-volume pages.
+        if len(evidence) > 480 or len(facts) >= 100:
+            return []
+        facts.add(evidence)
+    return sorted(facts)
+
 
 def fetch(source):
     request = urllib.request.Request(source["url"], headers={
@@ -87,12 +162,33 @@ def fetch(source):
                          "16 MiB official accepted-paper listing" if long_official_listing
                          else "2 MB HTML/other")
                 return {"ok": False, "error": "Source exceeds "+label+" inspection limit; manual review"}
-            return {"ok": True, "status": response.status,
-                    "finalUrl": response.geturl(),
-                    "fingerprint": fingerprint(body,content_type),
-                    "bytesRead": len(body)}
-    except (urllib.error.URLError, TimeoutError, OSError) as error:
+            final_url = response.geturl()
+            if response.status != 200 or not body.strip():
+                return {"ok": False, "error": "Empty or incomplete response"}
+            if is_pdf and not body.lstrip().startswith(b"%PDF-"):
+                return {"ok": False, "error": "Expected PDF but received a different resource"}
+            result = {"ok": True, "status": response.status, "finalUrl": final_url,
+                      "bytesRead": len(body)}
+            if is_pdf:
+                result["fingerprint"] = digest(body)
+            elif "html" in content_type.lower():
+                text, reader = visible(body)
+                if len(text) < 35 or BLOCKED.search(text[:450]):
+                    return {"ok": False, "error": "Challenge, placeholder or incomplete HTML"}
+                original = urlsplit(source["url"]).hostname
+                target = urlsplit(final_url).hostname
+                if not target or original.removeprefix("www.") != target.removeprefix("www."):
+                    return {"ok": False, "error": "Unexpected redirect host; verify canonical URL"}
+                result["fingerprint"] = digest(text.encode())
+                facts = signals(reader, source.get("kind"))
+                if facts:
+                    result["signals"] = facts
+            else:
+                return {"ok": False, "error": "Unexpected response type"}
+            return result
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, HTTPException) as error:
         return {"ok": False, "error": str(error)[:250]}
+
 
 def inspect(sources, prior, get=fetch):
     # A fingerprint is comparable only with the same normalization rules.
@@ -102,6 +198,8 @@ def inspect(sources, prior, get=fetch):
               if prior_version==FINGERPRINT_VERSION else {})
     baseline_reset=bool(prior.get("sources")) and prior_version!=FINGERPRINT_VERSION
     snapshots=dict(previous)
+    outages = dict(prior.get("outages", {}))
+    now = datetime.now(timezone.utc).isoformat()
     rows=[]
     for source in sources:
         if source.get("kind") not in MONITORED or source.get("monitor") is False:
@@ -112,39 +210,74 @@ def inspect(sources, prior, get=fetch):
         observed=get(source)
         entry={**observed,"id":source["id"],"url":source["url"],"kind":source["kind"]}
         old=previous.get(source["id"])
-        new=observed.get("fingerprint")
-        if not observed.get("ok") or not new:
-            entry["state"]="unreachable"
-        elif not old or old.get("url")!=source["url"]:
-            entry["state"]="baseline_created"
-            snapshots[source["id"]]={"url":source["url"],"fingerprint":new}
-        elif new==old.get("fingerprint"):
-            entry["state"]="unchanged"
-            snapshots[source["id"]]={"url":source["url"],"fingerprint":new}
-        elif new==old.get("candidate"):
-            entry["state"]="changed"
-            entry["previousFingerprint"]=old.get("fingerprint")
-            snapshots[source["id"]]={"url":source["url"],"fingerprint":new}
+        sid = source["id"]
+        if old and old.get("url") != source["url"]:
+            old = None
+            outages.pop(sid, None)
+        new = observed.get("fingerprint")
+        facts = observed.get("signals", [])
+        before = (old or {}).get("signals", [])
+        if before and not facts and observed.get("ok") and old.get("signalVersion") == SIGNAL_VERSION:
+            entry.update(ok=False, error="Previously observed academic fields missing; verify page")
+        if not entry.get("ok") or not new:
+            outage = outages.get(sid, {})
+            count = outage.get("count", 0) + 1
+            outages[sid] = {"count":count, "since":outage.get("since", now)}
+            entry.update(state="unreachable", failures=count, since=outages[sid]["since"])
+            if count == FAILURE_THRESHOLD:
+                entry["alert"] = "outage"
+            rows.append(entry)
+            continue
+
+        if outages.pop(sid, {}).get("count", 0) >= FAILURE_THRESHOLD:
+            entry["recovered"] = True
+        current = {"url":source["url"], "fingerprint":new}
+        if facts:
+            current.update(signals=facts, signalVersion=SIGNAL_VERSION)
+        if not old or (facts and old.get("signalVersion") != SIGNAL_VERSION):
+            entry["state"] = "baseline_created"
+        elif (facts == before if facts else new == old.get("fingerprint")):
+            entry["state"] = "unchanged"
+            entry["nonAcademicChange"] = bool(facts and new != old["fingerprint"])
         else:
-            entry["state"]="pending_confirmation"
-            entry["previousFingerprint"]=old.get("fingerprint")
-            snapshots[source["id"]]={"url":source["url"],
-                                     "fingerprint":old.get("fingerprint"),
-                                     "candidate":new}
+            candidate = digest(json.dumps(facts).encode()) if facts else new
+            entry["previousFingerprint"] = old.get("fingerprint")
+            if facts:
+                entry["removed"] = sorted(set(before) - set(facts))
+                entry["added"] = sorted(set(facts) - set(before))
+            if candidate == old.get("candidate"):
+                entry["state"] = "changed"
+            else:
+                entry["state"] = "pending_confirmation"
+                current = {**old,"candidate":candidate}
+        snapshots[sid] = current
         rows.append(entry)
     kinds=("changed","unchanged","unreachable","baseline_created","pending_confirmation")
     counts={state:sum(row["state"]==state for row in rows) for state in kinds}
-    now=datetime.now(timezone.utc).isoformat()
     report={"checkedAt":now,"fingerprintVersion":FINGERPRINT_VERSION,
             "baselineReset":baseline_reset,
             "policy":"Two successful observations confirm a changed page; no automatic deadline edits.",
             "total":len(rows),"summary":counts,
-            "requiresReview":[r["id"] for r in rows if r["state"]=="changed"],
+            "requiresReview":[r["id"] for r in rows if r["state"]=="changed" or r.get("alert")],
             "candidates":[r["id"] for r in rows if r["state"]=="pending_confirmation"],
             "networkProblems":[r["id"] for r in rows if r["state"]=="unreachable"],
             "results":rows}
-    snapshot={"version":FINGERPRINT_VERSION,"updatedAt":now,"sources":snapshots}
+    snapshot={"version":FINGERPRINT_VERSION,"updatedAt":now,"sources":snapshots,"outages":outages}
     return report,snapshot
+
+def queue_notifications(prior, report):
+    pending = list(prior.get("pendingDelivery", []))
+    for row in report["results"]:
+        for action in ("changed", "outage", "recovered"):
+            if not (row["state"] == action or row.get("alert") == action or
+                    (action == "recovered" and row.get("recovered"))):
+                continue
+            item = {k: v for k, v in row.items() if k not in ("signals","finalUrl")}
+            item.update(checkedAt=report["checkedAt"], action=action)
+            item["token"] = digest(json.dumps(item, sort_keys=True).encode())
+            pending.append(item)
+    return pending
+
 
 def report_markdown(report):
     counts=report["summary"]
@@ -157,6 +290,8 @@ def report_markdown(report):
            f"- Confirmed changed pages needing review: **{counts['changed']}**",
            f"- HTTP/network/size failures: **{counts['unreachable']}**","",
            "A confirmed content change still **does not prove a date or acceptance rate changed**."]
+    lines.append("- Content edits with unchanged academic signals: " +
+                 str(sum(bool(r.get("nonAcademicChange")) for r in report["results"])))
     if report.get("baselineReset"):
         lines += ["", "Fingerprint normalization was upgraded; older cached digests",
                   "were reset as baselines rather than reported as changed pages."]
@@ -166,8 +301,21 @@ def report_markdown(report):
         if matching:
             lines+=["","### "+label]
             for r in matching:
-                lines.append(f"- [{r['id']}]({r['url']}) — {r.get('error',state)}")
+                lines.append(f"- [{r['id']}]({r['url']}) — {html.escape(r.get('error',state))}")
+                if r.get("failures"):
+                    lines.append(f"  - Consecutive failures: {r['failures']}")
     return "\n".join(lines)+"\n"
+
+def journal_sources(rows):
+    # Multiple years for one journal may share one publisher page.
+    seen = set()
+    for row in rows:
+        url = row["url"]
+        if url.startswith("https://") and url not in seen:
+            seen.add(url)
+            yield {"kind":"journal-acceptance", "url":url,
+                   "id":"journal-rate-" + row["journalId"] + "-" + digest(url.encode())[:8]}
+
 
 def main():
     parser=argparse.ArgumentParser()
@@ -175,6 +323,7 @@ def main():
     parser.add_argument("--snapshot",default=".cache/source-health/current.json")
     parser.add_argument("--output",default="source-health-report.json")
     parser.add_argument("--markdown",default="source-health-report.md")
+    parser.add_argument("--daily", action="store_true", help="Skip static metrics and historical archives")
     parser.add_argument("--delay",type=float,default=0.35)
     args=parser.parse_args()
     sources=json.loads((ROOT/"data/sources.json").read_text(encoding="utf-8"))
@@ -182,6 +331,12 @@ def main():
         prior=json.loads(Path(args.baseline).read_text(encoding="utf-8"))
     except (OSError,json.JSONDecodeError):
         prior={}
+    if args.daily:
+        sources = [s for s in sources if s.get("kind") not in ARCHIVES]
+    else:
+        journal_file = ROOT / "data/journal-acceptance.json"
+        if journal_file.exists():
+            sources.extend(journal_sources(json.loads(journal_file.read_text(encoding="utf-8"))))
     def throttled(source):
         if throttled.count:
             time.sleep(max(0,args.delay))
@@ -189,6 +344,10 @@ def main():
         return fetch(source)
     throttled.count=0
     report,snapshot=inspect(sources,prior,throttled)
+    # Persist the exact messages before delivery. The publisher acknowledges
+    # successful sends individually; failed sends survive changes on the site.
+    snapshot["pendingDelivery"] = queue_notifications(prior, report)
+    report["deliveries"] = snapshot["pendingDelivery"]
     for name,obj,is_json in (
         (args.output,report,True),(args.snapshot,snapshot,True),
         (args.markdown,report_markdown(report),False)

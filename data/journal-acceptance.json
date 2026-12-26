@@ -1,0 +1,38 @@
+[
+  {
+    "journalId": "ral",
+    "year": 2024,
+    "rate": 36,
+    "scope": "当年发出的录用决定数占全部决定数的比例。",
+    "source": "IEEE RAS · RA-L FAQ",
+    "url": "https://www.ieee-ras.org/publications/ra-l/faq/",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "journalId": "ral",
+    "year": 2023,
+    "rate": 38,
+    "scope": "当年发出的录用决定数占全部决定数的比例。",
+    "source": "IEEE RAS · RA-L FAQ",
+    "url": "https://www.ieee-ras.org/publications/ra-l/faq/",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "journalId": "tro",
+    "year": null,
+    "rate": 20,
+    "scope": "录用决定数占全部决定数的典型比例。编辑部未注明统计年份，仅供参考。",
+    "source": "IEEE RAS · T-RO FAQ",
+    "url": "https://www.ieee-ras.org/publications/t-ro/t-ro-faq/",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "journalId": "jslhr",
+    "year": 2025,
+    "rate": 39,
+    "scope": "出版方公布的年度录用率，未在该页列出分子和分母。",
+    "source": "ASHA · About JSLHR",
+    "url": "https://pubs.asha.org/jslhr/aboutjslhr",
+    "verifiedAt": "2026-12-26"
+  }
+]

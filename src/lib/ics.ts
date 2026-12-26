@@ -18,7 +18,7 @@ const fold = (line: string): string => {
   return out + chunk;
 };
 
-export function calendarICS(rows: DeadlineRow[], upcomingOnly = true): string {
+export function calendarICS(rows: DeadlineRow[], upcomingOnly = true, reminderDays = 0): string {
   const dtstamp = compactUTC(new Date().toISOString());
   const items = rows.filter(r => !upcomingOnly || isFuture(r.event)).sort((a, b) => (a.event.utc || a.event.original).localeCompare(b.event.utc || b.event.original));
   const events = items.map(row => {
@@ -37,8 +37,12 @@ export function calendarICS(rows: DeadlineRow[], upcomingOnly = true): string {
       start,
       ...(end ? [end] : []),
       'SUMMARY:' + escape(conference.acronym + ' ' + edition.year + ' · ' + event.title),
-      'DESCRIPTION:' + escape(track.name + ' | Official zone: ' + event.timezone + ' | Original: ' + event.original + ' | Source: ' + (source?.url || 'TBD')),
+      'DESCRIPTION:' + escape(track.name + ' | Official zone: ' + (event.timezone || 'not specified') + ' | Original: ' + event.original + ' | Source: ' + (source?.url || 'TBD')),
       ...(source ? ['URL:' + source.url] : []),
+      ...([1,3,7,14,30].includes(reminderDays) && isFuture(event) ? [
+        'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-P'+reminderDays+'D',
+        'DESCRIPTION:'+escape(conference.acronym+' · '+event.title), 'END:VALARM'
+      ] : []),
       'END:VEVENT'
     ];
     return lines.map(fold).join('\r\n');

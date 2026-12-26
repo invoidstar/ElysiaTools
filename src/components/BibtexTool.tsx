@@ -1,6 +1,6 @@
-import {useMemo,useState,type ChangeEvent} from 'react';
+import {useMemo,useRef,useState,type ChangeEvent} from 'react';
 import {AlertTriangle,ArrowDownToLine,BookCopy,BookOpenText,Check,ClipboardCopy,FileUp,ListChecks,RefreshCcw,SearchCheck,Trash2} from 'lucide-react';
-import {analyzeBibtex,bibYear,formatBibtex,parseBibtex,plainBibValue,MAX_BIB_BYTES,type ParsedBibtex} from '../lib/bibtex.mjs';
+import {canonicalDoi,canonicalArxiv,sortedBibtex,analyzeBibtex,bibYear,formatBibtex,parseBibtex,plainBibValue,MAX_BIB_BYTES,type ParsedBibtex} from '../lib/bibtex.mjs';
 import {downloadContent} from '../lib/storage';
 import {lookupBibtex} from '../lib/bibtexLookup.mjs';
 
@@ -15,29 +15,28 @@ const example=[
  '  title={Learning Manipulation from Multimodal Data},',
  '  booktitle={Proceedings of Robotics Conference},','  year={2024}','}'
 ].join('\n');
-export function BibtexTool(){
-  const [input,setInput]=useState('');
+export type LookupSeed={kind:'doi'|'arxiv';value:string};
+export function BibtexTool({seed}:{seed?:LookupSeed}){
+  const [input,setText]=useState('');
+  const latest=useRef('');
+  const generation=useRef(0);
+  function setInput(value:string,replace=false){
+    if(replace){generation.current++;setLookupBusy(false);}
+    latest.current=value;
+    setText(value);
+  }
   const [parsed,setParsed]=useState<ParsedBibtex|null>(null);
   const [error,setError]=useState('');
   const [notice,setNotice]=useState('');
   const [sort,setSort]=useState<SortMode>('year-desc');
   const [removed,setRemoved]=useState<number[]>([]);
   const [showAll,setShowAll]=useState(false);
-  const [lookupKind,setLookupKind]=useState<'doi'|'arxiv'>('doi');
-  const [lookupValue,setLookupValue]=useState('');
+  const [lookupKind,setLookupKind]=useState<'doi'|'arxiv'>(seed?.kind??'doi');
+  const [lookupValue,setLookupValue]=useState(seed?.value??'');
   const [lookupBusy,setLookupBusy]=useState(false);
   const report=useMemo(()=>parsed?analyzeBibtex(parsed):null,[parsed]);
-  const output=useMemo(()=>parsed?formatBibtex(parsed,{sort,excluded:removed}):'',[parsed,sort,removed]);
-  const visible=useMemo(()=>{
-    if(!parsed)return [];
-    const deleted=new Set(removed);
-    return parsed.entries.filter(e=>!deleted.has(e.id)).sort((a,b)=>{
-      if(sort==='year-desc')return (bibYear(b)||0)-(bibYear(a)||0)||a.key.localeCompare(b.key);
-      if(sort==='year-asc')return (bibYear(a)||9999)-(bibYear(b)||9999)||a.key.localeCompare(b.key);
-      if(sort==='title')return plainBibValue(a.fields.title||'').localeCompare(plainBibValue(b.fields.title||''));
-      return a.key.localeCompare(b.key);
-    });
-  },[parsed,removed,sort]);
+  const preview=useMemo(()=>parsed?sortedBibtex(parsed.entries,sort):[],[parsed,sort]);
+  const output=useMemo(()=>parsed?formatBibtex({...parsed,entries:preview},{sort:'original',excluded:removed}):'',[parsed,preview,removed]);
   function analyze(text=input){
     try{
       const result=parseBibtex(text);
@@ -52,20 +51,32 @@ export function BibtexTool(){
     const file=event.target.files?.[0];event.target.value='';
     if(!file)return;
     if(file.size>MAX_BIB_BYTES){setError('文件超过 3 MB，请分批处理。');return;}
-    try{const value=await file.text();setInput(value);analyze(value);}
+    const ticket=++generation.current;
+    setLookupBusy(false);
+    const before=latest.current;
+    try{
+      const value=await file.text();
+      if(ticket!==generation.current)return;
+      if(before!==latest.current){setError('编辑内容已改变，请重新选择文件。');return;}
+      setInput(value,true);
+      analyze(value);
+    }
     catch{setError('无法读取本地 .bib 文件。');}
   }
   async function importIdentifier(){
     if(!lookupValue.trim()||lookupBusy)return;
+    const ticket=++generation.current;
     setLookupBusy(true);setError('');setNotice('');
     try{
       const record=await lookupBibtex(lookupKind,lookupValue.trim());
-      const prior=input.trim()?parseBibtex(input):null;
+      if(generation.current!==ticket)return;
+      const current=latest.current.trim();
+      const prior=current?parseBibtex(current):null;
       // Never silently overwrite the user's existing records.
       const duplicate=prior?.entries.some(entry=>
         (lookupKind==='doi'
-          ? plainBibValue(entry.fields.doi||'').toLowerCase()===record.identifier.toLowerCase()
-          : plainBibValue(entry.fields.eprint||'').toLowerCase()===record.identifier.toLowerCase()));
+          ? canonicalDoi(entry.fields.doi)===record.identifier.toLowerCase()
+          : canonicalArxiv(entry)===record.identifier.toLowerCase()));
       if(duplicate)throw Error('此标识符已经在当前文献库中，无需重复导入。');
       const existingKeys=new Set(prior?.entries.map(e=>e.key)||[]);
       const match=record.bibtex.match(/^(@\w+\{)([^,\n]+)/);
@@ -75,15 +86,17 @@ export function BibtexTool(){
       while(existingKeys.has(uniqueKey))uniqueKey=originalKey+'_'+counter++;
       const uniqueBib=record.bibtex.replace(/^(@\w+\{)[^,\n]+/,
         (_value,prefix:string)=>prefix+uniqueKey);
-      const merged=(input.trim()?input.trim()+'\n\n':'')+uniqueBib+'\n';
+      const merged=(current?current+'\n\n':'')+uniqueBib+'\n';
       if(new Blob([merged]).size>MAX_BIB_BYTES)
         throw Error('导入后文献库将超过 3 MB，请先分批导出。');
+      const result=parseBibtex(merged);
       setInput(merged);
-      analyze(merged);
+      setParsed(result);
+      setShowAll(false);
       setLookupValue('');
       setNotice('已从 '+record.source+' 导入《'+record.title+'》；请检查元数据后导出。');
-    }catch(e){setError(e instanceof Error?e.message:'元数据导入失败。');}
-    finally{setLookupBusy(false);}
+    }catch(e){if(generation.current===ticket)setError(e instanceof Error?e.message:'元数据导入失败。');}
+    finally{if(generation.current===ticket)setLookupBusy(false);}
   }
   function copy(){
     if(!output)return;
@@ -96,7 +109,7 @@ export function BibtexTool(){
     downloadContent('ElysiaTools-references.bib',output,'text/plain;charset=utf-8');
     setNotice('已导出 BibTeX 文件。');
   }
-  function clear(){setInput('');setParsed(null);setError('');setNotice('');setRemoved([]);}
+  function clear(){setInput('',true);setParsed(null);setError('');setNotice('');setRemoved([]);}
   function toggle(id:number){setRemoved(prev=>prev.includes(id)?prev.filter(x=>x!==id):[...prev,id]);}
   return <section className="bib-workspace" id="bibtex-organizer">
     <div className="bib-head">
@@ -109,10 +122,10 @@ export function BibtexTool(){
     <section className="bib-identifier-import" aria-label="从标识符导入引用">
       <label htmlFor="bib-lookup-value">DOI / arXiv 一键导入 BibTeX</label>
       <div className="bib-identifier-row">
-        <select value={lookupKind} onChange={e=>setLookupKind(e.target.value as 'doi'|'arxiv')} aria-label="标识符类型">
+        <select disabled={lookupBusy} value={lookupKind} onChange={e=>setLookupKind(e.target.value as 'doi'|'arxiv')} aria-label="标识符类型">
           <option value="doi">DOI</option><option value="arxiv">arXiv</option>
         </select>
-        <input id="bib-lookup-value" value={lookupValue} onChange={e=>setLookupValue(e.target.value)}
+        <input id="bib-lookup-value" disabled={lookupBusy} value={lookupValue} onChange={e=>setLookupValue(e.target.value)}
           onKeyDown={e=>{if(e.key==='Enter')void importIdentifier();}}
           placeholder={lookupKind==='doi'?'10.1145/… 或 doi.org 链接':'2601.01234 或 arxiv.org/abs/…'}
           aria-label="需要导入的 DOI 或 arXiv ID"/>
@@ -128,12 +141,12 @@ export function BibtexTool(){
         <div className="bib-editor-heading"><strong>01 / 原始引用</strong><span>支持 LaTeX、嵌套花括号</span></div>
         <textarea value={input} aria-label="粘贴原始 BibTeX" spellCheck={false}
           placeholder="@article{key,&#10;  author = {Author, Name},&#10;  title = {Your Paper},&#10;  year = {2025}&#10;}"
-          onChange={e=>{setInput(e.target.value);setParsed(null);setError('');setNotice('');setRemoved([]);}}/>
+          onChange={e=>{setInput(e.target.value,!e.target.value);setParsed(null);setError('');setNotice('');setRemoved([]);}}/>
         <div className="bib-editor-actions">
           <label className="secondary-button bib-upload"><FileUp size={15}/> 导入 .bib
             <input type="file" accept=".bib,.txt,text/plain" onChange={upload}/>
           </label>
-          <button className="secondary-button" onClick={()=>{setInput(example);setParsed(null);setError('');setNotice('');}}>示例</button>
+          <button className="secondary-button" onClick={()=>{setInput(example,true);setRemoved([]);setParsed(null);setError('');setNotice('');}}>示例</button>
           <button className="secondary-button" disabled={!input} onClick={clear}><Trash2 size={15}/> 清空</button>
           <button className="primary-button" disabled={!input.trim()} onClick={()=>analyze()}>
             <SearchCheck size={15}/> 分析整理
@@ -163,7 +176,7 @@ export function BibtexTool(){
         <div><span>原始文献</span><strong>{parsed.entries.length}</strong></div>
         <div><span>重复候选</span><strong>{report.duplicateIds.length}</strong></div>
         <div><span>核查提醒</span><strong>{report.issues.length+report.suspicious.length}</strong></div>
-        <div><span>待导出</span><strong>{visible.length}</strong></div>
+        <div><span>待导出</span><strong>{preview.length-removed.length}</strong></div>
       </div>
       <div className="bib-review-top">
         <div><h3><ListChecks size={16}/> 质量检查</h3>
@@ -187,7 +200,7 @@ export function BibtexTool(){
         <div className="bib-notice"><Check size={15}/> 未发现明显重复或缺失字段。</div>}
       <div className="bib-reference-heading"><strong>文献条目预览</strong><span>取消勾选可从导出文件中排除</span></div>
       <div className="bib-references">
-        {parsed.entries.slice(0,showAll?parsed.entries.length:12).map(e=><label className={'bib-reference '+(removed.includes(e.id)?'is-excluded':'')} key={e.id}>
+        {preview.slice(0,showAll?preview.length:12).map(e=><label className={'bib-reference '+(removed.includes(e.id)?'is-excluded':'')} key={e.id}>
           <input type="checkbox" checked={!removed.includes(e.id)} onChange={()=>toggle(e.id)}
             aria-label={'保留引用 '+e.key}/>
           <div><span className="bib-reference-meta">{e.type.toUpperCase()} · {bibYear(e)||'年份待核对'} · {e.key}</span>

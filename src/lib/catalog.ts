@@ -5,7 +5,7 @@ import sourceData from '../../data/sources.json';
 import acceptanceData from '../../data/acceptance.json';
 import coverageData from '../../data/ccf-coverage.json';
 import type { Conference, Edition, Journal, SourceRecord, DeadlineRow, DeadlineEvent, AcceptanceRecord, CCFCoverage } from '../types';
-import {dateSortMillis,isFutureDeadline,hasUpcomingDeadline,pickNextDeadline,upcomingMainDeadlines} from './deadlinePriority.mjs';
+import {dateSortMillis,isFutureDeadline,upcomingMainDeadlines} from './deadlinePriority.mjs';
 
 export const conferences = conferenceData as unknown as Conference[];
 export const editions = editionData as unknown as Edition[];
@@ -24,8 +24,22 @@ const annualMetricSources: SourceRecord[] = [
 export const sources = [...(sourceData as unknown as SourceRecord[]), ...annualMetricSources];
 export const acceptance = acceptanceData as unknown as AcceptanceRecord[];
 export const coverage = coverageData as unknown as CCFCoverage;
-export const getAcceptance = (conferenceId: string) => acceptance.filter(x => x.conferenceId === conferenceId).sort((a,b) => a.year - b.year);
-export const latestAcceptance = (conferenceId: string) => getAcceptance(conferenceId).at(-1);
+function indexBy<T>(items: T[], key: (item: T) => string) {
+  const index = new Map<string, T[]>();
+  for (const item of items) {
+    const id = key(item);
+    if (!index.has(id)) index.set(id, []);
+    index.get(id)!.push(item);
+  }
+  return index;
+}
+const historyByConference = indexBy([...acceptance].sort((a,b) => a.year-b.year), r=>r.conferenceId);
+const editionsByConference = indexBy([...editions].sort((a,b) => b.year-a.year), e=>e.conferenceId);
+export const getEditions = (id:string) => editionsByConference.get(id) ?? [];
+export const getEdition = (id:string):Edition|undefined => getEditions(id)[0];
+export const getAcceptance = (id:string) => historyByConference.get(id) ?? [];
+export const latestAcceptance = (id:string) => getAcceptance(id).at(-1);
+export const lastReviewed = editions.map(e=>e.verifiedAt).sort().at(-1);
 export const journalMetric = (journal: Journal, system: string) => journal.indicators.filter(x => x.system === system).sort((a,b) => b.year - a.year)[0];
 export const ccfEntries = (venue: Conference | Journal) => venue.ccfEntries?.length ? venue.ccfEntries : venue.ccf ? [{ field: venue.field,fieldZh:venue.fieldZh,grade:venue.ccf,year:venue.ccfYear || coverage.edition, seq:0 }] : [];
 export const directoryGrades = (type: 'conference' | 'journal', field?: string) => {
@@ -37,9 +51,6 @@ const sourceById = new Map(sources.map(s => [s.id, s]));
 export const getSource = (id: string) => sourceById.get(id);
 export const getConference = (id: string) => conferences.find(c => c.id === id);
 export const getJournal = (id: string) => journals.find(j => j.id === id);
-export const getEdition = (conferenceId: string) =>
-  editions.filter(e => e.conferenceId === conferenceId).sort((a, b) => b.year - a.year)[0];
-
 export const matches = (venue: Conference | Journal, term: string) => {
   const query = term.trim().toLocaleLowerCase();
   if (!query) return true;
@@ -58,32 +69,13 @@ export function allDeadlineRows(): DeadlineRow[] {
 }
 
 export const deadlineRows = allDeadlineRows();
-export const submissionKinds = new Set(['abstract', 'paper', 'commitment', 'supplement', 'revision']);
-
+const byEdition = indexBy(deadlineRows, r=>r.edition.id);
+export const editionRows = (edition?:Edition) => edition ? byEdition.get(edition.id) ?? [] : [];
 export const eventMillis = (event: DeadlineEvent): number => dateSortMillis(event);
 export const isFuture = (event: DeadlineEvent, now=Date.now()): boolean => isFutureDeadline(event,now);
-export function nextDeadline(conferenceId: string,now=Date.now()): DeadlineRow | undefined {
-  return pickNextDeadline(deadlineRows.filter(r=>r.conference.id===conferenceId),now);
-}
-export function deadlineState(conferenceId: string,now=Date.now()): 'upcoming'|'closed'|'tbd' {
-  const rows=deadlineRows.filter(r=>r.conference.id===conferenceId&&submissionKinds.has(r.event.kind));
-  return !rows.length?'tbd':hasUpcomingDeadline(rows,now)?'upcoming':'closed';
-}
 export function upcomingRows(now=Date.now(),limit=20): DeadlineRow[] {
   return upcomingMainDeadlines(deadlineRows,now,limit);
 }
-export function orderedConferences(items: Conference[],now=Date.now()): Conference[] {
-  return [...items].sort((a,b)=>{
-    const statusA=deadlineState(a.id,now),statusB=deadlineState(b.id,now);
-    const rank={upcoming:0,tbd:1,closed:2};
-    if(rank[statusA]!==rank[statusB])return rank[statusA]-rank[statusB];
-    if(statusA==='upcoming')return eventMillis(nextDeadline(a.id,now)!.event)-eventMillis(nextDeadline(b.id,now)!.event);
-    return a.acronym.localeCompare(b.acronym);
-  });
-}
-
 export function sourceForRow(row: DeadlineRow): SourceRecord | undefined {
   return getSource(row.event.sourceId || row.track.sourceId || row.edition.sourceId);
 }
-
-export const areas = Array.from(new Set([...conferences, ...journals].map(v => v.field))).sort();

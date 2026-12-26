@@ -8,8 +8,8 @@ const systems = [
   { id: 'jcr', label: 'JCR 分区' },
   { id: 'jif', label: '影响因子' }
 ];
-export function MetricCoverage({journals,loading}:{journals:Journal[];loading:boolean}) {
-  const stats = useMemo(() => {
+export function useMetricCoverage(journals: Journal[]) {
+  return useMemo(() => {
     const counts: Record<string, number> = {cas:0,xinrui:0,jcr:0,jif:0};
     let withoutAnnual = 0, needsReview = 0, withDiagnostics = false;
     for(const journal of journals){
@@ -24,21 +24,23 @@ export function MetricCoverage({journals,loading}:{journals:Journal[];loading:bo
     }
     return {counts,withoutAnnual,needsReview,withDiagnostics};
   },[journals]);
+}
+export function MetricCoverage({stats,total}:{stats: ReturnType<typeof useMetricCoverage>; total:number}) {
   const count=(system:string)=>stats.counts[system] || 0;
   const {withoutAnnual,needsReview} = stats;
   return <section className="metric-coverage" aria-label="期刊评价信息覆盖率">
     <div className="metric-coverage-title">
-      <Database size={16}/><strong>期刊评价信息覆盖率</strong><span>{loading?'正在加载…':journals.length.toLocaleString('zh-CN')+' 本期刊'}</span>
+      <Database size={16}/><strong>期刊评价信息覆盖率</strong><span>{total.toLocaleString('zh-CN')} 本期刊</span>
     </div>
     <div className="metric-coverage-bars">{systems.map(s =>
-      <div className="coverage-stat" key={s.id} title={s.label + ' · ' + count(s.id) + ' / ' + journals.length}>
-        <span>{s.label}</span><strong>{count(s.id)}<small>/{journals.length}</small></strong>
-        <i><b style={{ width: count(s.id) / journals.length * 100 + '%' }} /></i>
+      <div className="coverage-stat" key={s.id} title={s.label + ' · ' + count(s.id) + ' / ' + total}>
+        <span>{s.label}</span><strong>{count(s.id)}<small>/{total}</small></strong>
+        <i><b style={{ width: count(s.id) / Math.max(1,total) * 100 + '%' }} /></i>
       </div>
     )}</div>
     <p><ShieldCheck size={14}/>
-      按年度固定数据快照统计，未匹配不等于未被评级。{!loading && stats.withDiagnostics && <span>
-        本版无任何年度指标 {withoutAnnual.toLocaleString('zh-CN')} 本；身份或数据待核对 {needsReview.toLocaleString('zh-CN')} 本。
+      按年度固定数据快照统计，未匹配不等于未被评级。{stats.withDiagnostics && <span>
+        本版无任何年度指标 {withoutAnnual.toLocaleString('zh-CN')} 本。身份或数据待核对 {needsReview.toLocaleString('zh-CN')} 本。
       </span>} 点击期刊可查看逐项缺失原因及匹配依据。
       <a className="micro-link" href="https://www.xr-scholar.com/Journals/Search" target="_blank" rel="noopener noreferrer">新锐官方查询 <ExternalLink size={12}/></a>
     </p>

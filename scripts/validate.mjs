@@ -11,7 +11,19 @@ const acceptance = load('data/acceptance.json');
 const coverage = load('data/ccf-coverage.json');
 const check = (condition, reason) => assert.ok(condition, reason);
 const grade = v => v === null || ['A','B','C'].includes(v);
-const yyyyMmDd = text => /^\d{4}-\d{2}-\d{2}$/.test(text) && !Number.isNaN(Date.parse(text + 'T00:00:00Z'));
+const yyyyMmDd = text => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false;
+  const date = new Date(text + 'T00:00:00Z');
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === text;
+};
+function localClock(instant, timeZone) {
+  const formatter = new Intl.DateTimeFormat('en-GB', {
+    timeZone, year:'numeric', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+  });
+  const p = Object.fromEntries(formatter.formatToParts(new Date(instant)).map(({type,value}) => [type,value]));
+  return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;
+}
 const sourceIds = new Set(sources.map(x => x.id));
 const confIds = new Set(conferences.map(x => x.id));
 const journalIds = new Set(journals.map(x => x.id));
@@ -52,7 +64,16 @@ for (const j of journals) {
     source(i.sourceId, j.id + ': indicator');
   }
 }
+const journalRates = load('data/journal-acceptance.json');
+unique(journalRates.map(r=>r.journalId+'/'+r.year), 'journal acceptance record');
+for (const row of journalRates) {
+  check(journalIds.has(row.journalId) || /^journal-[0-9a-f]{18}$/.test(row.journalId), 'invalid journal identity');
+  check(row.source?.trim() && row.url?.startsWith('https://') && row.scope?.trim() && yyyyMmDd(row.verifiedAt), 'missing journal acceptance evidence');
+  check(row.year===null || (Number.isInteger(row.year) && row.year>=1900 && row.year<=Number(row.verifiedAt.slice(0,4))), 'invalid journal acceptance year');
+  check(Number.isFinite(row.rate) && row.rate>=0 && row.rate<=100, 'invalid journal acceptance rate');
+}
 unique(editions.map(e => e.id), 'edition');
+unique(editions.map(e => e.conferenceId + '/' + e.year), 'conference year');
 let tracks = 0, events = 0, timed = 0, days = 0;
 for (const e of editions) {
   check(confIds.has(e.conferenceId), 'edition references unknown conference: ' + e.id);
@@ -60,31 +81,42 @@ for (const e of editions) {
   check(yyyyMmDd(e.verifiedAt), 'edition verification invalid: ' + e.id);
   if (e.meetingStart) check(yyyyMmDd(e.meetingStart), 'bad meeting start: ' + e.id);
   if (e.meetingEnd) check(yyyyMmDd(e.meetingEnd), 'bad meeting end: ' + e.id);
+  if (e.meetingStart && e.meetingEnd) check(e.meetingStart <= e.meetingEnd, 'reversed meeting dates: ' + e.id);
   source(e.sourceId, e.id);
+  check(e.website?.startsWith('https://'), 'bad annual URL: ' + e.id);
+  source(e.websiteSourceId, e.id + ' website');
+  for (const change of e.changeLog) {
+    check(yyyyMmDd(change.date) && change.date <= e.verifiedAt && change.note?.trim(), 'bad change log: ' + e.id);
+    source(change.sourceId, e.id + ' change log');
+  }
   unique(e.tracks.map(t => t.id), 'track in ' + e.id);
   tracks += e.tracks.length;
   for (const t of e.tracks) {
-    check(t.name && Array.isArray(t.pending) && Array.isArray(t.events), 'bad track: ' + t.id);
+    check(['primary','special'].includes(t.role),'track requires explicit primary or special role: '+e.id+'/'+t.id);
+    if(t.registrationRequired) check(t.events.some(ev=>ev.kind==='abstract'),'missing mandatory abstract date: '+e.id+'/'+t.id);
+    check(t.id && t.name && Array.isArray(t.pending) && Array.isArray(t.events), 'bad track: ' + t.id);
+    check(t.events.length || t.pending.some(v => v.trim()), 'empty track needs a pending item: ' + e.id + '/' + t.id);
     if (t.sourceId) source(t.sourceId, t.id);
     unique(t.events.map(ev => ev.id), 'events in ' + e.id + '/' + t.id);
     for (const event of t.events) {
       events++;
-      check(event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision'].includes(event.kind), 'bad event: ' + event.id);
+      check(event.id && event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision','finalization'].includes(event.kind), 'bad event: ' + event.id);
       check(['minute','date'].includes(event.precision), 'missing precision: ' + event.id);
-      check(event.timezone && event.original, 'missing original time/zone: ' + event.id);
-      try { new Intl.DateTimeFormat('en-US',{timeZone:event.timezone}); }
-      catch { throw new Error('unknown IANA time zone: ' + event.timezone); }
+      const context = e.id + '/' + t.id + '/' + event.id;
+      if (event.timezone != null) {
+        try { new Intl.DateTimeFormat('en-US',{timeZone:event.timezone}); }
+        catch { throw new Error('unknown IANA time zone: ' + context + ' ' + event.timezone); }
+      }
       if (event.sourceId) source(event.sourceId, event.id);
       if (event.precision === 'date') {
         days++; check(yyyyMmDd(event.original) && !event.utc, 'date-only event must not have invented time: ' + event.id);
       } else {
         timed++;
-        check(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(event.original), 'invalid precise clock: ' + event.id);
-        check(event.utc && !Number.isNaN(Date.parse(event.utc)), 'precise event requires UTC instant: ' + event.id);
-        if (event.timezone === 'Etc/GMT+12') {
-          const expected = new Date(Date.parse(event.original + ':00Z') + 12 * 60 * 60 * 1000).toISOString();
-          check(event.utc === expected, 'AoE conversion mismatch: ' + event.id);
-        }
+        check(event.timezone && yyyyMmDd(event.original?.slice(0, 10)) && /T\d{2}:\d{2}$/.test(event.original) && event.original.length === 16,
+          'precise event requires date, local clock and time zone: ' + context);
+        check(/T\d{2}:\d{2}:00\.000Z$/.test(event.utc) && Number.isFinite(Date.parse(event.utc)) &&
+          new Date(event.utc).toISOString() === event.utc, 'invalid UTC minute: ' + context);
+        check(localClock(event.utc, event.timezone) === event.original, 'UTC conversion mismatch: ' + context);
       }
     }
   }
@@ -122,7 +154,7 @@ check(coverage.uniqueCCFJournals === 291 && coverage.journalRows === 295 &&
 const approval=new Set();
 for (const row of acceptance) {
   check(confIds.has(row.conferenceId),'acceptance references unknown conference: '+row.conferenceId);
-  check(Number.isInteger(row.year)&&row.year>=1990&&row.year<=2026&&row.track,
+  check(Number.isInteger(row.year)&&row.year>=1990&&row.year<=new Date().getUTCFullYear()+1&&row.track,
     'acceptance requires official year and track: '+row.conferenceId);
   check(typeof row.rate==='number'&&row.rate>=0&&row.rate<=100&&Number.isFinite(row.rate),
     'acceptance rate invalid: '+row.conferenceId+' '+row.year);

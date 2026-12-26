@@ -170,9 +170,9 @@ function lookup(journal:Journal):Promise<OpenAlexSource>{
         if(old)return {...old.source,_cached:'stale',_cachedAt:old.fetchedAt} as OpenAlexSource;
         throw error;
       }
-    }).catch(error=>{
-      requests.delete(key); // failures can be retried after cooldown
-      throw error;
+    }).finally(()=>{
+      // Coalesce only in-flight work. The persistent cache controls freshness.
+      requests.delete(key);
     });
     requests.set(key,request);
   }

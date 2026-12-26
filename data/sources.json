@@ -15,7 +15,7 @@
     "url": "https://aaai.org/conference/aaai/aaai-27/submission-instructions/",
     "kind": "official-cfp",
     "owner": "AAAI",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "cvpr-27",
@@ -23,7 +23,7 @@
     "url": "https://cvpr.thecvf.com/Conferences/2027/Dates",
     "kind": "official-cfp",
     "owner": "CVPR",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "cvpr-27-cfp",
@@ -31,7 +31,7 @@
     "url": "https://cvpr.thecvf.com/Conferences/2027/CallForPapers",
     "kind": "official-cfp",
     "owner": "CVPR",
-    "verifiedAt": "2026-11-02"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "iclr-27",
@@ -39,7 +39,7 @@
     "url": "https://iclr.cc/Conferences/2027/Dates",
     "kind": "official-cfp",
     "owner": "ICLR",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "acl-27",
@@ -47,41 +47,43 @@
     "url": "https://2027.aclweb.org/",
     "kind": "official-cfp",
     "owner": "ACL",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "kdd-27-research",
-    "title": "KDD 2027 Research Track — Cycle 1",
+    "title": "KDD 2027 Research Track — Cycles 1 and 2",
     "url": "https://kdd2027.kdd.org/research-track-call-for-papers/",
     "kind": "official-cfp",
     "owner": "KDD",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26",
+    "note": "The track CFP lists both cycles. Cycle 2 deadlines are end of day AoE. The response period and notification are retained as calendar dates."
   },
   {
     "id": "kdd-27-ads",
-    "title": "KDD 2027 Applied Data Science Track — Cycle 1",
+    "title": "KDD 2027 Applied Data Science Track — Cycles 1 and 2",
     "url": "https://kdd2027.kdd.org/applied-data-science-ads-track-call-for-papers/",
     "kind": "official-cfp",
     "owner": "KDD",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26",
+    "note": "The track CFP lists both cycles. Cycle 2 deadlines are end of day AoE. The response period and notification are retained as calendar dates."
   },
   {
     "id": "kdd-27-datasets",
-    "title": "KDD 2027 Datasets and Benchmarks Track — Cycle 1",
+    "title": "KDD 2027 Datasets and Benchmarks Track — Cycles 1 and 2",
     "url": "https://kdd2027.kdd.org/datasets-and-benchmarks-track-call-for-papers/",
     "kind": "official-cfp",
     "owner": "KDD 2027 Organizing Committee",
-    "verifiedAt": "2026-11-16",
-    "note": "Official track CFP specifies Cycle 1: abstract July 19, full paper July 26, rebuttal Sep 29–Oct 13, notification Nov 14 (all 2026). Submission deadlines are AoE; rebuttal endpoints and notification are date-only. This CFP contains an unfilled conference-date placeholder; do not infer meeting dates."
+    "verifiedAt": "2026-12-26",
+    "note": "The track CFP lists both cycles. Cycle 2 deadlines are end of day AoE. The response period and notification are retained as calendar dates."
   },
   {
     "id": "kdd-27-ai4sciences",
-    "title": "KDD 2027 AI for Sciences Track — Cycle 1",
+    "title": "KDD 2027 AI for Sciences Track — Cycles 1 and 2",
     "url": "https://kdd2027.kdd.org/ai4sciences-track-call-for-papers/",
     "kind": "official-cfp",
     "owner": "KDD 2027 Organizing Committee",
-    "verifiedAt": "2026-11-16",
-    "note": "Official track CFP separately lists Cycle 1: abstract July 19, full paper July 26, rebuttal Sep 29–Oct 13, notification Nov 14 (all 2026). Submission deadlines are AoE; no unannounced Cycle 2 dates are inferred."
+    "verifiedAt": "2026-12-26",
+    "note": "The track CFP lists both cycles. Cycle 2 deadlines are end of day AoE. The response period and notification are retained as calendar dates."
   },
   {
     "id": "usenix-27",
@@ -89,7 +91,7 @@
     "url": "https://www.usenix.org/conference/usenixsecurity27/call-for-papers",
     "kind": "official-cfp",
     "owner": "USENIX",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "chi-27",
@@ -97,7 +99,8 @@
     "url": "https://chi2027.acm.org/authors/papers/",
     "kind": "official-cfp",
     "owner": "ACM CHI",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26",
+    "note": "The contingency window for edits does not extend official submission deadlines. TAPS upload and final publication-ready submission are different steps."
   },
   {
     "id": "neurips-26",
@@ -105,7 +108,7 @@
     "url": "https://neurips.cc/Conferences/2026/Dates",
     "kind": "official-cfp",
     "owner": "NeurIPS",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "issn-registry",
@@ -162,7 +165,7 @@
     "url": "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/",
     "kind": "official-history",
     "owner": "ICLR",
-    "verifiedAt": "2026-10-12"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "hist-neurips-2024",
@@ -9082,7 +9085,7 @@
     "url": "https://2027.naacl.org/calls/system_demonstration/",
     "kind": "official-cfp",
     "owner": "NAACL",
-    "verifiedAt": "2026-10-26"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "siggraph-27-papers",
@@ -9090,7 +9093,7 @@
     "url": "https://s2027.siggraph.org/program/technical-papers/",
     "kind": "official-cfp",
     "owner": "ACM SIGGRAPH",
-    "verifiedAt": "2026-10-26"
+    "verifiedAt": "2026-12-26"
   },
   {
     "id": "emnlp-26",
@@ -9130,7 +9133,7 @@
     "url": "https://2027.ieee-icra.org/contribute/call-for-icra-2027-papers-now-accepting-submissions/",
     "kind": "official-cfp",
     "owner": "IEEE ICRA 2027",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "note": "Original paper deadline appears crossed out on the updated CFP; deadline deliberately not inferred."
   },
   {
@@ -9139,17 +9142,17 @@
     "url": "https://2027.ieee-icra.org/Contribute/",
     "kind": "official-cfp",
     "owner": "IEEE ICRA 2027",
-    "verifiedAt": "2026-10-26",
-    "note": "Updated workshop full-proposal date Nov 2; Art abstract deadline Dec 1 at 23:59 PST."
+    "verifiedAt": "2026-12-26",
+    "note": "Updated workshop full-proposal date November 2, 2026. Arts in Robotics submissions are due January 8, 2027 at 23:59 PST."
   },
   {
     "id": "iccv-27",
-    "title": "ICCV 2027 meeting dates (submission dates TBD)",
+    "title": "ICCV 2027 Dates and Deadlines",
     "url": "https://iccv.thecvf.com/Conferences/2027/Dates",
     "kind": "official-cfp",
     "owner": "IEEE/CVF ICCV",
-    "verifiedAt": "2026-10-26",
-    "note": "Official Dates page confirms October 3–7 for conference, with workshops October 3–4; no paper deadlines listed."
+    "verifiedAt": "2026-12-26",
+    "note": "The Dates page labels paper milestones and the workshop submission deadline AoE. Times and unlabeled time zones have been left unspecified."
   },
   {
     "id": "iros-27",
@@ -9157,8 +9160,8 @@
     "url": "https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/",
     "kind": "official-cfp",
     "owner": "IEEE Robotics and Automation Society",
-    "verifiedAt": "2026-10-26",
-    "note": "March 1, 2027 listed as paper deadline without clock time or time zone. Annual organizer website may temporarily redirect to an earlier edition."
+    "verifiedAt": "2026-12-26",
+    "note": "IEEE RAS links to the annual site and lists March 1 as the paper deadline without a clock time or time zone."
   },
   {
     "id": "hist-icml-2026-organizer",
@@ -9167,7 +9170,8 @@
     "kind": "official-history",
     "owner": "ICML Conference official social account",
     "verifiedAt": "2026-10-26",
-    "note": "24,661 submissions and 6,552 accepted; some third-party figures differ. Official conference-account figures are preserved by track."
+    "note": "24,661 submissions and 6,552 accepted; some third-party figures differ. Official conference-account figures are preserved by track.",
+    "monitor": false
   },
   {
     "id": "hist-eccv-2026-publisher",
@@ -9185,7 +9189,8 @@
     "kind": "institutional-history",
     "owner": "RIKEN Center for Advanced Intelligence Project",
     "verifiedAt": "2026-10-26",
-    "note": "Institution-reported figures; do not present as independently checked organizer statistics."
+    "note": "Institution-reported figures; do not present as independently checked organizer statistics.",
+    "monitor": false
   },
   {
     "id": "ijcai-27-main",
@@ -9193,7 +9198,7 @@
     "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
     "kind": "official-cfp",
     "owner": "IJCAI 2027 Organizing Committee",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "note": "Organizer confirms Jan 4 abstract, Jan 11 full paper, April 2 response close and May 7 camera-ready at 23:59 AoE. Author-response start is date-only. Main Track; special tracks have separate calls."
   },
   {
@@ -9214,5 +9219,478 @@
     "owner": "ICML 2026 Conference Organizers",
     "verifiedAt": "2026-11-12",
     "note": "Official July 2026 fact sheet explicitly reports MAIN CONFERENCE track: 24,661 submissions and 6,552 accepted. Earlier organizer decision notice reported 23,918 entries into review and 6,352 initial acceptances; do not replace the final fact-sheet figures with earlier-stage values."
+  },
+  {
+    "id": "iclr-27-home",
+    "title": "ICLR 2027 annual conference website",
+    "url": "https://iclr.cc/Conferences/2027",
+    "kind": "official-cfp",
+    "owner": "ICLR 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "kdd-27-home",
+    "title": "KDD 2027 annual conference website",
+    "url": "https://kdd2027.kdd.org/",
+    "kind": "official-cfp",
+    "owner": "KDD 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "siggraph-27-home",
+    "title": "SIGGRAPH 2027 annual conference website",
+    "url": "https://s2027.siggraph.org/",
+    "kind": "official-cfp",
+    "owner": "SIGGRAPH 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "iros-27-home",
+    "title": "IROS 2027 annual conference website",
+    "url": "https://2027.ieee-iros.org/",
+    "kind": "official-cfp",
+    "owner": "IROS 2027",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "hist-neurips-2026-official-fact-sheet",
+    "title": "NeurIPS 2026 conference fact sheet",
+    "url": "https://media.neurips.cc/Conferences/NeurIPS2026/press/NeurIPS2026-Fact_Sheet.pdf",
+    "kind": "official-history",
+    "owner": "NeurIPS 2026",
+    "verifiedAt": "2026-12-26",
+    "note": "Page 2, main conference submissions and accepted papers.",
+    "monitor": false
+  },
+  {
+    "id": "icra-27-arts",
+    "title": "ICRA 2027 Arts in Robotics extension",
+    "url": "https://2027.ieee-icra.org/contribute/call-for-art-in-robotics/",
+    "kind": "official-cfp",
+    "owner": "ICRA 2027",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "icml-27-cfp",
+    "title": "ICML 2027 Call for Papers",
+    "url": "https://icml.cc/Conferences/2027/CallForPapers",
+    "kind": "official-cfp",
+    "owner": "ICML 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Submission fee or approved waiver required by January 28 AoE. Supplementary material is due with the paper."
+  },
+  {
+    "id": "icml-27-authors",
+    "title": "ICML 2027 Author Instructions",
+    "url": "https://icml.cc/Conferences/2027/AuthorInstructions",
+    "kind": "official-cfp",
+    "owner": "ICML 2027",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "icml-27",
+    "title": "ICML 2027 — author dates",
+    "url": "https://icml.cc/Conferences/2027/Dates",
+    "kind": "official-cfp",
+    "owner": "ICML 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Added the 2027 meeting and author schedule separately from 2026. OpenReview account creation by December 31, 2026 is recommended."
+  },
+  {
+    "id": "icml-27-home",
+    "title": "ICML 2027 annual conference website",
+    "url": "https://icml.cc/Conferences/2027",
+    "kind": "official-cfp",
+    "owner": "ICML 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "uai-27",
+    "title": "UAI 2027 — author dates",
+    "url": "https://auai.org/uai2027/important_dates",
+    "kind": "official-cfp",
+    "owner": "UAI 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Added the paper schedule, including the shared supplementary deadline and response window."
+  },
+  {
+    "id": "uai-27-home",
+    "title": "UAI 2027 annual conference website",
+    "url": "https://auai.org/uai2027/",
+    "kind": "official-cfp",
+    "owner": "UAI 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "colt-27",
+    "title": "COLT 2027 — author dates",
+    "url": "https://www.learningtheory.org/colt2027/cfp.html",
+    "kind": "official-cfp",
+    "owner": "COLT 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Submission is labeled AoE without an exact time. The rebuttal window is tentative."
+  },
+  {
+    "id": "colt-27-home",
+    "title": "COLT 2027 annual conference website",
+    "url": "https://learningtheory.org/colt2027/",
+    "kind": "official-cfp",
+    "owner": "COLT 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "icme-27",
+    "title": "ICME 2027 — author dates",
+    "url": "https://2027.ieeeicme.org/about/important-dates",
+    "kind": "official-cfp",
+    "owner": "ICME 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The regular-paper calendar does not give a clock time. Time zones from other calls were not applied."
+  },
+  {
+    "id": "icme-27-home",
+    "title": "ICME 2027 annual conference website",
+    "url": "https://2027.ieeeicme.org/",
+    "kind": "official-cfp",
+    "owner": "ICME 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "icip-27",
+    "title": "ICIP 2027 — author dates",
+    "url": "https://2027.ieeeicip.org/important-dates/",
+    "kind": "official-cfp",
+    "owner": "ICIP 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Added regular papers and special sessions. The journal track uses a separate schedule."
+  },
+  {
+    "id": "icip-27-home",
+    "title": "ICIP 2027 annual conference website",
+    "url": "https://2027.ieeeicip.org/",
+    "kind": "official-cfp",
+    "owner": "ICIP 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "sigir-27",
+    "title": "SIGIR 2027 — author dates",
+    "url": "https://sigir2027.org/pages/submit-full.html",
+    "kind": "official-cfp",
+    "owner": "SIGIR 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The full-paper CFP lists dates in AoE without a clock time."
+  },
+  {
+    "id": "sigir-27-home",
+    "title": "SIGIR 2027 annual conference website",
+    "url": "https://sigir2027.org/",
+    "kind": "official-cfp",
+    "owner": "SIGIR 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "acm-mm-27",
+    "title": "ACM Multimedia 2027 — conference dates",
+    "url": "https://2027.acmmm.org/",
+    "kind": "official-cfp",
+    "owner": "ACM Multimedia 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Added only the announced meeting dates and location."
+  },
+  {
+    "id": "ecai-27",
+    "title": "ECAI 2027 — author dates",
+    "url": "https://ecai2027.org/calls/main-track.html",
+    "kind": "official-cfp",
+    "owner": "ECAI 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Mandatory abstract registration and the full paper are separate deadlines."
+  },
+  {
+    "id": "ecai-27-home",
+    "title": "ECAI 2027 annual conference website",
+    "url": "https://ecai2027.org/",
+    "kind": "official-cfp",
+    "owner": "ECAI 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "gecco-27",
+    "title": "GECCO 2027 — author dates",
+    "url": "https://gecco-2027.sigevo.org/Call-for-Papers",
+    "kind": "official-cfp",
+    "owner": "GECCO 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Abstract registration is mandatory for full papers only. The CFP gives dates without times."
+  },
+  {
+    "id": "gecco-27-home",
+    "title": "GECCO 2027 annual conference website",
+    "url": "https://gecco-2027.sigevo.org/",
+    "kind": "official-cfp",
+    "owner": "GECCO 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "ieee-cec-27",
+    "title": "IEEE CEC 2027 — author dates",
+    "url": "https://ieeecec.org/2027",
+    "kind": "official-cfp",
+    "owner": "IEEE CEC 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The annual calendar lists separate dates for full and short papers without clock times."
+  },
+  {
+    "id": "icmr-27",
+    "title": "ICMR 2027 — author dates",
+    "url": "https://www.icmr2027.org/cfc",
+    "kind": "official-cfp",
+    "owner": "ICMR 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The call states 23:59:59 AoE for all dates. The displayed clock is truncated to minute precision."
+  },
+  {
+    "id": "icmr-27-home",
+    "title": "ICMR 2027 annual conference website",
+    "url": "https://www.icmr2027.org/",
+    "kind": "official-cfp",
+    "owner": "ICMR 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "icaps-27",
+    "title": "ICAPS 2027 — author dates",
+    "url": "https://icaps27.icaps-conference.org/dates/",
+    "kind": "official-cfp",
+    "owner": "ICAPS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The organizer specifies UTC−12 without a clock time. Submissions were in the preceding calendar year."
+  },
+  {
+    "id": "icaps-27-home",
+    "title": "ICAPS 2027 annual conference website",
+    "url": "https://icaps27.icaps-conference.org/",
+    "kind": "official-cfp",
+    "owner": "ICAPS 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "aistats-27",
+    "title": "AISTATS 2027 — author dates",
+    "url": "https://aistats.org/aistats2027/dates.html",
+    "kind": "official-cfp",
+    "owner": "AISTATS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The key dates page explicitly specifies end of day AoE for all dates. The final-paper deadline is unconfirmed."
+  },
+  {
+    "id": "aistats-27-home",
+    "title": "AISTATS 2027 annual conference website",
+    "url": "https://aistats.org/aistats2027/",
+    "kind": "official-cfp",
+    "owner": "AISTATS 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "inter-speech-27",
+    "title": "Interspeech 2027 — author dates",
+    "url": "https://interspeech2027.org/for_authors/key_dates/",
+    "kind": "official-cfp",
+    "owner": "Interspeech 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The original submission and paper update are separate dates. No times are stated."
+  },
+  {
+    "id": "inter-speech-27-home",
+    "title": "Interspeech 2027 annual conference website",
+    "url": "https://interspeech2027.org/",
+    "kind": "official-cfp",
+    "owner": "Interspeech 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "inter-speech-27-meeting",
+    "title": "ISCA upcoming Interspeech conferences",
+    "url": "https://www.isca-speech.org/Upcoming-Interspeech",
+    "kind": "official-cfp",
+    "owner": "ISCA",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "chi-27-meeting",
+    "title": "CHI 2027 venue and meeting dates",
+    "url": "https://chi2027.acm.org/attendees/visa-faq/",
+    "kind": "official-cfp",
+    "owner": "ACM CHI 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "chi-27-posters",
+    "title": "CHI 2027 Posters",
+    "url": "https://chi2027.acm.org/authors/posters/",
+    "kind": "official-cfp",
+    "owner": "ACM CHI 2027",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "chi-27-interactive-demos",
+    "title": "CHI 2027 Interactive Demos",
+    "url": "https://chi2027.acm.org/authors/interactive-demos/",
+    "kind": "official-cfp",
+    "owner": "ACM CHI 2027",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "icml-26-home",
+    "title": "ICML 2026 annual conference website",
+    "url": "https://icml.cc/Conferences/2026",
+    "kind": "official-cfp",
+    "owner": "ICML 2026",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "icmr-27-dates",
+    "title": "ICMR 2027 Important Dates",
+    "url": "https://www.icmr2027.org/date",
+    "kind": "official-cfp",
+    "owner": "ACM ICMR 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Dates use 23:59:59 AoE. The displayed clock is truncated to minute precision."
+  },
+  {
+    "id": "vldb-27-dates",
+    "title": "VLDB 2027 Research Track important dates",
+    "url": "https://www.vldb.org/2027/important-dates.html",
+    "kind": "official-cfp",
+    "owner": "VLDB 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Research track deadlines, including the required abstract, are at 17:00 Pacific Time."
+  },
+  {
+    "id": "vldb-27-guidelines",
+    "title": "PVLDB Volume 20 submission guidelines",
+    "url": "https://www.vldb.org/2027/submission-guidelines.html",
+    "kind": "official-cfp",
+    "owner": "PVLDB Volume 20",
+    "verifiedAt": "2026-12-26",
+    "note": "Twelve cycles from April 2026 through March 2027. CMT opens on the 20th of the preceding month. Review dates are typical, not guaranteed. Camera-ready instructions are sent after acceptance."
+  },
+  {
+    "id": "vldb-27-home",
+    "title": "VLDB 2027 annual conference website",
+    "url": "https://www.vldb.org/2027/",
+    "kind": "official-cfp",
+    "owner": "VLDB 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "sig-metrics-27-cfp",
+    "title": "ACM SIGMETRICS 2027 Call for Papers",
+    "url": "https://www.sigmetrics.org/sigmetrics2027/pages/cfp.html",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMETRICS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Each round requires a substantive title and abstract by registration. Paper and abstract deadlines specify 23:59 AoE. Decision dates have no stated clock time."
+  },
+  {
+    "id": "sig-metrics-27-home",
+    "title": "ACM SIGMETRICS 2027 annual conference website",
+    "url": "https://www.sigmetrics.org/sigmetrics2027/",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMETRICS 2027",
+    "verifiedAt": "2026-12-26",
+    "monitor": false
+  },
+  {
+    "id": "icdcs-27-home",
+    "title": "IEEE ICDCS 2027 Conference Homepage",
+    "url": "https://icdcs2027.icdcs.org/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Confirmed the Melbourne meeting on July 5–8."
+  },
+  {
+    "id": "icdcs-27",
+    "title": "IEEE ICDCS 2027 Research Papers",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-research-papers/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "All five research topics share one schedule. The call lists AoE dates without a clock time."
+  },
+  {
+    "id": "icdcs-27-workshop",
+    "title": "IEEE ICDCS 2027 Workshop Proposals",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-workshop-proposals/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Recorded organizer proposals in AoE. The suggested workshop paper deadline is not binding."
+  },
+  {
+    "id": "icdcs-27-industry",
+    "title": "IEEE ICDCS 2027 Industry Papers",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-industry-papers/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Industry submissions have their own schedule with date-only AoE milestones."
+  },
+  {
+    "id": "icdcs-27-demo",
+    "title": "IEEE ICDCS 2027 Demos and Posters",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-demos-and-posters/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Demos and posters share AoE dates without an explicit time."
+  },
+  {
+    "id": "icdcs-27-doctoral",
+    "title": "IEEE ICDCS 2027 Doctoral Consortium",
+    "url": "https://icdcs2027.icdcs.org/calls/call-for-doctoral-consortium-submissions/",
+    "kind": "official-cfp",
+    "owner": "IEEE ICDCS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The call specifies 23:59 AoE for deadlines. The notification has no stated release time."
+  },
+  {
+    "id": "esorics-27-home",
+    "title": "ESORICS 2027 Conference Homepage",
+    "url": "https://www.esorics2027.org/",
+    "kind": "official-cfp",
+    "owner": "ESORICS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "Confirmed Vienna, September 13–17. Main conference on September 13–15, followed by workshops on September 16–17."
+  },
+  {
+    "id": "esorics-27",
+    "title": "ESORICS 2027 Winter Cycle",
+    "url": "https://www.esorics2027.org/call-for/papers",
+    "kind": "official-cfp",
+    "owner": "ESORICS 2027",
+    "verifiedAt": "2026-12-26",
+    "note": "The two cycles use 23:59 AoE for submissions. Notification dates have no stated clock time."
   }
 ]

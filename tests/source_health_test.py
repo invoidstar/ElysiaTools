@@ -184,5 +184,133 @@ class SourceHealthTest(unittest.TestCase):
         self.assertTrue(result["ok"])
         self.assertTrue(result["bytesRead"]>2_000_000)
 
+    def test_deadline_signals_ignore_news_and_detect_zone_or_date_changes(self):
+        def page(body):
+            text, reader = monitor.visible(body.encode())
+            return {"ok":True, "fingerprint":monitor.digest(text.encode()),
+                    "signals":monitor.signals(reader, "official-cfp")}
+
+        def observed(body, prior):
+            return monitor.inspect(self.sources, prior, lambda _:page(body))
+
+        html = ("<h2>Research Track</h2><p>Sponsors A</p>"
+                "<table><tr><td>Paper deadline</td><td>Jan 12, 2027 23:59 AoE</td></tr></table>")
+        first, stable = observed(html, self.prior)
+        self.assertEqual(first["summary"]["baseline_created"], 1)
+        changed_news, stable = observed(html.replace("Sponsors A", "Sponsors B"), stable)
+        self.assertTrue(changed_news["results"][0]["nonAcademicChange"])
+        self.assertFalse(changed_news["requiresReview"])
+        moved = html.replace("Jan 12", "Jan 15").replace("AoE", "UTC")
+        _, pending = observed(moved, stable)
+        confirmed, _ = observed(moved.replace("Sponsors A", "New sponsor"), pending)
+        self.assertEqual(confirmed["requiresReview"], ["example"])
+        issue = review.make_plan(confirmed, [])[0]["body"]
+        self.assertIn("Jan 12, 2027 23:59 AoE", issue)
+        self.assertIn("Jan 15, 2027 23:59 UTC", issue)
+        missing, snapshot = observed("<p>Updated website</p>", stable)
+        self.assertEqual(missing["networkProblems"], ["example"])
+        self.assertEqual(snapshot["sources"],stable["sources"])
+
+    def test_struck_dates_and_navigation_are_excluded_from_signals(self):
+        _, reader = monitor.visible(b"<nav>Deadline May 14</nav><p>Paper submission deadline "
+                                    b"<del>January 4</del> January 11 AoE</p>")
+        self.assertEqual(monitor.signals(reader, "official-cfp"), ["Paper submission deadline January 11 AoE"])
+
+    def test_journal_sources_group_years_and_detect_publisher_statistics(self):
+        item = {"journalId":"sample", "url":"https://example.org/stats"}
+        sources = list(monitor.journal_sources([{**item, "year":2025}, {**item,"year":2026}]))
+        self.assertEqual(len(sources), 1)
+        self.assertIn(sources[0]["kind"], monitor.ARCHIVES)
+        _, reader = monitor.visible(b"<p>Acceptance rate: 25.1%</p>")
+        self.assertEqual(monitor.signals(reader, sources[0]["kind"]), ["Acceptance rate: 25.1%"])
+
+    def test_unreachable_page_alert_once_then_recovery(self):
+        snapshot = self.prior
+        alerts = []
+        for _ in range(6):
+            report,snapshot = monitor.inspect(self.sources,snapshot,
+                                              lambda _: {"ok":False, "error":"Timeout"})
+            alerts.extend(monitor.queue_notifications({}, report))
+        self.assertEqual([r["action"] for r in alerts], ["outage"])
+        self.assertEqual(alerts[0]["failures"],3)
+        self.assertEqual(snapshot["sources"],self.prior["sources"])
+        report,snapshot = self.seen("original",snapshot)
+        pending = monitor.queue_notifications({}, report)
+        self.assertEqual(pending[0]["action"], "recovered")
+        self.assertFalse(snapshot["outages"])
+        plan = review.make_plan({**report, "deliveries":pending}, [])
+        self.assertEqual(plan[0]["action"], "skip")
+
+    def test_placeholder_or_html_masquerading_as_pdf_is_rejected(self):
+        from unittest.mock import patch, MagicMock
+        for url,body in [("https://example.org/a", b"<p>Please wait while we verify you are human ...</p>"),
+                         ("https://example.org/paper.pdf", b"HTML placeholder response")]:
+            response = MagicMock(status=200,headers={"Content-Type":"text/html"})
+            response.__enter__.return_value = response
+            response.geturl.return_value = url
+            response.read.return_value = body
+            with patch.object(monitor.urllib.request, "urlopen", return_value=response):
+                self.assertFalse(monitor.fetch({"url":url})["ok"])
+
+    def test_partial_delivery_failure_retries_only_missing_notifications(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        _, provisional = self.seen("new")
+        report, _ = self.seen("new", provisional)
+        report["results"].append({**report["results"][0],"id":"other"})
+        todo = monitor.queue_notifications({},report)
+        with TemporaryDirectory() as base:
+            path = Path(base) / "state.json"
+            path.write_text(json.dumps({"pendingDelivery":todo}))
+            with patch.object(review, "gh", side_effect=["[]","https://example.org/1",OSError("network")]):
+                with self.assertRaises(OSError):
+                    review.deliver(report,path,"owner/repo")
+            retained = json.loads(path.read_text())
+            retry = monitor.queue_notifications(retained,{"results":[]})
+            self.assertEqual(retry, [todo[1]])
+            existing = [{"number":2,"state":"OPEN","title":"[Source review] other"}]
+            marker = "elysia-source-" + todo[1]["token"]
+            with patch.object(review,"gh",side_effect=[json.dumps(existing),marker]) as fake:
+                review.deliver(report,path,"owner/repo")
+                self.assertEqual(fake.call_count,2)
+            self.assertEqual(json.loads(path.read_text())["pendingDelivery"],[])
+
+    def test_new_cycle_hint_preserves_a_published_edition(self):
+        from datetime import date
+        discovery = load("discovery", "scripts/sync/discover_editions.py")
+        conferences = [{"id":"demo", "acronym":"Demo"}]
+        editions = [{"conferenceId":"demo", "year":2027, "tracks":[
+            {"events":[{"kind":"paper","original":"2026-07-05"}]}]}]
+        records = [("conference/AI/demo.yml", {"title":"Demo","confs":[
+            {"year":2027,"link":"https://example.org","timeline":[
+                {"deadline":"2026-07-05 23:59"},{"deadline":"2027-01-25 00:00"}]}]})]
+        leads = discovery.find_leads(conferences, editions, [], records, date(2026,12,26), "a"*40)
+        self.assertEqual(len(leads),1)
+        self.assertEqual(leads[0]["kind"], "check-cycle")
+        self.assertEqual(leads[0]["communityDateHint"], "2027-01-25")
+        self.assertEqual(len(editions[0]["tracks"][0]["events"]),1)
+
+    def test_discovery_excludes_ambiguous_known_and_non_https_candidates(self):
+        from datetime import date
+        discovery = load("discovery","scripts/sync/discover_editions.py")
+        catalogue = [
+            {"id":"icml","acronym":"ICML","indexUrl":"https://dblp.org/db/conf/icml/"},
+            {"id":"fse-1","acronym":"FSE"}, {"id":"fse-2","acronym":"FSE"}]
+        row = {"year":2027,"link":"https://example.org/2027",
+               "timeline":[{"abstract_deadline":"2027-01-14 23:59:59"}]}
+        records = [
+            ("conference/AI/icml.yml", {"title":"ICML","dblp":"icml","confs":[
+                row, {**row,"year":2026}, {**row,"year":2028,"link":"file:///tmp/file"}]}),
+            ("conference/X/fse.yml", {"title":"FSE","confs":[row]}),
+            ("accept_rates/AI/icml.yml", {"title":"ICML","accept_rates":[
+                {"year":2026,"accepted":200,"source":"https://example.org/facts"}]})]
+        leads = discovery.find_leads(catalogue,[{"conferenceId":"icml","year":2026, "tracks":[{"events":[{"kind":"paper","original":"2027-01-15"}]}]}],[],
+                                     records,date(2026,12,26),"a"*40)
+        self.assertEqual([(r["kind"],r["year"]) for r in leads],[("edition",2027),("acceptance",2026)])
+        self.assertTrue(all(r["status"]=="unverified" for r in leads))
+        self.assertEqual(leads[0]["communityDateHint"], "2027-01-14")
+
+
 if __name__=="__main__":
     unittest.main()

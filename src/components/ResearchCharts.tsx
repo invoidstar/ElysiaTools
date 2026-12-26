@@ -1,7 +1,8 @@
 import { ArrowUpRight, BarChart3, CircleHelp, Database, ExternalLink, History, Layers3, LoaderCircle, ShieldCheck, TrendingUp } from 'lucide-react';
-import { acceptance, ccfEntries, conferences, coverage, getSource, journalMetric, journals } from '../lib/catalog';
+import { getAcceptance, directoryGrades as gradeSum, getSource, journalMetric } from '../lib/catalog';
 import type { Journal } from '../types';
-import { useJournalOpenAlex } from '../lib/openAlex';
+import {useEffect, useState} from 'react';
+import { useJournalOpenAlex, type OpenAlexState } from '../lib/openAlex';
 
 const colors = { A: '#8271e8', B: '#69adc9', C: '#a8b8d3' };
 const fields = [
@@ -14,11 +15,6 @@ const fieldNames: Record<string,string> = {
   'Theory':'计算机科学理论','Graphics':'图形学与多媒体','HCI':'人机交互与普适计算',
   'Interdisciplinary':'交叉 / 综合 / 新兴'
 };
-const gradeSum = (type: 'conference' | 'journal', field?: string) =>
-  (type === 'conference' ? conferences : journals)
-    .flatMap(v => ccfEntries(v).filter(e => !field || e.field === field))
-    .reduce((acc, e) => {acc[e.grade]++; return acc;}, {A:0,B:0,C:0});
-
 export function DirectoryViz({ type, onField, activeField = '' }: {
   type: 'conference' | 'journal'; onField: (value: string) => void; activeField?: string;
 }) {
@@ -61,7 +57,7 @@ export function DirectoryViz({ type, onField, activeField = '' }: {
   </div>;
 }
 
-function acceptanceSourceLabel(kind?:string):string{
+export function acceptanceSourceLabel(kind?:string):string{
   if(kind==='official-history')return '组委会资料';
   if(kind==='publisher-history')return '出版方记录';
   if(kind==='institutional-history')return '研究机构报道';
@@ -69,25 +65,30 @@ function acceptanceSourceLabel(kind?:string):string{
 }
 
 export function AcceptanceTrend({conferenceId,compact=false}:{conferenceId:string;compact?:boolean}) {
-  const rows=acceptance.filter(r=>r.conferenceId===conferenceId).sort((a,b)=>a.year-b.year);
+  const rows=getAcceptance(conferenceId);
+  const [field,setField]=useState<'rate'|'accepted'|'submissions'>('rate');
+  const chartRows=rows.filter(r=>r[field]!=null);
+  const label={rate:'录用率',accepted:'录用量',submissions:'投稿量'}[field];
+  const suffix=field==='rate'?'%':'';
   if(!rows.length) return <div className="data-unavailable"><History size={18}/><div><strong>往年录用率待补充</strong><p>仅收录具有来源、年份和明确 Track 的历史录用数据。</p></div></div>;
-  const minY=0, maxY=Math.min(100,Math.ceil(Math.max(30,...rows.map(r=>r.rate))/10)*10);
+  const minY=0, maxY=Math.ceil(Math.max(10,...chartRows.map(r=>r[field]!))/10)*10;
   const W=460,H=142,padX=35,padTop=13,padBot=30;
-  const x=(i:number)=> rows.length===1?W/2:padX+(i/(rows.length-1))*(W-2*padX);
+  const x=(i:number)=> chartRows.length===1?W/2:padX+(i/(chartRows.length-1))*(W-2*padX);
   const y=(rate:number)=>padTop+(maxY-rate)/(maxY-minY)*(H-padTop-padBot);
-  const pts=rows.map((r,i)=>x(i)+','+y(r.rate)).join(' ');
-  const area='M '+pts.replace(/ /g,' L ')+' L '+x(rows.length-1)+' '+(H-padBot)+' L '+x(0)+' '+(H-padBot)+' Z';
+  const pts=chartRows.map((r,i)=>x(i)+','+y(r[field]!)).join(' ');
+  const area='M '+pts.replace(/ /g,' L ')+' L '+x(chartRows.length-1)+' '+(H-padBot)+' L '+x(0)+' '+(H-padBot)+' Z';
   if(compact) return <div className="acceptance-inline"><TrendingUp size={14}/><b>{rows.at(-1)!.rate}%</b><span>{rows.at(-1)!.year} 录用率</span></div>;
   return <div className="acceptance-trend">
     <div className="trend-head"><div><span className="trend-eyebrow">HISTORICAL ACCEPTANCE</span><strong>历年投稿与录用趋势</strong></div><span className="trend-head-meta">{rows.length} 条 · 官方/出版方/机构/社区分别标注 · 非预测</span></div>
-    <svg viewBox={'0 0 '+W+' '+H} className="trend-svg" role="img" aria-label={'历年录用率：'+rows.map(r=>r.year+'年'+r.rate+'%').join('，')}>
+    <div className="trend-select">{(['rate','submissions','accepted'] as const).map(key=>
+      <button key={key} aria-pressed={field===key} onClick={()=>setField(key)}>{{rate:'录用率',submissions:'投稿量',accepted:'录用量'}[key]}</button>)}</div>
+    {chartRows.length===0 ? <p className="body-muted">暂无可核验的{label}数据</p> : <svg viewBox={'0 0 '+W+' '+H} className="trend-svg" role="img" aria-label={'历年'+label+' '+chartRows.map(r=>r.year+'年'+r[field]+suffix).join('，')}>
       <defs><linearGradient id={'area-'+conferenceId} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#8d80e9" stopOpacity=".23"/><stop offset="1" stopColor="#8d80e9" stopOpacity=".015"/></linearGradient></defs>
-      {[0,maxY/3,maxY*2/3,maxY].map(t=><g key={t}><line x1={padX} x2={W-padX} y1={y(t)} y2={y(t)} stroke="var(--line)" strokeDasharray="4 5"/><text x={padX-9} y={y(t)+4} textAnchor="end" fontSize="9" fill="var(--faint)">{Math.round(t)}%</text></g>)}
+      {[0,maxY/3,maxY*2/3,maxY].map(t=><g key={t}><line x1={padX} x2={W-padX} y1={y(t)} y2={y(t)} stroke="var(--line)" strokeDasharray="4 5"/><text x={padX-9} y={y(t)+4} textAnchor="end" fontSize="9" fill="var(--faint)">{Math.round(t)}{suffix}</text></g>)}
       <path d={area} fill={'url(#area-'+conferenceId+')'}/>
       <polyline points={pts} stroke="var(--primary)" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-      {rows.map((r,i)=><g key={r.year}><circle cx={x(i)} cy={y(r.rate)} r="5" fill="var(--surface)" stroke="var(--primary)" strokeWidth="2.5"/><text x={x(i)} y={H-10} fontSize="9" textAnchor="middle" fill="var(--muted)">{rows.length<9 || i%2===0 || i===rows.length-1 ? r.year : ""}</text><title>{r.year}: {r.rate}%</title></g>)}
-    </svg>
-    <div className="trend-year-list">{rows.map(r=><div key={r.year} className="trend-year-chip"><strong>{r.rate}%</strong><span>{r.year}</span><a target="_blank" rel="noopener noreferrer" href={getSource(r.sourceId)?.url} aria-label={'查看'+r.year+' '+acceptanceSourceLabel(getSource(r.sourceId)?.kind)+'来源'}><ExternalLink size={12}/></a></div>)}</div>
+      {chartRows.map((r,i)=><g key={r.year+'-'+r.track}><circle cx={x(i)} cy={y(r[field]!)} r="5" fill="var(--surface)" stroke="var(--primary)" strokeWidth="2.5"/><text x={x(i)} y={H-10} fontSize="9" textAnchor="middle" fill="var(--muted)">{chartRows.length<9 || i%2===0 || i===chartRows.length-1 ? r.year : ""}</text><title>{r.year} {r[field]}{suffix}</title></g>)}
+    </svg>}
     <div className="acceptance-table-wrap"><table className="acceptance-table"><thead><tr><th>年份</th><th>Track</th><th>投稿量</th><th>录用量</th><th>录用率</th><th>来源</th></tr></thead><tbody>{[...rows].reverse().map(r=><tr key={r.year+'-'+r.track}>
       <td><b>{r.year}</b></td><td title={r.note||r.track}>{r.track}</td><td>{r.submissions?.toLocaleString('en-US') ?? '—'}</td><td>{r.accepted?.toLocaleString('en-US') ?? '—'}</td>
       <td><strong className="acceptance-rate-value">{r.rate}%</strong></td>
@@ -118,9 +119,9 @@ export function JournalMetricCards({journal}:{journal:Journal}) {
     const url = source?.url || metricLink[m.id] || (m.id === 'xinrui' ? 'https://www.xr-scholar.com/Journals/Search' : undefined);
     return <div key={m.id} className={'journal-metric-card metric-'+m.id}>
       <span>{metricTitle[m.id]}</span>
-      <strong className={found?'has-data':''}>{found ? found.value : '—'}</strong>
+      <strong className={found?'has-data':''}>{found ? (m.id==='jcr' ? [...new Set(getMetrics(journal,m.id).filter(v=>v.year===found.year).map(v=>v.value))].sort().join(' / ') : found.value) : '—'}</strong>
       <small>{found?(secondarySource?'LetPub 二次来源 · '+found.year:m.id==='jif'?'JIF '+found.year+' · '+(found.year+1)+' 年发布':m.id==='jcr'?'JCR 2025 评价 · 2026 年发布':'指标年份 '+found.year):m.caption}</small>
-      {found?.category && <p className="metric-category" title={found.category}>{found.category}</p>}
+      {found?.category && getMetrics(journal,m.id).length===1 && <p className="metric-category" title={found.category}>{found.category}</p>}
       {url && <a href={url} target="_blank" rel="noopener noreferrer">{source?'查看数据出处':'前往官方查询'} <ArrowUpRight size={12}/></a>}
       {['jcr','cas','xinrui'].includes(m.id) && getMetrics(journal,m.id).length>1 && <div className="metric-subjects">
         {getMetrics(journal,m.id).map((v,i)=><small key={v.category+'-'+i}>{v.category||'所属学科'} · {v.value}</small>)}
@@ -185,9 +186,10 @@ export function JournalPublicationCount({journal}:{journal:Journal}) {
 }
 
 /** Small, auto-loaded five-year record for the comparison table. */
-export function JournalPublicationSummary({journal}:{journal:Journal}){
+export function JournalPublicationSummary({journal,onProfile}:{journal:Journal; onProfile?:(id:string,profile:OpenAlexState)=>void}){
   const profile=useJournalOpenAlex(journal);
-  if(profile.status==='error')return <span className="metric-missing">暂无可精确匹配的记录</span>;
+  useEffect(()=>{onProfile?.(journal.id,profile);},[journal.id,profile,onProfile]);
+  if(profile.status==='error')return <span className="metric-missing">{profile.message || "未取得发文数据"}</span>;
   if(profile.status!=='success')return <span className="metric-missing">正在查询…</span>;
   const currentYear=new Date().getFullYear();
   const years=Array.from({length:5},(_,i)=>currentYear-4+i);
@@ -198,19 +200,5 @@ export function JournalPublicationSummary({journal}:{journal:Journal}){
     })}
     <a className="micro-link" href={profile.source.id} target="_blank" rel="noopener noreferrer">OpenAlex <ExternalLink size={12}/></a>
     <small>* 本年尚未结束</small>
-  </div>;
-}
-
-export function DirectorySnapshot() {
-  const topFields=fields.map(field=>({field,count:gradeSum('conference',field).A+gradeSum('conference',field).B+gradeSum('conference',field).C})).sort((a,b)=>b.count-a.count);
-  const top=topFields[0];
-  return <div className="snapshot-widget">
-    <div className="snapshot-title"><span className="tiny-dot"/><strong>CCF 2026 · FULL DIRECTORY</strong><span>已整理</span></div>
-    <div className="snapshot-numbers"><div><strong>{coverage.conferenceRows}</strong><span>会议记录</span></div><div><strong>{coverage.journalRows}</strong><span>期刊分类记录</span></div><div><strong>{coverage.fields}</strong><span>学科领域</span></div></div>
-    <div className="snapshot-mini">
-      <span>分类领域示意</span>
-      {topFields.slice(0,5).map(r=><div key={r.field} className="snapshot-line"><span>{fieldNames[r.field]}</span><i><b style={{width:(r.count/top.count*100)+'%'}}/></i><strong>{r.count}</strong></div>)}
-    </div>
-    <div className="snapshot-foot"><History size={14}/> 另有 {acceptance.length} 条有出处的历年录用记录（含社区整理）</div>
   </div>;
 }

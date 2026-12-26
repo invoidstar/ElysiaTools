@@ -18,11 +18,25 @@ test('separate USENIX submission cycles cannot collide', () => {
   assert.equal(usenix.tracks.length, 2);
   assert.notEqual(usenix.tracks[0].events.find(e => e.kind === 'paper').utc, usenix.tracks[1].events.find(e => e.kind === 'paper').utc);
 });
-test('unpublished KDD cycle stays TBD', () => {
+test('KDD submission cycles have independent schedules and track-specific evidence', () => {
   const kdd = editions.find(x => x.id === 'sigkdd-2027');
-  const cycle = kdd.tracks.find(x => x.id === 'research-c2');
-  assert.equal(cycle.events.length, 0);
-  assert.ok(cycle.pending.length > 0);
+  for (const id of ['research','ads','datasets','ai4sciences']) {
+    const first = kdd.tracks.find(x => x.id === id + '-c1');
+    const second = kdd.tracks.find(x => x.id === id + '-c2');
+    const sourceId = 'kdd-27-' + id;
+    assert.equal(second.sourceId, sourceId);
+    assert.deepEqual(first.events.filter(ev=>ev.kind==='rebuttal').map(ev=>ev.original),
+      ['2026-09-29','2026-10-13']);
+    assert.ok(second.events.every(ev => (ev.sourceId ?? second.sourceId) === sourceId));
+    const paper = second.events.find(ev => ev.kind === 'paper');
+    assert.ok(first.events.find(ev => ev.kind === 'paper').utc < paper.utc);
+    assert.equal(second.events.find(ev => ev.kind === 'abstract').original, '2027-01-18T23:59');
+    assert.equal(paper.utc, '2027-01-26T11:59:00.000Z');
+    assert.deepEqual(second.events.filter(ev => ev.kind === 'rebuttal').map(ev => ev.original),
+      ['2027-03-22', '2027-04-04']);
+    assert.ok(second.events.find(ev => ev.kind === 'notification').original <
+      second.events.find(ev => ev.kind === 'camera-ready').original);
+  }
 });
 test('CCF versions remain separate from ISSN and other identifiers', () => {
   assert.equal(journals.find(x => x.id === 'tro').ccf, 'B');
@@ -32,8 +46,17 @@ test('CCF versions remain separate from ISSN and other identifiers', () => {
 });
 test('date-only events never invent a UTC instant', () => {
   const all = editions.flatMap(e => e.tracks.flatMap(t => t.events));
-  const dateOnly = all.find(e => e.precision === 'date');
-  assert.ok(dateOnly && !dateOnly.utc);
+  const dateOnly = all.filter(e => e.precision === 'date');
+  assert.ok(dateOnly.length > 0);
+  for (const event of dateOnly) {
+    assert.match(event.original, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(event.utc, undefined);
+  }
+  for (const edition of editions) {
+    for (const track of edition.tracks) {
+      if (track.events.length === 0) assert.ok(track.pending.some(item => item.trim()), edition.id);
+    }
+  }
 });
 
 
@@ -102,7 +125,7 @@ test('expanded history covers many conferences and preserves source quality',()=
   assert.ok(rows.some(r=>kinds.get(r.sourceId)==='official-history'));
   for(const row of rows){
     assert.ok(kinds.has(row.sourceId));
-    assert.ok(row.year>=1990&&row.year<=2026);
+    assert.ok(row.year>=1990&&row.year<=new Date().getUTCFullYear()+1);
     assert.ok(row.rate>0&&row.rate<100);
     if(row.accepted!=null&&row.submissions!=null)
       assert.ok(Math.abs(row.rate-100*row.accepted/row.submissions)<0.7);
@@ -156,8 +179,9 @@ test('all curated current conference editions expose the corresponding year home
     assert.ok(conf && source,'missing conference/source for '+edition.id);
     assert.ok(edition.website?.startsWith('https://'),'missing edition-specific website '+edition.id);
     // Curated conference-series homepage may legitimately differ from annual site.
-    assert.equal(edition.websiteSourceId,edition.sourceId,'annual URL requires official source provenance');
-    assert.equal(source.kind,'official-cfp','annual website provenance must be official');
+    const homepage = sources.find(s => s.id === edition.websiteSourceId);
+    assert.equal(homepage?.kind,'official-cfp','annual website provenance must be official');
+    assert.equal(source.kind,'official-cfp','schedule provenance must be official');
   }
 });
 
@@ -234,11 +258,20 @@ test('2027 official CCF venues preserve date-only and reviewable gaps',()=>{
   const iccv=editions.find(e=>e.id==='iccv-2027');
   assert.ok(icra&&iros&&iccv);
   assert.equal(icra.tracks[1].events[0].original,'2026-11-02');
-  assert.equal(icra.tracks[2].events[0].utc,'2026-12-02T07:59:00.000Z');
+  const arts = icra.tracks.find(t => t.id === 'arts').events.find(ev => ev.kind === 'abstract');
+  assert.equal(arts.utc,'2027-01-09T07:59:00.000Z');
+  assert.equal(arts.timezone,'America/Los_Angeles');
+  assert.equal(iros.website, 'https://2027.ieee-iros.org/');
   assert.equal(iros.tracks[0].events[0].precision,'date');
   assert.equal(iros.tracks[0].events[0].utc,undefined);
-  assert.equal(iccv.tracks[0].events.length,0);
-  assert.ok(iccv.tracks[0].pending.length>0);
+  assert.equal(iros.tracks[0].events[0].timezone,undefined);
+  const enrollment = iccv.tracks.find(t => t.id === 'main').events.find(ev => ev.kind === 'abstract');
+  const paper = iccv.tracks.find(t => t.id === 'main').events.find(ev => ev.kind === 'paper');
+  assert.equal(enrollment.original, '2027-03-04');
+  assert.equal(paper.original, '2027-03-11');
+  assert.equal(paper.timezone, 'Etc/GMT+12');
+  assert.equal(paper.utc, undefined);
+  assert.ok(iccv.tracks.some(t => t.id === 'demo') && iccv.tracks.some(t => t.id === 'workshop'));
   assert.equal(conferences.length,386,'CCF formal directory must remain unchanged');
 });
 test('organizer, publisher and institutional acceptance evidence stay distinct',()=>{
@@ -249,9 +282,12 @@ test('organizer, publisher and institutional acceptance evidence stay distinct',
   const neurips=a.find(e=>e.conferenceId==='neurips'&&e.year===2026);
   assert.equal(kinds.get(icml.sourceId),'official-history');
   assert.equal(kinds.get(eccv.sourceId),'publisher-history');
-  assert.equal(kinds.get(neurips.sourceId),'institutional-history');
+  assert.equal(kinds.get(neurips.sourceId),'official-history');
+  assert.equal(kinds.get('hist-neurips-2026-institution'),'institutional-history');
+  assert.match(neurips.note, /hist-neurips-2026-institution/);
   assert.equal(neurips.submissions,30709);
-  assert.equal(neurips.accepted,7900);
+  assert.equal(neurips.accepted,7899);
+  assert.equal(neurips.rate,Number((100*neurips.accepted/neurips.submissions).toFixed(2)));
 });
 
 test('ICCV 2025 final counts and ICML 2026 main-track fact sheet use official sources',()=>{
@@ -359,5 +395,26 @@ test('KDD 2027 specialist Cycle 1 deadlines retain independent official track pr
     assert.ok(track.events.filter(e => e.precision === 'date').every(e => !e.utc));
     assert.ok(kdd.changeLog.some(c => c.date === '2026-11-16' && c.sourceId === sourceId));
   }
-  assert.equal(kdd.tracks.find(t => t.id === 'research-c2').events.length, 0);
+});
+
+test('ICML preserves multiple editions and cites precise clocks from the CFP and author guide', () => {
+  const meetings = editions.filter(e => e.conferenceId === 'icml');
+  assert.ok(meetings.some(e => e.year === 2026));
+  const events = meetings.find(e => e.year === 2027).tracks.find(t => t.id === 'main').events;
+  const paper = events.find(ev => ev.kind === 'paper');
+  assert.equal(events.find(ev => ev.kind === 'abstract').utc, '2027-01-15T11:59:00.000Z');
+  assert.equal(paper.utc, '2027-01-23T11:59:00.000Z');
+  assert.equal(paper.sourceId, 'icml-27-cfp');
+  assert.equal(events.find(ev => ev.kind === 'camera-ready').sourceId, 'icml-27-authors');
+  assert.ok(events.filter(ev => ev.kind === 'notification').every(ev => ev.precision === 'date'));
+});
+
+test('ACL commitment, NAACL Demo extension and SIGGRAPH conflicts stay on the correct stages', () => {
+  const acl = editions.find(e => e.id === 'acl-2027').tracks.find(t => t.id === 'main');
+  assert.equal(acl.events.find(ev => ev.kind === 'commitment').utc, '2027-03-16T11:59:00.000Z');
+  const demo = editions.find(e => e.id === 'naacl-2027').tracks.find(t => t.id === 'demo');
+  assert.equal(demo.events.find(ev => ev.kind === 'paper').utc, '2026-12-12T11:59:00.000Z');
+  const technical = editions.find(e => e.id === 'siggraph-2027').tracks.find(t => t.id === 'technical');
+  const conflicts = technical.events.filter(ev => /conflict/i.test(ev.title));
+  assert.deepEqual(conflicts.map(ev => ev.utc), ['2027-01-29T22:00:00.000Z']);
 });
