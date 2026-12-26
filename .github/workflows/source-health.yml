@@ -1,6 +1,11 @@
 name: Official source health checks
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/sync/discover_editions.py'
+      - '.github/workflows/source-health.yml'
   push:
     branches: [main]
     paths:
@@ -18,24 +23,25 @@ permissions:
   contents: read
 
 concurrency:
-  group: elysiatools-official-sources-main
+  group: elysiatools-official-sources-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 jobs:
   verify:
+    if: github.event_name != 'pull_request'
     permissions:
       contents: read
       issues: write
     timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate structured data
         run: node scripts/validate.mjs
       - name: Test source-health state machine and issue plan
         run: python3 -m unittest discover -s tests -p 'source_health_test.py'
       - name: Restore successful observations
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/source-health/previous.json
           key: source-health-v4-main-${{ github.run_id }}-${{ github.run_attempt }}
@@ -62,13 +68,13 @@ jobs:
           fi
       - name: Save fingerprints and delivery queue
         if: always() && hashFiles('.cache/source-health/current.json') != ''
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/source-health/previous.json
           key: source-health-v4-main-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Upload source report
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: source-health-report
           path: |
@@ -81,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Find untracked editions and recently reported acceptance counts
@@ -96,7 +102,7 @@ jobs:
             "https://codeload.github.com/ccfddl/ccf-deadlines/tar.gz/$rev" -o "$RUNNER_TEMP/leads.tgz"
           "$RUNNER_TEMP/discovery/bin/python" scripts/sync/discover_editions.py "$RUNNER_TEMP/leads.tgz" "$rev"
           cat edition-candidates.md >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: edition-candidates
           path: |

@@ -6,7 +6,7 @@ import { emptyConferenceFilters, stateLabels, type State, type ConferenceFilters
 import { AcademicPage } from './features/AcademicPage';
 import { ToolsPage } from './features/ToolsPage';
 import { calendarICS } from './lib/ics';
-import { deadlineRows, journals as baselineJournals } from './lib/catalog';
+import { deadlineRows, isFuture, journals as baselineJournals } from './lib/catalog';
 import { loadJournalUniverse } from './lib/journalUniverse';
 import { downloadContent, exportAcademic, favoriteLimit, mergeAcademic, parseAcademic, readAcademic, writeAcademic } from './lib/storage';
 import { localZone, type ZoneChoice } from './lib/time';
@@ -155,8 +155,8 @@ export default function App() {
     navigate('conference');
   }
   function exportCalendar() {
-    const rows = deadlineRows.filter(r => academic.conferences.includes(r.conference.id));
-    if (!rows.length) { setToast('关注的会议暂无可导出的时间节点'); return; }
+    const rows = deadlineRows.filter(r => academic.conferences.includes(r.conference.id) && isFuture(r.event));
+    if (!rows.length) { setToast('关注的会议暂无可导出的未来节点'); return; }
     downloadContent('elysiatools-my-deadlines.ics', calendarICS(rows, true,academic.reminderDays), 'text/calendar;charset=utf-8');
     setToast('已生成日历文件');
   }

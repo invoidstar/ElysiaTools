@@ -5,7 +5,7 @@ runs at 03:14 UTC. Monday through Saturday it checks active official calls and
 the classification directory. Sunday, a relevant push to main or a manual run
 also checks historical evidence, publisher metrics and journal acceptance pages,
 and runs the separate read-only discovery job. Journal rankings stay pinned.
-This workflow never publishes candidate data to the site.
+Pull requests touching discovery or its workflow run only the read-only discovery job. This workflow never publishes candidate data to the site.
 
 ## Weekly review
 

@@ -442,6 +442,15 @@
           },
           {
             "kind": "rebuttal",
+            "title": "Author rebuttal opens",
+            "precision": "date",
+            "original": "2026-09-29",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ads",
+            "id": "ads-c1-response-opens"
+          },
+          {
+            "kind": "rebuttal",
             "title": "Author rebuttal closes",
             "precision": "date",
             "original": "2026-10-13",
@@ -868,6 +877,11 @@
         "date": "2026-12-26",
         "note": "Added AI for Sciences · Cycle 2 from its own CFP, including the March 22–April 4 rebuttal window.",
         "sourceId": "kdd-27-ai4sciences"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Confirmed the opening of the independent ADS Cycle 1 rebuttal period on September 29.",
+        "sourceId": "kdd-27-ads"
       }
     ],
     "website": "https://kdd2027.kdd.org/",

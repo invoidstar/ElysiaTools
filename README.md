@@ -13,7 +13,7 @@ ElysiaTools uses React, TypeScript and Vite and runs exclusively on **GitHub Pag
 | Module | Features |
 | --- | --- |
 | Home | Unified search, recent submission deadlines and research shortcuts |
-| Conferences | 386 CCF conference identities, 31 annual editions across 30 conferences, 51 tracks and 229 dated events. Edition selection, track filters, local calendars and ICS |
+| Conferences | 386 CCF conference identities, 31 annual editions across 30 conferences, 51 tracks and 230 dated events. Edition selection, track filters, local calendars and ICS |
 | Journals | **23,100 unique journal identities**; name/ISSN search, CAS 2025 historical divisions, XinRui 2026 divisions, JCR 2025 quartiles, JIF 2025, CCF 2026 classifications, subject-specific filters, JIF ranges, official acceptance disclosures and comparison CSV |
 | My Academic | Browser-local favorites, notes, saved searches, optional ICS alarms and backup preview with merge or replace |
 | Tools | DOI / arXiv / ISSN resolver plus DOI (Crossref) / arXiv (OpenAlex) metadata-to-BibTeX import; local parser, dedupe, sort, copy and export |
@@ -80,7 +80,7 @@ The former online “同步期刊评价数据” function remains removed. A sta
 - **Journal acceptance** has a [separate dataset](data/journal-acceptance.json). The first four disclosures cover RA-L, T-RO and JSLHR. Undated typical rates have a distinct label. The site never derives a rate from JIF or indexed output.
 - **Conference deadlines** come from official dates or calls. The directory covers 386 names. As of 26 December 2026, 27 editions are for 2027. A recorded edition may have only meeting dates. Missing editions, announced gaps, review needs and closed rounds have separate labels.
 - The homepage and deadline filters prioritize abstracts, registration and paper submission. ARR commitments, revisions, supplementary material and decisions remain in timelines and calendars. An already closed registration can restrict eligibility for a future paper deadline. Verify the track requirements before planning a submission.
-- Precise deadlines follow the selected timezone across display, filtering and month view. The 126 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
+- Precise deadlines follow the selected timezone across display, filtering and month view. The 127 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
 - The [source workflow](.github/workflows/source-health.yml) monitors official calls daily. A weekly job discovers new editions and cycles and checks historical and journal sources. Candidate evidence goes into a review queue. Only reviewed changes should reach the site.
 - The data audit checks source types, timing and provenance. See the [authorization checklist](docs/PROVENANCE_AND_AUTHORIZATION.md) for evidence still required before changing provider snapshots.
 

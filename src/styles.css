@@ -390,4 +390,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .filter-panel button.mobile-filters{display:block;grid-column:1/-1;margin:12px 0 0;width:100%;padding:10px 8px;font-weight:600;font-size:12px;background:var(--primary-soft);border-radius:8px;color:var(--primary)}
  .filter-panel button.mobile-filters[aria-expanded=false]~*{display:none!important}
  .header-actions .zone-picker select{width:86px;max-width:100%}
+ .comparison-modal .modal-heading>div{min-width:0;overflow-wrap:anywhere}
+ .comparison-modal .modal-foot .row{flex-wrap:wrap}
+ .comparison-modal .modal-foot .secondary-button{padding:8px 10px}
 }

@@ -45,7 +45,7 @@
 
 ## V1.9.0 · 2026-12-26
 
-- Expanded 17 editions to 31, 27 tracks to 51 and 109 events to 229. Added ICML and ICCV 2027 milestones, KDD second cycles and ACL commitment. Corrected NeurIPS 2026 from the final organizer release.
+- Expanded 17 editions to 31, 27 tracks to 51 and 109 events to 230. Added ICML and ICCV 2027 milestones, KDD second cycles and ACL commitment. Corrected NeurIPS 2026 from the final organizer release.
 - Built a [weekly discovery queue and daily monitor](SOURCE_MONITOR.md) with field-level evidence, persistent failure review and notification retries. Journal ratings stay fixed. Journal acceptance rates are reviewed independently.
 - Simplified home and catalogue pages. Added timezone-consistent range search, edition and track selection, saved filters, notes, calendar reminders, annual journal ID retention and backup previews.
 - Linked comparisons and CSV to loaded OpenAlex history and verified publisher disclosures. Preserved missing years, matched JCR subjects and fixed in-flight citation imports.

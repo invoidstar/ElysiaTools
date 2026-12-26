@@ -25,6 +25,8 @@ test('KDD submission cycles have independent schedules and track-specific eviden
     const second = kdd.tracks.find(x => x.id === id + '-c2');
     const sourceId = 'kdd-27-' + id;
     assert.equal(second.sourceId, sourceId);
+    assert.deepEqual(first.events.filter(ev=>ev.kind==='rebuttal').map(ev=>ev.original),
+      ['2026-09-29','2026-10-13']);
     assert.ok(second.events.every(ev => (ev.sourceId ?? second.sourceId) === sourceId));
     const paper = second.events.find(ev => ev.kind === 'paper');
     assert.ok(first.events.find(ev => ev.kind === 'paper').utc < paper.utc);
