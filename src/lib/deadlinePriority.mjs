@@ -2,6 +2,8 @@
 const submissionKinds=new Set(['abstract','paper']);
 export const isSubmissionEvent=event=>submissionKinds.has(event.kind);
 export const isPrimaryTrack=track=>{
+  if(track.role)return track.role==='primary';
+  // Fallback only for callers supplying an older, unclassified track.
   const id=String(track.id||'').toLowerCase();
   const name=String(track.name||'').toLowerCase();
   if(/workshop|tutorial|industry|applied|\barts?\b|demo|competition|community/.test(id+' '+name))

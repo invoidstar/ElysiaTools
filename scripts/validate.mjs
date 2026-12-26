@@ -92,13 +92,15 @@ for (const e of editions) {
   unique(e.tracks.map(t => t.id), 'track in ' + e.id);
   tracks += e.tracks.length;
   for (const t of e.tracks) {
+    check(['primary','special'].includes(t.role),'track requires explicit primary or special role: '+e.id+'/'+t.id);
+    if(t.registrationRequired) check(t.events.some(ev=>ev.kind==='abstract'),'missing mandatory abstract date: '+e.id+'/'+t.id);
     check(t.id && t.name && Array.isArray(t.pending) && Array.isArray(t.events), 'bad track: ' + t.id);
     check(t.events.length || t.pending.some(v => v.trim()), 'empty track needs a pending item: ' + e.id + '/' + t.id);
     if (t.sourceId) source(t.sourceId, t.id);
     unique(t.events.map(ev => ev.id), 'events in ' + e.id + '/' + t.id);
     for (const event of t.events) {
       events++;
-      check(event.id && event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision'].includes(event.kind), 'bad event: ' + event.id);
+      check(event.id && event.title && ['abstract','paper','commitment','supplement','rebuttal','notification','camera-ready','review','revision','finalization'].includes(event.kind), 'bad event: ' + event.id);
       check(['minute','date'].includes(event.precision), 'missing precision: ' + event.id);
       const context = e.id + '/' + t.id + '/' + event.id;
       if (event.timezone != null) {

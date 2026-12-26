@@ -23,6 +23,8 @@ The initial CCF facts were curated from the formal directory with reference to a
 
 No entity should use its free-text name alone as a join key.
 
+Each track declares its role (primary or special). Keep rolling deadlines in separate submission cycles so a previous abstract cutoff cannot block the following month. Set registrationRequired only when required by the official call. The entry filter excludes tracks with an elapsed recorded abstract or enrollment date, including optional ones. This conservative filter does not guarantee eligibility.
+
 ## 3. Deadline representation
 
 An exact AoE paper deadline is modeled as follows:

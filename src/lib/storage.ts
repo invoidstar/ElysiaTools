@@ -26,7 +26,7 @@ export function normalizeAcademic(input: unknown): AcademicState {
       keyword: String(item.keyword ?? '').slice(0, 150),
       grade: String(item.grade ?? '').slice(0, 8),
       field: String(item.field ?? '').slice(0, 100),
-      status: ['upcoming','closed','tbd','untracked','review','recorded'].includes(String(item.status)) ? String(item.status) : '',
+      status: ['upcoming','closed','tbd','untracked','review','recorded','entry'].includes(String(item.status)) ? String(item.status) : '',
       from: /^\d{4}-\d{2}-\d{2}$/.test(String(item.from)) ? String(item.from) : '',
       to: /^\d{4}-\d{2}-\d{2}$/.test(String(item.to)) ? String(item.to) : '',
       historyOnly: item.historyOnly===true,

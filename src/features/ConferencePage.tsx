@@ -82,7 +82,7 @@ export function ConferencePage({ filters, onFilters, academic, toggleFavorite, o
         <select id="conf-field" className="select-input" value={filters.field} onChange={e => change('field', e.target.value)}><option value="">全部领域</option>{fields.map(f => <option key={f} value={f}>{f}</option>)}</select>
         <label className="filter-label" htmlFor="conf-state">截稿状态</label>
         <select id="conf-state" className="select-input" value={filters.status} onChange={e => change('status', e.target.value)}>
-          <option value="">全部状态</option><option value="recorded">已收录年度资料</option>
+          <option value="">全部状态</option><option value="entry">尚有截稿 · 排除已过摘要的轮次</option><option value="recorded">已收录年度资料</option>
           {Object.entries(stateLabels).map(([value,name])=><option key={value} value={value}>{name}</option>)}
         </select>
         <label className="filter-label" htmlFor="conf-track">投稿轨道</label>
@@ -117,12 +117,12 @@ export function ConferencePage({ filters, onFilters, academic, toggleFavorite, o
                 <span className="venue-monogram">{conf.acronym.slice(0, 2).toUpperCase()}</span>
                 <span className="venue-identity"><span className="venue-title">{conf.acronym} <GradeTag grade={conf.ccf} year={conf.ccfYear} /></span><span className="venue-subtitle">{conf.name}</span><span className="venue-field">{conf.fieldZh} {history && <span className="acceptance-tiny">· {history.year} 录用率 {history.rate}% · {acceptanceSourceLabel(getSource(history.sourceId)?.kind)}</span>}</span></span>
               </button>
-              <div className="deadline-wrapper"><button className="deadline-cell" onClick={() => openConference(conf.id)}>
+              <div className="deadline-wrapper"><button className="deadline-cell" onClick={() => openConference(conf.id+(row && state==='upcoming'?'/'+row.track.id:''))}>
                 {state === 'upcoming' && row ? <>
                   <span className="deadline-main">{displayEvent(row.event, zone)}</span>
                   <span className="deadline-sub">{row.edition.year} · {isPrimaryTrack(row.track)?'主会':'专项 Track'} · {row.track.name} · {kindLabel[row.event.kind]}</span>
                   {row.event.kind==='paper' && row.track.events.some(e=>e.kind==='abstract' && !isFuture(e,now)) &&
-                    <span className="deadline-sub">摘要或注册已截止，请核实投稿资格</span>}
+                    <span className="deadline-sub">{row.track.registrationRequired?'仅限已登记作者':'摘要或注册已截止，请核实投稿资格'}</span>}
                   <span className="countdown-small"><Clock3 size={13} /> {row.event.precision==='minute'?countdown(row.event,now):'具体时刻待公布'}</span>
                 </> : <><span className={state==='closed'?'state-closed':'state-tbd'}>{stateLabels[state]}</span>
                   <span className="deadline-sub">{edition ? edition.year+' 届 · 核验 '+edition.verifiedAt : '查看官网与历年记录'}</span></>}
@@ -143,7 +143,7 @@ export function ConferencePage({ filters, onFilters, academic, toggleFavorite, o
           <div className="calendar-toolbar"><div><strong>{year} 年 {monthNumber + 1} 月</strong><small>按当前所选时区排列</small></div><div className="month-controls"><button aria-label="上个月" onClick={() => setMonth(new Date(year, monthNumber - 1, 1))}><ChevronLeft size={18} /></button><button onClick={() => setMonth(toMonth(todayKey))}>本月</button><button aria-label="下个月" onClick={() => setMonth(new Date(year, monthNumber + 1, 1))}><ChevronRight size={18} /></button></div></div>
           <div className="calendar-grid">{['一','二','三','四','五','六','日'].map(day => <div key={day} className="calendar-weekday">周{day}</div>)}
             {Array.from({length: firstOffset}, (_, i) => <div className="calendar-day blank" key={'b' + i} />)}
-            {Array.from({length: countDays}, (_, i) => { const day = i + 1; const key = monthKey(month) + '-' + String(day).padStart(2, '0'); const items = byDay.get(day) || []; return <div className={'calendar-day ' + (key === todayKey ? 'is-today' : '')} key={day}><span className="day-number">{day}</span>{items.slice(0, expandedDay===key?items.length:3).map(row => <button key={row.edition.id + row.track.id + row.event.id} title={row.track.name + ' · ' + row.event.title} className={'calendar-event event-' + row.event.kind} onClick={() => openConference(row.conference.id)}><span>{row.conference.acronym}</span><small>{kindLabel[row.event.kind]}</small></button>)}{items.length > 3 && <button className="calendar-more" aria-expanded={expandedDay===key} onClick={()=>setExpandedDay(expandedDay===key?'':key)}>{expandedDay===key?'收起':'+'+(items.length-3)+' 个节点'}</button>}</div>; })}
+            {Array.from({length: countDays}, (_, i) => { const day = i + 1; const key = monthKey(month) + '-' + String(day).padStart(2, '0'); const items = byDay.get(day) || []; return <div className={'calendar-day ' + (key === todayKey ? 'is-today' : '')} key={day}><span className="day-number">{day}</span>{items.slice(0, expandedDay===key?items.length:3).map(row => <button key={row.edition.id + row.track.id + row.event.id} title={row.track.name + ' · ' + row.event.title} className={'calendar-event event-' + row.event.kind} onClick={() => openConference(row.conference.id+'/'+row.track.id)}><span>{row.conference.acronym}</span><small>{kindLabel[row.event.kind]}</small></button>)}{items.length > 3 && <button className="calendar-more" aria-expanded={expandedDay===key} onClick={()=>setExpandedDay(expandedDay===key?'':key)}>{expandedDay===key?'收起':'+'+(items.length-3)+' 个节点'}</button>}</div>; })}
           </div>
           <div className="calendar-caption"><span className="tiny-dot" /> 仅显示已记录的官方时间。仅公布日期的事件不进行跨时区推算。</div>
         </div>}

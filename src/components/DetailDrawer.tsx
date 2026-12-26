@@ -14,6 +14,7 @@ import { downloadContent } from '../lib/storage';
 import type { AcademicState, DeadlineRow, Journal } from '../types';
 
 interface Props {
+  initialTrack?: string;
   journalRecord?: Journal;
   kind: 'conference' | 'journal';
   id: string;
@@ -25,7 +26,7 @@ interface Props {
   now: number;
 }
 
-export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggleFavorite, toggleCompare, zone, now }: Props) {
+export function DetailDrawer({ initialTrack, journalRecord, kind, id, onClose, academic, toggleFavorite, toggleCompare, zone, now }: Props) {
   const [conferenceLinks,setConferenceLinks]=useState<Map<string,ConferenceWebsiteRecord>>(new Map());
   useEffect(()=>{
     if(kind!=='conference')return;
@@ -40,7 +41,7 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
   const [editionId,setEditionId]=useState('');
   const choices=c?getEditions(c.id):[];
   const edition=choices.find(e=>e.id===editionId) ?? choices[0];
-  const [trackId,setTrackId]=useState('');
+  const [trackId,setTrackId]=useState(()=>edition?.tracks.some(t=>t.id===initialTrack)?initialTrack||'':'');
   if (!c && !j) return null;
   const item = c || j!;
   const saved = c ? academic.conferences.includes(id) : academic.journals.includes(id);
@@ -82,6 +83,7 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
             {!edition && <div className="notice-soft"><Info size={17} /> 当前尚未收录有官方来源的当届日程。历史日期不会自动套用。</div>}
             {edition?.tracks.filter(track=>!trackId || track.id===trackId).map(track => <div key={track.id} className="track-block">
               <div className="track-heading"><span className="track-index" /><strong>{track.name}</strong><span>{track.events.length} 个已记录节点</span></div>
+              {track.registrationRequired && <p className="small-note">本轮必须先登记摘要，未按时登记的作者请查看其他轮次。</p>}
               {track.events.length ? <div className="track-events">{track.events.map(event => {
                 const row: DeadlineRow = { conference: c, edition, track, event };
                 const source = sourceForRow(row);

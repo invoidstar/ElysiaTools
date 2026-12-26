@@ -34,12 +34,16 @@ export function conferenceResults(items: Conference[], filters: ConferenceFilter
     if ((filters.historyOnly && !history) || !matches(conf,filters.keyword) ||
         (filters.grade && conf.ccf!==filters.grade) || (filters.field && conf.field!==filters.field)) return [];
     const edition = getEdition(conf.id);
-    const tracks = edition?.tracks.filter(t=>!track || isPrimaryTrack(t)===(track==='primary')) ?? [];
+    const tracks = edition?.tracks.filter(t=>{
+      if (track && isPrimaryTrack(t)!==(track==='primary')) return false;
+      if (status==='entry' && t.events.some(e=>e.kind==='abstract' && !isFuture(e,now))) return false;
+      return true;
+    }) ?? [];
     if (track && !tracks.length) return [];
     const events = editionRows(edition).filter(r=>tracks.includes(r.track));
     const submissions = events.filter(r=>isSubmissionEvent(r.event));
     const state = stateFor(edition ? {...edition,tracks} : undefined,submissions,now);
-    if (status && (status==='recorded' ? !edition : status!==state)) return [];
+    if (status && (status==='recorded' ? !edition : status==='entry' ? state!=='upcoming' : status!==state)) return [];
     let row = pickNextDeadline(submissions,now);
     const inRange = (r:DeadlineRow) => {
       const day = eventDay(r.event,zone);

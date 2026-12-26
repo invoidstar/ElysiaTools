@@ -32,7 +32,7 @@ test('conference discovery distinguishes the CCF directory, verified editions an
   assert.equal(isPrimaryTrack(find(results({track:'special'}),'sigkdd').row.track),false);
 });
 test('initial submission search excludes later stages but keeps them in the calendar',()=>{
-  for(const kind of ['commitment','revision','supplement','notification'])assert.ok(!isSubmissionEvent({kind}));
+  for(const kind of ['commitment','revision','supplement','notification','finalization'])assert.ok(!isSubmissionEvent({kind}));
   const acl=find(results({},'utc',Date.parse('2027-02-01T00:00:00Z')),'acl');
   assert.equal(acl.state,'closed');
   assert.ok(acl.events.some(r=>r.event.kind==='commitment'));
@@ -90,4 +90,29 @@ test('BibTeX sorting mirrors output and dedupe preserves balanced DOI punctuatio
   const parsed=parseBibtex('@article{a,year={2025},eprint={2601.01234v1}}\n@article{z,year={2026},url={https://arxiv.org/pdf/2601.01234v3.pdf}}');
   assert.deepEqual(sortedBibtex(parsed.entries).map(e=>e.key),['z','a']);
   assert.equal(analyzeBibtex(parsed).duplicateIds.length,1);
+});
+
+test('tutorial calls, author actions and USENIX review cycles keep distinct purposes',()=>{
+  const cvpr=find(results({track:'special'}),'cvpr');
+  assert.equal(cvpr.row.track.id,'tutorial');
+  assert.equal(cvpr.row.event.utc,'2027-01-12T07:59:00.000Z');
+  assert.equal(find(results({track:'primary'}),'cvpr').state,'closed');
+  assert.equal(find(results({track:'primary'}),'chi').state,'closed');
+  assert.equal(editionRows(getEditions('chi')[0]).filter(r=>r.event.kind==='finalization').length,3);
+  for(const t of getEditions('usenix-security')[0].tracks)
+    assert.equal(t.events.filter(e=>e.kind==='rebuttal').length,2);
+});
+
+test('rolling submission windows separate registered authors from future entry points',()=>{
+  const vldb=find(results({track:'primary'}),'vldb');
+  assert.equal(vldb.row.event.utc,'2027-01-02T01:00:00.000Z');
+  assert.equal(vldb.row.track.registrationRequired,true);
+  assert.equal(vldb.edition.tracks.length,12);
+  const next=find(results({track:'primary',status:'entry'}),'vldb');
+  assert.equal(next.row.event.utc,'2027-01-26T01:00:00.000Z');
+  assert.equal(next.row.track.id,'research-2027-02');
+  assert.equal(next.row.event.kind,'abstract');
+  assert.equal(find(results({track:'primary',status:'entry'}),'esorics').row.track.id,'winter');
+  assert.equal(find(results({track:'primary'}),'icdcs').row.event.precision,'date');
+  assert.equal(find(results({track:'primary'}),'sig-metrics').row.track.id,'cycle-3');
 });

@@ -144,7 +144,7 @@ export default function App() {
   function saveFilter() {
     const f = confFilters;
     if(academic.savedFilters.length>=20){setToast('已保存 20 组条件，请先删除不再使用的筛选');return;}
-    const label = [f.keyword || '会议', f.grade ? 'CCF ' + f.grade : '', f.field, f.status==='recorded' ? '有年度资料' : stateLabels[f.status as State],f.track==='primary'?'主会':f.track==='special'?'专项':'',f.scope==='next'?'最近节点':'',f.historyOnly?'有录用统计':'',f.from,f.to].filter(Boolean).join(' · ').slice(0, 60);
+    const label = [f.keyword || '会议', f.grade ? 'CCF ' + f.grade : '', f.field, f.status==='entry'?'排除已过摘要的轮次':f.status==='recorded' ? '有年度资料' : stateLabels[f.status as State],f.track==='primary'?'主会':f.track==='special'?'专项':'',f.scope==='next'?'最近节点':'',f.historyOnly?'有录用统计':'',f.from,f.to].filter(Boolean).join(' · ').slice(0, 60);
     setAcademic(prev => ({ ...prev, savedFilters: [...prev.savedFilters, { ...f,id: String(Date.now()), label }] }));
     setToast('已保存当前会议筛选');
   }
@@ -217,7 +217,7 @@ export default function App() {
         <button className="primary-button" onClick={()=>{setAcademic(prev=>mergeAcademic(prev,backup));setBackup(null);setToast('已合并备份');}}>合并备份</button></div>
     </section></div>}
     <Suspense fallback={null}>
-    {((activePage === 'conference' || activePage === 'journal') && detailId) && <DetailDrawer key={activePage+detailId} journalRecord={activePage==='journal'?journalList.find(j=>j.id===detailId):undefined} kind={activePage} id={detailId} onClose={()=>navigate(activePage)} academic={academic} toggleFavorite={toggleFavorite} toggleCompare={toggleCompare} zone={zone} now={now}/>}
+    {((activePage === 'conference' || activePage === 'journal') && detailId) && <DetailDrawer key={route} initialTrack={route.split('/')[2]} journalRecord={activePage==='journal'?journalList.find(j=>j.id===detailId):undefined} kind={activePage} id={detailId} onClose={()=>navigate(activePage)} academic={academic} toggleFavorite={toggleFavorite} toggleCompare={toggleCompare} zone={zone} now={now}/>}
     {compareOpen && <JournalCompare journals={journalList} academic={academic} toggleCompare={toggleCompare} onClose={()=>setCompareOpen(false)}/>}
     </Suspense>
     {toast && <div className="toast" role="status"><Check size={17}/>{toast}</div>}
