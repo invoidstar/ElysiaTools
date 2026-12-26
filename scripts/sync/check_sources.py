@@ -289,8 +289,18 @@ def inspect(sources, prior, get=fetch, *, delay=HOST_DELAY):
     snapshot={"version":FINGERPRINT_VERSION,"updatedAt":now,"sources":snapshots,"outages":outages}
     return report,snapshot
 
+def journal_platform(url):
+    host = (urlsplit(url).hostname or "").rstrip(".").removeprefix("www.")
+    # Society-branded Wiley journal sites share one delivery platform.
+    if host.endswith(".onlinelibrary.wiley.com"):
+        return "onlinelibrary.wiley.com"
+    return host
+
+
 def queue_notifications(prior, report):
     pending = list(prior.get("pendingDelivery", []))
+    grouped = {}
+    fresh = []
     for row in report["results"]:
         for action in ("changed", "outage", "recovered"):
             if not (row["state"] == action or row.get("alert") == action or
@@ -298,8 +308,21 @@ def queue_notifications(prior, report):
                 continue
             item = {k: v for k, v in row.items() if k not in ("signals","finalUrl")}
             item.update(checkedAt=report["checkedAt"], action=action)
-            item["token"] = digest(json.dumps(item, sort_keys=True).encode())
-            pending.append(item)
+            if row.get("kind") == "journal-acceptance" and action in ("outage", "recovered"):
+                host = journal_platform(row["url"])
+                group = grouped.setdefault((host, action), {
+                    "id": "journal-platform-" + host, "platform": host, "members": [],
+                    "action": action, "checkedAt": report["checkedAt"]})
+                group["members"].append({k: row[k] for k in ("id", "url", "failures", "since") if k in row})
+            else:
+                fresh.append(item)
+    # Keep page-level state, errors and change reviews independent. Only the
+    # delivery of simultaneous journal availability alerts is consolidated.
+    for group in grouped.values():
+        group["members"].sort(key=lambda x: x["id"])
+    for item in [*fresh, *grouped.values()]:
+        item["token"] = digest(json.dumps(item, sort_keys=True).encode())
+        pending.append(item)
     return pending
 
 
@@ -328,6 +351,14 @@ def report_markdown(report):
                 lines.append(f"- [{r['id']}]({r['url']}) — {html.escape(r.get('error',state))}")
                 if r.get("failures"):
                     lines.append(f"  - Consecutive failures: {r['failures']}")
+    journals = [r for r in report["results"] if r.get("kind") == "journal-acceptance" and r["state"] == "unreachable"]
+    if journals:
+        lines += ["", "### Manual journal checks by publishing platform", "",
+                  "Check the original pages before refreshing rates. No unavailable value was overwritten."]
+        for host in sorted({journal_platform(r["url"]) for r in journals}):
+            links = [f"[{r['id'].removeprefix('journal-rate-').rsplit('-', 1)[0]}]({r['url']})"
+                     for r in journals if journal_platform(r["url"]) == host]
+            lines.append(f"- **{host}** ({len(links)}) · " + ", ".join(links))
     return "\n".join(lines)+"\n"
 
 def journal_sources(rows):

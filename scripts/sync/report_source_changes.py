@@ -16,8 +16,20 @@ def review_title(row):
 
 def review_body(row, checked_at):
     kind = row.get("action", "changed")
-    details = [f"Source: {row['url']}", f"Observed (UTC): {row.get('checkedAt', checked_at)}"]
-    if kind == "outage":
+    details = [f"Observed (UTC): {row.get('checkedAt', checked_at)}"]
+    if row.get("members"):
+        details.insert(0, f"Journal platform: {row['platform']}")
+        details.append("Manual verification needed for these journal pages. Prior observations retained."
+                       if kind == "outage" else
+                       "These pages responded again. This does not establish recovery of the entire platform.")
+        links = []
+        for member in row["members"]:
+            label = f"- [{member['id']}]({member['url']})"
+            if kind == "outage":
+                label += f" · {member['failures']} consecutive failures since {member['since']}"
+            links.append(label)
+        details.append("\n".join(links))
+    elif kind == "outage":
         details += [f"Failed {row['failures']} consecutive checks since {row['since']}.",
                     "Check availability, redirects and expected academic content. The previous good snapshot was retained."]
     elif kind == "recovered":
@@ -35,6 +47,8 @@ def review_body(row, checked_at):
                     details.append("More changes in the Actions source-health-report artifact.")
         details.append("Check the official edition, track, time zone and count denominator. "
                        "Page changes alone do not justify editing data.")
+    if not row.get("members"):
+        details.insert(0, f"Source: {row['url']}")
     if row.get("token"):
         details.append("<!-- elysia-source-" + row["token"] + " -->")
     return "\n\n".join(details) + "\n"

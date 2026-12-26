@@ -224,6 +224,44 @@ class SourceHealthTest(unittest.TestCase):
         _, reader = monitor.visible(b"<p>Acceptance rate: 25.1%</p>")
         self.assertEqual(monitor.signals(reader, sources[0]["kind"]), ["Acceptance rate: 25.1%"])
 
+    def test_journal_outages_share_a_platform_issue_and_recover_individually(self):
+        rows = [{"journalId":str(i), "url":"https://"+host+"/journal/"+str(i)}
+                for i,host in enumerate(["onlinelibrary.wiley.com", "ietresearch.onlinelibrary.wiley.com",
+                                         "another-wiley.com"])]
+        sources = list(monitor.journal_sources(rows))
+        snapshot = {}
+        for _ in range(monitor.FAILURE_THRESHOLD):
+            report, snapshot = monitor.inspect(sources, snapshot, lambda _: {"ok":False, "error":"HTTP"},delay=0)
+        self.assertEqual(report["summary"]["unreachable"], 3)
+        self.assertEqual(len(snapshot["outages"]), 3)
+        self.assertIn("**onlinelibrary.wiley.com** (2)",monitor.report_markdown(report))
+        deliveries = monitor.queue_notifications({}, report)
+        self.assertEqual(len(deliveries),2)
+        self.assertEqual(len(deliveries[0]["members"]),2)
+        self.assertEqual(monitor.queue_notifications({}, {**report, "results":[report["results"][1],
+                         report["results"][0],report["results"][2]]}),deliveries)
+        initial = review.make_plan({**report,"deliveries":deliveries},[])[0]
+        self.assertEqual(initial["action"], "create")
+        self.assertEqual(initial["body"].count("consecutive failures"),2)
+        report, snapshot = monitor.inspect(sources,snapshot,
+               lambda s: {"ok":True,"fingerprint":"ok"} if s==sources[0] else {"ok":False},delay=0)
+        self.assertEqual(len(snapshot["outages"]),2)
+        deliveries = monitor.queue_notifications({},report)
+        self.assertEqual(len(deliveries),1)
+        plan = review.make_plan({**report,"deliveries":deliveries},
+                                [{"number":4,"title":initial["title"],"state":"OPEN"}])[0]
+        self.assertEqual(plan["action"],"comment")
+        self.assertIn(rows[0]["url"],plan["body"])
+        self.assertNotIn(rows[1]["url"],plan["body"])
+
+    def test_changes_on_the_same_journal_platform_still_have_independent_reviews(self):
+        changes = [{"id":str(i),"url":"https://onlinelibrary.wiley.com/journal/"+str(i),
+                    "kind":"journal-acceptance","state":"changed"} for i in (10,11)]
+        report={"checkedAt":"2026-12-26","results":changes}
+        deliveries=monitor.queue_notifications({},report)
+        self.assertEqual([d["id"] for d in deliveries],["10","11"])
+        self.assertNotEqual(deliveries[0]["token"], deliveries[1]["token"])
+
     def test_unreachable_page_alert_once_then_recovery(self):
         snapshot = self.prior
         alerts = []
