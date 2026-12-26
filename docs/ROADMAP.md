@@ -53,7 +53,7 @@
 
 ## V2.0.0 · 2026-12-26
 
-- Reviewed all 58 CCF A identities for the 2027 season, recording 49 with at least one primary submission date, one rolling policy, seven awaiting confirmed submission dates and one series under review. Expanded the 2027 B/C selection to 30 editions.
+- Reviewed all 58 CCF A identities for the 2027 season, recording 49 with at least one primary submission date, one rolling policy, seven awaiting confirmed submission dates and one series under review. Expanded the 2027 B/C selection to 31 editions. Covered the early SIGMOD and PODS 2028 calls separately.
 - Added the annual report, independent official review queue, bounded parallel source checks and community feed fallback. Each official host is queried serially.
 - Added 30-day and 90-day initial submission searches, filtered ICS, next-round navigation and deep links with edition and track. Kept prior links functional.
 - Expanded conference history to 1,068 records across 277 series. Added source-specific limits for the IEEE VR special issue and pre-journal UbiComp statistics.

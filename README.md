@@ -13,7 +13,7 @@ ElysiaTools uses React, TypeScript and Vite and runs exclusively on **GitHub Pag
 | Module | Features |
 | --- | --- |
 | Home | Unified search, recent submission deadlines and research shortcuts |
-| Conferences | 386 CCF conference identities, 91 annual editions across 89 conferences, 201 tracks and 846 dated events. Edition selection, track filters, local calendars and ICS |
+| Conferences | 386 CCF conference identities, 94 annual editions across 90 conferences, 209 tracks and 894 dated events. Edition selection, track filters, local calendars and ICS |
 | Journals | **23,100 unique journal identities**; name/ISSN search, CAS 2025 historical divisions, XinRui 2026 divisions, JCR 2025 quartiles, JIF 2025, CCF 2026 classifications, subject-specific filters, JIF ranges, official acceptance disclosures and comparison CSV |
 | My Academic | Browser-local favorites, notes, saved searches, optional ICS alarms and backup preview with merge or replace |
 | Tools | DOI / arXiv / ISSN resolver plus DOI (Crossref) / arXiv (OpenAlex) metadata-to-BibTeX import; local parser, dedupe, sort, copy and export |
@@ -29,10 +29,10 @@ Light/dark mode and responsive layouts are included.
 | CCF 等级 | 目录总数 | 已有主会摘要或全文日期 | 无固定截止的滚动投稿 | 已核实届次，待核实截稿 | 新届资料待核实，已登记跟踪 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | A | 58 | 49 | 1 | 7 | 1 |
-| B | 132 | 16 | 0 | 1 | 0 |
+| B | 132 | 17 | 0 | 1 | 0 |
 | C | 196 | 13 | 0 | 0 | 0 |
 
-点击会议页的核验数字可查看相应会议。选择未来 30 或 90 天主会，筛选器将按所选时区列出未来摘要或全文，并排除已过注册或摘要的轮次。导出截稿 ICS 会包含当前筛选结果的全部未来摘要、注册和全文节点。需要修订、缴费或终稿提醒时，在详情中按届次和轨道导出完整日程。日历文件是导出时的快照。
+点击会议页的核验数字可查看对应届次。普通检索同时查找各届日程，例如 SIGMOD 2028 的第一轮投稿发生在 2027 年 1 月。选择未来 30 或 90 天主会，筛选器将按所选时区列出未来摘要或全文，并排除已过注册或摘要的轮次。导出截稿 ICS 会包含当前筛选结果的全部未来摘要、注册和全文节点。需要修订、缴费或终稿提醒时，在详情中按届次和轨道导出完整日程。日历文件是导出时的快照。
 
 ## Journal data coverage
 
@@ -92,9 +92,9 @@ The former online “同步期刊评价数据” function remains removed. A sta
 
 - **Annual ratings** stay on their reviewed releases. Replace a snapshot only when a new release, an official correction and the applicable evidence warrant it. A weekly check never updates these ratings.
 - **Journal acceptance** has a [separate dataset](data/journal-acceptance.json). 23 disclosures cover 22 journals. Annual rates, editorial estimates and publisher snapshots with an unspecified year have separate labels and filters. The site never derives a rate from JIF or indexed output.
-- **Conference deadlines** come from official dates or calls. The directory covers 386 names. As of 26 December 2026, 87 editions are for 2027. A recorded edition may have only meeting dates. Missing editions, announced gaps, review needs and closed rounds have separate labels.
+- **Conference deadlines** come from official dates or calls. The directory covers 386 names. As of 26 December 2026, 88 editions are for 2027 and 2 are for 2028. A recorded edition may have only meeting dates. Missing editions, announced gaps, review needs and closed rounds have separate labels.
 - The homepage and deadline filters prioritize abstracts, registration and paper submission. ARR commitments, revisions, supplementary material and decisions remain in timelines and calendars. An already closed registration can restrict eligibility for a future paper deadline. Verify the track requirements before planning a submission.
-- Precise deadlines follow the selected timezone across display, filtering and month view. The 483 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
+- Precise deadlines follow the selected timezone across display, filtering and month view. The 507 date-only events keep their announced dates and use all-day calendar entries. Calendar exports are snapshots. Import them again after a change.
 - The [source workflow](.github/workflows/source-health.yml) monitors official calls daily. A weekly job discovers new editions and cycles and checks historical and journal sources. Candidate evidence goes into a review queue. Only reviewed changes should reach the site.
 - The data audit checks source types, timing and provenance. See the [authorization checklist](docs/PROVENANCE_AND_AUTHORIZATION.md) for evidence still required before changing provider snapshots.
 

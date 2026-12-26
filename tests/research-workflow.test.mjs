@@ -185,3 +185,19 @@ test('review filters survive a backup, unknown presets cannot hide the catalogue
   assert.equal(saved[0].status,'rolling');
   assert.equal(saved[1].review,'');
 });
+
+test('overlapping calls stay searchable across years without changing annual review counts',()=>{
+  const sigmod=find(results({track:'primary',status:'entry'}),'sigmod');
+  assert.equal(sigmod.edition.year,2028);
+  assert.equal(sigmod.row.event.utc,'2027-01-11T11:59:00.000Z');
+  assert.equal(sigmod.row.track.registrationRequired,true);
+  const demo=find(results({track:'special'}),'sigmod');
+  assert.equal(demo.edition.year,2027);
+  const multi=find(results({from:'2027-01-01',to:'2027-02-28'}),'sigmod');
+  assert.ok(multi.events.some(e=>e.edition.year===2027 && e.event.kind==='revision'));
+  assert.ok(multi.events.some(e=>e.edition.year===2028 && e.event.kind==='paper'));
+  const locked=find(results({review:'all'}),'sigmod');
+  assert.ok(locked.events.every(e=>e.edition.year===2027));
+  assert.equal(find(results({track:'primary'}),'pods').row.event.original,'2027-05-26T23:59');
+  assert.equal(new Set(multi.events.map(e=>[e.edition.id,e.track.id,e.event.id].join('/'))).size,multi.events.length);
+});

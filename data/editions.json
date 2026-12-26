@@ -11327,5 +11327,552 @@
         "note": "The dedicated call confirms February 15 for both Nectar opportunities."
       }
     ]
+  },
+  {
+    "id": "sigmod-2028",
+    "conferenceId": "sigmod",
+    "year": 2028,
+    "location": "Seoul, Korea",
+    "meetingStart": "2028-06-17",
+    "meetingEnd": "2028-06-23",
+    "sourceId": "sigmod-28",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2028.sigmod.org/",
+    "websiteSourceId": "sigmod-pods-28-home",
+    "tracks": [
+      {
+        "id": "research-c1",
+        "name": "Research Track · Round 1",
+        "sourceId": "sigmod-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract and conflicts of interest",
+            "precision": "minute",
+            "original": "2027-01-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-11T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-18T11:59:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author feedback begins",
+            "precision": "date",
+            "original": "2027-03-16",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author feedback ends",
+            "precision": "date",
+            "original": "2027-03-23",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2027-04-25",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2027-05-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-26T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-06-18",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary",
+        "registrationRequired": true
+      },
+      {
+        "id": "research-c2",
+        "name": "Research Track · Round 2",
+        "sourceId": "sigmod-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract and conflicts of interest",
+            "precision": "minute",
+            "original": "2027-04-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-11T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-04-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-18T11:59:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author feedback begins",
+            "precision": "date",
+            "original": "2027-06-14",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author feedback ends",
+            "precision": "date",
+            "original": "2027-06-25",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2027-07-28",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2027-08-27T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-08-28T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-09-20",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary",
+        "registrationRequired": true
+      },
+      {
+        "id": "research-c3",
+        "name": "Research Track · Round 3",
+        "sourceId": "sigmod-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract and conflicts of interest",
+            "precision": "minute",
+            "original": "2027-07-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-07-11T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-07-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-07-18T11:59:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author feedback begins",
+            "precision": "date",
+            "original": "2027-09-13",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author feedback ends",
+            "precision": "date",
+            "original": "2027-09-20",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2027-10-23",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2027-11-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-11-23T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-12-16",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary",
+        "registrationRequired": true
+      },
+      {
+        "id": "research-c4",
+        "name": "Research Track · Round 4",
+        "sourceId": "sigmod-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract and conflicts of interest",
+            "precision": "minute",
+            "original": "2027-10-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-10-11T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-10-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-10-18T11:59:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author feedback begins",
+            "precision": "date",
+            "original": "2027-12-14",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author feedback ends",
+            "precision": "date",
+            "original": "2027-12-21",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2028-01-23",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2028-02-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2028-02-23T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2028-03-17",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary",
+        "registrationRequired": true
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "按官方日期分轮记录摘要、论文与修订截止，录用通知不补时刻。SIGMOD 与 PODS 单独收录。",
+        "sourceId": "sigmod-28"
+      }
+    ]
+  },
+  {
+    "id": "pods-2027",
+    "conferenceId": "pods",
+    "year": 2027,
+    "location": "Huntington Beach, CA, USA",
+    "meetingStart": "2027-06-13",
+    "meetingEnd": "2027-06-18",
+    "sourceId": "pods-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2027.sigmod.org/",
+    "websiteSourceId": "sigmod-27-home",
+    "tracks": [
+      {
+        "id": "research-c1",
+        "name": "Research Track · Round 1",
+        "sourceId": "pods-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2026-05-23T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-05-24T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2026-05-30T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-05-31T11:59:00.000Z"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2026-08-11",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2026-08-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-08-26T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2026-09-01",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      },
+      {
+        "id": "research-c2",
+        "name": "Research Track · Round 2",
+        "sourceId": "pods-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2026-12-03T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-12-04T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2026-12-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-12-11T11:59:00.000Z"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2027-02-08",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2027-02-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-02-23T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-03-01",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "按官方日期分轮记录摘要、论文与修订截止，录用通知不补时刻。SIGMOD 与 PODS 单独收录。",
+        "sourceId": "pods-27"
+      }
+    ]
+  },
+  {
+    "id": "pods-2028",
+    "conferenceId": "pods",
+    "year": 2028,
+    "location": "Seoul, Korea",
+    "meetingStart": "2028-06-17",
+    "meetingEnd": "2028-06-23",
+    "sourceId": "pods-28",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2028.sigmod.org/",
+    "websiteSourceId": "sigmod-pods-28-home",
+    "tracks": [
+      {
+        "id": "research-c1",
+        "name": "Research Track · Round 1",
+        "sourceId": "pods-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-05-26T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-27T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-06-02T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-06-03T11:59:00.000Z"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2027-08-11",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2027-08-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-08-26T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-09-01",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      },
+      {
+        "id": "research-c2",
+        "name": "Research Track · Round 2",
+        "sourceId": "pods-28",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-12-01T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-12-02T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-12-08T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-12-09T11:59:00.000Z"
+          },
+          {
+            "id": "initial",
+            "kind": "notification",
+            "title": "Initial notification",
+            "precision": "date",
+            "original": "2028-02-09",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission",
+            "precision": "minute",
+            "original": "2028-02-23T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2028-02-24T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2028-03-01",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "按官方日期分轮记录摘要、论文与修订截止，录用通知不补时刻。SIGMOD 与 PODS 单独收录。",
+        "sourceId": "pods-28"
+      }
+    ]
   }
 ]

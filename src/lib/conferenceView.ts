@@ -1,7 +1,7 @@
 import type { Conference, DeadlineRow, Edition } from '../types';
 import { nextEntryAfterRegistration, isPrimaryTrack, isSubmissionEvent, pickNextDeadline } from './deadlinePriority.mjs';
 import { eventDay, type ZoneChoice } from './time';
-import { editionRows, eventMillis, getEdition, getEditions, conferences, isFuture, latestAcceptance, matches } from './catalog';
+import { editionRows, eventMillis, getEditions, conferences, isFuture, latestAcceptance, matches } from './catalog';
 
 import review from '../../data/edition-reviews.json';
 import { reviewStatus, reviewTotals } from './annualReview.mjs';
@@ -47,31 +47,36 @@ export function conferenceResults(items: Conference[], filters: ConferenceFilter
         (filters.grade && conf.ccf!==filters.grade) || (filters.field && conf.field!==filters.field)) return [];
     const audit=reviewed.get(conf.id);
     if (filters.review && (!audit || (filters.review!=='all' && audit.status!==filters.review))) return [];
-    const edition = filters.review ? audit?.edition : getEdition(conf.id);
-    const tracks = edition?.tracks.filter(t=>{
+    // The review panel is locked to one season. In regular search a later
+    // edition can start accepting papers before the current one has finished.
+    const editions=filters.review ? (audit?.edition?[audit.edition]:[]) : getEditions(conf.id);
+    const tracks = editions.flatMap(e=>e.tracks).filter(t=>{
       if (track && isPrimaryTrack(t)!==(track==='primary')) return false;
       if (status==='entry' && t.events.some(e=>e.kind==='abstract' && !isFuture(e,now))) return false;
       return true;
-    }) ?? [];
+    });
     if (track && !tracks.length) return [];
-    const events = editionRows(edition).filter(r=>tracks.includes(r.track));
+    const events = editions.flatMap(editionRows).filter(r=>tracks.includes(r.track));
     const submissions = events.filter(r=>isSubmissionEvent(r.event));
-    const state = stateFor(edition ? {...edition,tracks} : undefined,submissions,now);
-    if (status && (status==='recorded' ? !edition : status==='entry' ? state!=='upcoming' : status!==state)) return [];
-    let row = pickNextDeadline(submissions,now);
+    let row = pickNextDeadline(submissions.filter(r=>isFuture(r.event,now)),now);
     const inRange = (r:DeadlineRow) => {
       const day = eventDay(r.event,zone);
       return (!from || day>=from) && (!to || day<=to);
     };
     if (from || to) {
       if (scope==='next') {
-        if (state!=='upcoming' || !row || !inRange(row)) return [];
+        if (!row || !inRange(row)) return [];
       } else {
         const eligible = submissions.filter(r=>inRange(r)&&isFuture(r.event,now));
         row = pickNextDeadline(eligible,now);
         if (!row) return [];
       }
     }
+    const edition=row?.edition ?? editions.find(e=>e.tracks.some(t=>tracks.includes(t))) ?? editions[0];
+    const focused=submissions.filter(r=>r.edition===edition);
+    const state=stateFor(edition ? {...edition,tracks:edition.tracks.filter(t=>tracks.includes(t))} : undefined,focused,now);
+    if (status && (status==='recorded' ? !edition : status==='entry' ? state!=='upcoming' : status!==state)) return [];
+    row ??=pickNextDeadline(focused,now);
     const gap=!edition ? reviewGap(conf.id) : undefined;
     const main=edition?.tracks.filter(isPrimaryTrack)??[];
     const pendingMain=main.find(t=>!t.events.length && t.mode!=='rolling');

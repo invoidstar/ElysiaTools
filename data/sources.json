@@ -10978,5 +10978,37 @@
     "owner": "3DV 2027",
     "verifiedAt": "2026-12-26",
     "note": "The dedicated call confirms February 15 for both Nectar opportunities."
+  },
+  {
+    "id": "sigmod-pods-28-home",
+    "title": "ACM SIGMOD/PODS 2028 · Seoul",
+    "url": "https://2028.sigmod.org/",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMOD/PODS",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "sigmod-28",
+    "title": "ACM SIGMOD 2028 research papers · Four submission rounds",
+    "url": "https://2028.sigmod.org/calls/sigmod-research/",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMOD/PODS",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "pods-28",
+    "title": "ACM PODS 2028 call for research papers",
+    "url": "https://2028.sigmod.org/calls/pods-research/",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMOD/PODS",
+    "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "pods-27",
+    "title": "ACM PODS 2027 · Important dates for both cycles",
+    "url": "https://2027.sigmodconf.hosting.acm.org/calls_papers_important_dates.shtml",
+    "kind": "official-cfp",
+    "owner": "ACM SIGMOD/PODS",
+    "verifiedAt": "2026-12-26"
   }
 ]
