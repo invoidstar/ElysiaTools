@@ -69,6 +69,10 @@ items outside those limits.
   previously extracted signals keeps the last good observation. After three
   consecutive failures a separate availability Issue is raised. Recovery
   comments on an open availability Issue without reopening a closed one.
+  If multiple journal pages on the same publishing platform fail, one Issue
+  lists the affected pages and individual failure histories. The report groups
+  them for manual checks from the first failure. Recovery lists only the pages
+  that responded. Content changes still get independent page reviews.
 - An outbox is checkpointed with the updated observations. Successful items are
   acknowledged individually. A failed notification stays queued for the next
   run and carries a marker for duplicate detection. Cache eviction or a failed
