@@ -17,6 +17,7 @@ The initial CCF facts were curated from the formal directory with reference to a
 - **data/editions.json:** annual Conference Edition with meeting dates and location. It contains separately identified Submission Track and Deadline Event objects.
 - **data/journals.json:** Journal with stable ID, verified identifiers, publisher, OA state, grade and per-system Journal Indicator records if available.
 - **data/acceptance.json:** source-backed historical acceptance data with year, track, submissions, accepted and rate (when officially published).
+- **data/journal-acceptance.json** stores publisher-confirmed rates, year (null for a typical value), reporting scope, URL and verification date. Keep these separate from ratings and publication counts.
 - **data/ccf-coverage.json:** formal edition and row-count contract (386 conference rows / 295 journal rows / 10 subjects).
 - **data/sources.json:** Source Record with stable ID, link, type, owner, verification date and notes.
 
@@ -102,12 +103,13 @@ The annual provider permission state is recorded without claiming independent
 verification in [PROVENANCE_AND_AUTHORIZATION.md](PROVENANCE_AND_AUTHORIZATION.md).
 
 
-## 10. V1.8 source accuracy and publication boundaries
+## 10. Source accuracy and publication boundaries
 
 Main-conference submission events have list and homepage priority over
 workshops or industry/arts proposals when a verified future main deadline
 exists. Date-only verified deadlines (e.g. IROS 2027) have no invented time
-or timezone. ICCV 2027 paper deadlines remain unannounced/TBD.
+or timezone. ICCV 2027 enrollment and paper deadlines have official AoE dates. No precise clock time is inferred. Date-only events remain visible through the announced local date, or through the end of AoE when the zone is unknown. This comparison rule does not set a submission hour.
+The list distinguishes untracked editions from missing dates within a recorded edition. Closed rounds and gaps awaiting fresh verification remain separate. Later-stage actions stay available in the selected track and the calendar.
 
 Historical acceptance source kinds differ: official-history is an organizer
 statement, publisher-history is publisher proceedings, institutional-history
@@ -116,7 +118,7 @@ is third-party transcription. No type is silently relabeled as another,
 and any divergent denominator merits review before changing a statistic.
 
 Source monitoring requires two successful matching observations of a new
-page fingerprint before raising an individual GitHub review Issue. A failed
+signal fingerprint before raising a review Issue. The [monitor](SOURCE_MONITOR.md) checks active calls daily and slow-changing history and journal disclosures weekly. A failed
 HTTP request never overwrites the last-good source observation. Cache loss
 establishes a fresh baseline, not evidence that nothing changed. No dates,
 acceptance figures, or journal rankings are rewritten by the monitor.

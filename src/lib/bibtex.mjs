@@ -1,3 +1,4 @@
+import {normalizeDOI, normalizeArxiv} from './bibtexLookup.mjs';
 /**
  * BibTeX organizer. All parsing/formatting is local; original field values
  * remain untouched (including case-protecting braces and LaTeX commands).
@@ -139,19 +140,16 @@ function canonicalTitle(raw){
     .toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');
 }
 export function canonicalDoi(raw){
-  return plainBibValue(raw).replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'')
-    .replace(/^doi:\s*/i,'').trim().replace(/[.;,]+$/,'').toLowerCase();
+  try{return normalizeDOI(plainBibValue(raw).replace(/\\([_&%#$])/g,'$1')).toLowerCase();}
+  catch{return '';}
 }
 export function canonicalArxiv(entry){
   const f=entry.fields||{};
-  let value=plainBibValue(f.eprint||f.arxivid||f['arxiv-id']||'');
-  if(!value){
-    const url=plainBibValue(f.url||'');
-    const found=/arxiv\.org\/(?:abs|pdf)\/([^\s?#]+)/i.exec(url);
-    if(found)value=found[1].replace(/\.pdf$/i,'');
+  for(const raw of [f.eprint,f.arxivid,f['arxiv-id'],f.url]){
+    if(!raw)continue;
+    try{return normalizeArxiv(plainBibValue(raw).split(/[?#]/)[0]).toLowerCase();}catch{ /* try another identifier */ }
   }
-  value=value.replace(/^arxiv:/i,'').toLowerCase().replace(/v\d+$/,'');
-  return /^(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})$/.test(value)?value:'';
+  return canonicalDoi(f.doi).match(/^10\.48550\/arxiv\.(.+)$/)?.[1]?.replace(/v\d+$/,'') || '';
 }
 export function bibYear(entry){
   const text=plainBibValue(entry.fields.year||entry.fields.date||'');
@@ -170,10 +168,8 @@ export function analyzeBibtex(parsed){
   for(const e of entries){
     const fields=e.fields;
     const doi=canonicalDoi(fields.doi||'');
-    if(doi){
-      if(/^10\.\d{4,9}\/\S+$/i.test(doi))add(seenDoi,doi,e.id);
-      else issues.push(e.key+'：DOI 格式需要核查。');
-    }
+    if(doi)add(seenDoi,doi,e.id);
+    else if(fields.doi)issues.push(e.key+'：DOI 格式需要核查。');
     const arxiv=canonicalArxiv(e);
     if(arxiv)add(seenArxiv,arxiv,e.id);
     add(seenKeys,e.key.toLowerCase(),e.id);
@@ -223,15 +219,18 @@ export function analyzeBibtex(parsed){
   return {issues:[...new Set(issues)],duplicateGroups:groupsMerged,
     duplicateIds:[...duplicateIds].sort((a,b)=>a-b),suspicious:[...new Set(suspicious)]};
 }
-export function formatBibtex(parsed,{sort='year-desc',excluded=[]}={}){
-  const excludedSet=new Set(excluded);
-  const original=(parsed.entries||[]).filter(e=>!excludedSet.has(e.id));
-  const items=[...original];
+export function sortedBibtex(entries,sort='year-desc'){
+  const items=[...entries];
   const key=(e)=>e.key.toLowerCase();
   if(sort==='year-desc')items.sort((a,b)=>(bibYear(b)||0)-(bibYear(a)||0)||key(a).localeCompare(key(b)));
   if(sort==='year-asc')items.sort((a,b)=>(bibYear(a)||9999)-(bibYear(b)||9999)||key(a).localeCompare(key(b)));
   if(sort==='key')items.sort((a,b)=>key(a).localeCompare(key(b)));
   if(sort==='title')items.sort((a,b)=>canonicalTitle(a.fields.title).localeCompare(canonicalTitle(b.fields.title)));
+  return items;
+}
+export function formatBibtex(parsed,{sort='year-desc',excluded=[]}={}){
+  const excludedSet=new Set(excluded);
+  const items=sortedBibtex(parsed.entries||[],sort).filter(e=>!excludedSet.has(e.id));
   const directives=(parsed.directives||[]).filter(Boolean);
   const formatted=items.map(e=>{
     const fields=Object.keys(e.fields).sort((a,b)=>

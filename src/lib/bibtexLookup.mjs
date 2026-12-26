@@ -16,19 +16,21 @@ export function escapeBibText(value){
   return plain(value).replace(/[\\{}#$%&_~^]/g,character=>escapes[character]);
 }
 export function normalizeDOI(value){
-  const doi=String(value||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'')
-    .replace(/^doi:\s*/i,'').replace(/[).,;\s]+$/,'');
+  let doi=String(value||'').trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i,'')
+    .replace(/^doi:\s*/i,'').replace(/[.,;\s]+$/,'');
+  let excess=(doi.match(/\)/g)||[]).length-(doi.match(/\(/g)||[]).length;
+  while(excess-- > 0 && doi.endsWith(')'))doi=doi.slice(0,-1);
   if(!/^10\.\d{4,9}\/\S+$/i.test(doi)||doi.length>260)
     throw Error('DOI 格式无效，请输入 10.xxxx/… 或 doi.org 链接。');
   return doi;
 }
-export function normalizeArxiv(value){
+export function normalizeArxiv(value,keepVersion=false){
   const id=String(value||'').trim()
     .replace(/^https?:\/\/arxiv\.org\/(?:abs|pdf)\//i,'')
     .replace(/^arxiv:/i,'').replace(/\.pdf$/i,'');
   if(!/^(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(v\d+)?$/i.test(id)||id.length>70)
     throw Error('arXiv ID 格式无效，例如 2601.01234。');
-  return id.replace(/v\d+$/i,'');
+  return keepVersion ? id : id.replace(/v\d+$/i,'');
 }
 function keyFor(name,year,title){
   const family=plain(name).split(/,\s*|\s+/).filter(Boolean).at(-1)||'Paper';

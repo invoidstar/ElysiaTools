@@ -1,12 +1,13 @@
 import { CalendarPlus, CheckCircle2, Clock3, ExternalLink, GitCompareArrows, Info, Link2, MapPin, Star, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { GradeTag, SourceAnchor } from './Common';
+import { JournalAcceptance } from './JournalAcceptance';
 import { JournalDiagnostics } from './JournalDiagnostics';
 import { JournalHomepageLink } from './JournalHomepageLink';
 import { ConferenceWebsiteLinks } from './ConferenceWebsiteLinks';
 import { loadConferenceWebsites, type ConferenceWebsiteRecord } from '../lib/conferenceSites';
 import { AcceptanceTrend, JournalMetricCards, JournalPublicationCount } from './ResearchCharts';
-import { ccfEntries, getConference, getEdition, getJournal, getSource, isFuture, sourceForRow } from '../lib/catalog';
+import { ccfEntries, editionRows, getConference, getEditions, getJournal, getSource, isFuture, sourceForRow } from '../lib/catalog';
 import { countdown, displayEvent, kindLabel, originalDate, prettyDate, type ZoneChoice } from '../lib/time';
 import { calendarICS } from '../lib/ics';
 import { downloadContent } from '../lib/storage';
@@ -36,12 +37,15 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
   },[kind]);
   const c = kind === 'conference' ? getConference(id) : undefined;
   const j = kind === 'journal' ? (journalRecord||getJournal(id)) : undefined;
-  const edition = c ? getEdition(c.id) : undefined;
+  const [editionId,setEditionId]=useState('');
+  const choices=c?getEditions(c.id):[];
+  const edition=choices.find(e=>e.id===editionId) ?? choices[0];
+  const [trackId,setTrackId]=useState('');
   if (!c && !j) return null;
   const item = c || j!;
   const saved = c ? academic.conferences.includes(id) : academic.journals.includes(id);
-  const allRows: DeadlineRow[] = c && edition ? edition.tracks.flatMap(track => track.events.map(event => ({ conference: c, edition, track, event }))) : [];
-  const handleICS = () => downloadContent(item.acronym.toLowerCase().replace(/\W/g, '-') + '-deadlines.ics', calendarICS(allRows, false), 'text/calendar;charset=utf-8');
+  const allRows = editionRows(edition).filter(r=>!trackId || r.track.id===trackId);
+  const handleICS = () => downloadContent(item.acronym.toLowerCase().replace(/\W/g, '-') + '-' + edition?.year + '-deadlines.ics', calendarICS(allRows, false, academic.reminderDays), 'text/calendar;charset=utf-8');
 
   return <div className="drawer-backdrop" onClick={onClose}>
     <aside className="detail-drawer" role="dialog" aria-modal="true" aria-label={item.name} onClick={e => e.stopPropagation()}>
@@ -55,6 +59,14 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
       </div>
       <div className="drawer-scroll">
         {c ? <>
+          {!!choices.length && <div className="edition-select">
+            <label>会议届次<select className="select-input" value={edition?.id} onChange={e=>{setEditionId(e.target.value);setTrackId('');}}>
+              {choices.map(e=><option key={e.id} value={e.id}>{e.year} 届</option>)}
+            </select></label>
+            <label>查看及导出<select className="select-input" value={trackId} onChange={e=>setTrackId(e.target.value)}>
+              <option value="">全部轨道</option>{edition?.tracks.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}
+            </select></label>
+          </div>}
           <section className="drawer-section"><h3>会议信息 <span>OVERVIEW</span></h3>
             <div className="info-grid">
               <div><span>会议年度</span><strong>{edition ? edition.year : '尚未收录当届'}</strong></div>
@@ -66,16 +78,9 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
               {edition.year} 年官方 CFP / 重要日期
             </SourceAnchor></div>}
           </section>
-          <ConferenceWebsiteLinks conference={c} edition={edition} site={conferenceLinks.get(c.id)}/>
-          <section className="drawer-section"><h3>历年录用趋势 <span>ACCEPTANCE HISTORY</span></h3>
-            <AcceptanceTrend conferenceId={c.id}/>
-          </section>
-          <section className="drawer-section"><h3>CCF 分类领域 <span>CCF 2026</span></h3>
-            <div className="ccf-class-list">{ccfEntries(c).map(entry=><div key={entry.field}><span>{entry.fieldZh}</span><GradeTag grade={entry.grade} year={entry.year}/></div>)}</div>
-          </section>
           <section className="drawer-section"><h3>投稿时间线 <span>SUBMISSION TIMELINE</span></h3>
             {!edition && <div className="notice-soft"><Info size={17} /> 当前尚未收录有官方来源的当届日程。历史日期不会自动套用。</div>}
-            {edition?.tracks.map(track => <div key={track.id} className="track-block">
+            {edition?.tracks.filter(track=>!trackId || track.id===trackId).map(track => <div key={track.id} className="track-block">
               <div className="track-heading"><span className="track-index" /><strong>{track.name}</strong><span>{track.events.length} 个已记录节点</span></div>
               {track.events.length ? <div className="track-events">{track.events.map(event => {
                 const row: DeadlineRow = { conference: c, edition, track, event };
@@ -83,15 +88,22 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
                 const future = isFuture(event, now);
                 return <div key={event.id} className="timeline-item">
                   <div className={'timeline-dot ' + (future ? 'future' : '')} />
-                  <div className="timeline-content"><span className="timeline-type">{kindLabel[event.kind]}</span><strong>{event.title}</strong><p>{displayEvent(event, zone)} {event.precision === 'minute' && future && <span className="deadline-mini"><Clock3 size={12} /> {countdown(event, now)}</span>}</p><div className="original-time">原始时间：{originalDate(event)}</div>{source && <a href={source.url} target="_blank" rel="noreferrer" className="micro-link"><Link2 size={12} /> 官方来源 <ExternalLink size={11} /></a>}</div>
+                  <div className="timeline-content"><span className="timeline-type">{kindLabel[event.kind]}</span><strong>{event.title}</strong><p>{displayEvent(event, zone)} {event.precision === 'minute' && future && <span className="deadline-mini"><Clock3 size={12} /> {countdown(event, now)}</span>}</p><div className="original-time">原始时间 {originalDate(event)}</div>{source && <a href={source.url} target="_blank" rel="noreferrer" className="micro-link"><Link2 size={12} /> 官方来源 <ExternalLink size={11} /></a>}</div>
                 </div>;
-              })}</div> : <div className="pending-item">该投稿轮次尚未发布可核验的时间节点。</div>}
-              {track.pending.length > 0 && <div className="pending-list"><b>待公布 / TBD</b>{track.pending.map(p => <span key={p}>{p}</span>)}</div>}
+              })}</div> : <div className="pending-item">本站尚未核实该轮时间，请查看当届官网。</div>}
+              {track.pending.length > 0 && <div className="pending-list"><b>待核验及补充说明</b>{track.pending.map(p => <span key={p}>{p}</span>)}</div>}
             </div>)}
+          </section>
+          <ConferenceWebsiteLinks conference={c} edition={edition} site={conferenceLinks.get(c.id)}/>
+          <section className="drawer-section"><h3>历年录用趋势 <span>ACCEPTANCE HISTORY</span></h3>
+            <AcceptanceTrend conferenceId={c.id}/>
+          </section>
+          <section className="drawer-section"><h3>CCF 分类领域 <span>CCF 2026</span></h3>
+            <div className="ccf-class-list">{ccfEntries(c).map(entry=><div key={entry.field}><span>{entry.fieldZh}</span><GradeTag grade={entry.grade} year={entry.year}/></div>)}</div>
           </section>
           <section className="drawer-section"><h3>来源与更新 <span>PROVENANCE</span></h3>
             <div className="source-panel"><CheckCircle2 size={18} /><div><strong>当届官方信息</strong><p>{edition ? '本届条目依据官方页面整理；核验日期 ' + edition.verifiedAt : '当前未收录官方当届截止日期。'}</p><SourceAnchor href={edition ? getSource(edition.sourceId)?.url : getSource(c.sourceId)?.url}>查看原始来源</SourceAnchor></div></div>
-            <div className="small-note">数据变更历史：{edition?.changeLog.length ? edition.changeLog.map(x => x.date + ' · ' + x.note).join('；') : '首版记录，暂无已核实的修改事件。'} 如与官网冲突，请以官方公告为准。</div>
+            <div className="small-note">变更记录 · {edition?.changeLog.length ? edition.changeLog.map(x => x.date + ' · ' + x.note).join('；') : '首版记录，暂无已核实的修改事件。'} 如与官网冲突，请以官方公告为准。</div>
           </section>
         </> : j && <>
           <section className="drawer-section"><h3>期刊信息 <span>OVERVIEW</span></h3>
@@ -107,9 +119,10 @@ export function DetailDrawer({ journalRecord, kind, id, onClose, academic, toggl
           <section className="drawer-section"><h3>学术评价 <span>INDICATORS</span></h3>
             <div className="ccf-class-list">{ccfEntries(j).length ? ccfEntries(j).map(entry=><div key={entry.field}><span>{entry.fieldZh}</span><GradeTag grade={entry.grade} year={entry.year}/></div>):<div><span>本期刊不在已收录的 CCF 2026 目录中</span></div>}</div>
             <JournalMetricCards journal={j}/>
+            <JournalAcceptance journal={j}/>
             <JournalPublicationCount journal={j}/>
             <JournalDiagnostics journal={j}/>
-            <div className="notice-soft"><Info size={17} /> 中科院历史 2025、新锐 2026 与 JCR 是不同评价体系。本页面展示经许可的年度数据快照，保留大类、小类与 JCR 学科分类。不同体系不能直接互换；请以原始评价机构发布的数据为准。JIF 标注指标数据年份。</div>
+            <div className="notice-soft"><Info size={17} /> 中科院历史 2025、新锐 2026 与 JCR 是不同评价体系。本站使用固定年度快照，运营方报告已获授权，公开仓库未独立核验授权证明。不同体系不能直接互换；请以原始评价机构发布的数据为准。JIF 标注指标数据年份。</div>
           </section>
           <section className="drawer-section"><h3>研究范围与投稿 <span>SCOPE & SUBMISSION</span></h3><p className="body-muted">所属领域：{ccfEntries(j).map(e=>e.fieldZh).join("、") || j.fieldZh}。Aims &amp; Scope、文章类型及 APC 应以出版社的最新说明为准，未核实的费用和审稿周期暂不展示。</p><JournalHomepageLink journal={j}/></section>
           <section className="drawer-section"><h3>来源与标识 <span>PROVENANCE</span></h3><div className="source-panel"><CheckCircle2 size={18} /><div><strong>{j.ccf ? 'CCF 2026 推荐目录' : '年度评价资料及期刊基础信息'}</strong><p>等级与身份数据来源分离管理；尚未完成核验的字段明确留空。</p><SourceAnchor href={getSource(j.sourceId)?.url}>查看记录来源</SourceAnchor></div></div></section>

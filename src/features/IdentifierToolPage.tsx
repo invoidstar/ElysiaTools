@@ -1,3 +1,4 @@
+import {normalizeDOI,normalizeArxiv} from '../lib/bibtexLookup.mjs';
 import {useState} from 'react';
 import {ArrowLeft,ArrowUpRight,Link2,Wrench} from 'lucide-react';
 
@@ -16,12 +17,13 @@ function issnValid(value:string):boolean{
 }
 function resolve(id:Identifier,raw:string):string|null{
   const input=raw.trim();
-  if(id==='doi')return /^10\.\d{4,9}\/\S+$/i.test(input)?'https://doi.org/'+encodeURI(input):null;
-  if(id==='arxiv')return /^(\d{4}\.\d{4,5}(v\d+)?|[a-z.-]+\/\d{7}(v\d+)?)$/i.test(input)
-    ?'https://arxiv.org/abs/'+encodeURIComponent(input).replace('%2F','/'):null;
+  try{
+    if(id==='doi')return 'https://doi.org/'+normalizeDOI(input).split('/').map(encodeURIComponent).join('/');
+    if(id==='arxiv')return 'https://arxiv.org/abs/'+normalizeArxiv(input,true);
+  }catch{return null;}
   return issnValid(input)?'https://portal.issn.org/resource/ISSN/'+input.toUpperCase():null;
 }
-interface Props {onBack:()=>void;onBibtex:()=>void}
+interface Props {onBack:()=>void;onBibtex:(seed?:{kind:'doi'|'arxiv';value:string})=>void}
 export function IdentifierToolPage({onBack,onBibtex}:Props){
   const [kind,setKind]=useState<Identifier>('doi');
   const [value,setValue]=useState('');
@@ -65,7 +67,7 @@ export function IdentifierToolPage({onBack,onBibtex}:Props){
     </section>
     <div className="tool-hub-note"><Link2 size={17}/>
       需要将 DOI 或 arXiv 自动转换成可导出的 BibTeX？
-      <button className="secondary-button" onClick={onBibtex}>前往 BibTeX 引用整理 <ArrowUpRight size={15}/></button>
+      <button className="secondary-button" onClick={()=>onBibtex(target && kind!=='issn'?{kind,value}:undefined)}>前往 BibTeX 引用整理 <ArrowUpRight size={15}/></button>
     </div>
   </section>;
 }

@@ -204,11 +204,11 @@
     "id": "iclr-2027",
     "conferenceId": "iclr",
     "year": 2027,
-    "location": null,
+    "location": "San Francisco, CA, USA",
     "meetingStart": "2027-04-26",
     "meetingEnd": "2027-04-30",
     "sourceId": "iclr-27",
-    "verifiedAt": "2026-10-12",
+    "verifiedAt": "2026-12-26",
     "tracks": [
       {
         "id": "main",
@@ -260,9 +260,15 @@
         "pending": []
       }
     ],
-    "changeLog": [],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Confirmed the Moscone Center in San Francisco as the venue.",
+        "sourceId": "iclr-27-home"
+      }
+    ],
     "website": "https://iclr.cc/Conferences/2027",
-    "websiteSourceId": "iclr-27"
+    "websiteSourceId": "iclr-27-home"
   },
   {
     "id": "acl-2027",
@@ -272,7 +278,7 @@
     "meetingStart": "2027-08-17",
     "meetingEnd": "2027-08-22",
     "sourceId": "acl-27",
-    "verifiedAt": "2026-10-12",
+    "verifiedAt": "2026-12-26",
     "tracks": [
       {
         "id": "main",
@@ -286,16 +292,68 @@
             "timezone": "Etc/GMT+12",
             "utc": "2027-01-05T11:59:00.000Z",
             "id": "main-1"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-02-14",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-02-18",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "review",
+            "kind": "review",
+            "title": "ARR reviews and meta-reviews available",
+            "precision": "date",
+            "original": "2027-03-09",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "commitment",
+            "kind": "commitment",
+            "title": "ACL commitment deadline",
+            "precision": "minute",
+            "original": "2027-03-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-03-16T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-05-07",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-22T11:59:00.000Z"
           }
         ],
-        "pending": [
-          "Commitment deadline",
-          "Notification",
-          "Camera-ready"
-        ]
+        "pending": []
       }
     ],
-    "changeLog": [],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Added ARR response and review dates, ACL commitment, decision and final-paper deadline. The January ARR submission and March commitment are separate steps.",
+        "sourceId": "acl-27"
+      }
+    ],
     "website": "https://2027.aclweb.org/",
     "websiteSourceId": "acl-27"
   },
@@ -303,11 +361,11 @@
     "id": "sigkdd-2027",
     "conferenceId": "sigkdd",
     "year": 2027,
-    "location": "San Jose, USA",
-    "meetingStart": null,
-    "meetingEnd": null,
+    "location": "San Jose, CA, USA",
+    "meetingStart": "2027-08-01",
+    "meetingEnd": "2027-08-05",
     "sourceId": "kdd-27-research",
-    "verifiedAt": "2026-11-16",
+    "verifiedAt": "2026-12-26",
     "tracks": [
       {
         "id": "research-c1",
@@ -517,12 +575,262 @@
       {
         "id": "research-c2",
         "name": "Research Track · Cycle 2",
-        "events": [],
-        "pending": [
-          "Abstract submission",
-          "Full paper submission",
-          "Notification"
-        ]
+        "sourceId": "kdd-27-research",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z",
+            "sourceId": "kdd-27-research"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-26T11:59:00.000Z",
+            "sourceId": "kdd-27-research"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-03-22",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-research"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-04-04",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-research"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-05-03",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-research"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-18T11:59:00.000Z",
+            "sourceId": "kdd-27-research"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "ads-c2",
+        "name": "Applied Data Science · Cycle 2",
+        "sourceId": "kdd-27-ads",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z",
+            "sourceId": "kdd-27-ads"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-26T11:59:00.000Z",
+            "sourceId": "kdd-27-ads"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-03-22",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ads"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-04-04",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ads"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-05-03",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ads"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-18T11:59:00.000Z",
+            "sourceId": "kdd-27-ads"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "datasets-c2",
+        "name": "Datasets and Benchmarks · Cycle 2",
+        "sourceId": "kdd-27-datasets",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z",
+            "sourceId": "kdd-27-datasets"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-26T11:59:00.000Z",
+            "sourceId": "kdd-27-datasets"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-03-22",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-datasets"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-04-04",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-datasets"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-05-03",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-datasets"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-18T11:59:00.000Z",
+            "sourceId": "kdd-27-datasets"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "ai4sciences-c2",
+        "name": "AI for Sciences · Cycle 2",
+        "sourceId": "kdd-27-ai4sciences",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z",
+            "sourceId": "kdd-27-ai4sciences"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-26T11:59:00.000Z",
+            "sourceId": "kdd-27-ai4sciences"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-03-22",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ai4sciences"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-04-04",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ai4sciences"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-05-03",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "kdd-27-ai4sciences"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-17T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-18T11:59:00.000Z",
+            "sourceId": "kdd-27-ai4sciences"
+          }
+        ],
+        "pending": []
       }
     ],
     "changeLog": [
@@ -535,10 +843,35 @@
         "date": "2026-11-16",
         "note": "Added KDD 2027 AI for Sciences Cycle 1 as a separate official submission track, with the same independently published dates and AoE treatment; not merged with Research or ADS.",
         "sourceId": "kdd-27-ai4sciences"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Verified the August 1–5 meeting in San Jose on the annual site.",
+        "sourceId": "kdd-27-home"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added Research Track · Cycle 2 from its own CFP, including the March 22–April 4 rebuttal window.",
+        "sourceId": "kdd-27-research"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added Applied Data Science · Cycle 2 from its own CFP, including the March 22–April 4 rebuttal window.",
+        "sourceId": "kdd-27-ads"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added Datasets and Benchmarks · Cycle 2 from its own CFP, including the March 22–April 4 rebuttal window.",
+        "sourceId": "kdd-27-datasets"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added AI for Sciences · Cycle 2 from its own CFP, including the March 22–April 4 rebuttal window.",
+        "sourceId": "kdd-27-ai4sciences"
       }
     ],
     "website": "https://kdd2027.kdd.org/",
-    "websiteSourceId": "kdd-27-research"
+    "websiteSourceId": "kdd-27-home"
   },
   {
     "id": "usenix-security-2027",
@@ -693,11 +1026,11 @@
     "id": "chi-2027",
     "conferenceId": "chi",
     "year": 2027,
-    "location": null,
-    "meetingStart": null,
-    "meetingEnd": null,
+    "location": "Pittsburgh, PA, USA",
+    "meetingStart": "2027-05-10",
+    "meetingEnd": "2027-05-14",
     "sourceId": "chi-27",
-    "verifiedAt": "2026-10-12",
+    "verifiedAt": "2026-12-26",
     "tracks": [
       {
         "id": "papers",
@@ -745,14 +1078,130 @@
             "timezone": "Etc/GMT+12",
             "utc": "2027-01-15T11:59:00.000Z",
             "id": "papers-5"
+          },
+          {
+            "id": "publication-ready",
+            "kind": "camera-ready",
+            "title": "Publication-ready version due in PCS",
+            "precision": "minute",
+            "original": "2027-02-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-02-19T11:59:00.000Z"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "posters",
+        "name": "Posters",
+        "sourceId": "chi-27-posters",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Posters submission",
+            "precision": "minute",
+            "original": "2027-01-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-22T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-02-18",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "taps",
+            "kind": "camera-ready",
+            "title": "TAPS submission",
+            "precision": "minute",
+            "original": "2027-03-04T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-03-05T11:59:00.000Z"
+          },
+          {
+            "id": "publication-ready",
+            "kind": "camera-ready",
+            "title": "Publication-ready version due in PCS",
+            "precision": "minute",
+            "original": "2027-03-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-03-19T11:59:00.000Z"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "interactive-demos",
+        "name": "Interactive Demos",
+        "sourceId": "chi-27-interactive-demos",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Interactive Demos submission",
+            "precision": "minute",
+            "original": "2027-01-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-22T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-02-18",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "taps",
+            "kind": "camera-ready",
+            "title": "TAPS submission",
+            "precision": "minute",
+            "original": "2027-03-04T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-03-05T11:59:00.000Z"
+          },
+          {
+            "id": "publication-ready",
+            "kind": "camera-ready",
+            "title": "Publication-ready version due in PCS",
+            "precision": "minute",
+            "original": "2027-03-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-03-19T11:59:00.000Z"
           }
         ],
         "pending": []
       }
     ],
-    "changeLog": [],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Confirmed the May 10–14 meeting in Pittsburgh.",
+        "sourceId": "chi-27-meeting"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added the final PCS upload after the January 14 TAPS deadline.",
+        "sourceId": "chi-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added Posters submission, notification and two final-paper stages from the dedicated call.",
+        "sourceId": "chi-27-posters"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added Interactive Demos submission, notification and two final-paper stages from the dedicated call.",
+        "sourceId": "chi-27-interactive-demos"
+      }
+    ],
     "website": "https://chi2027.acm.org/",
-    "websiteSourceId": "chi-27"
+    "websiteSourceId": "chi-27-meeting"
   },
   {
     "id": "neurips-2026",
@@ -810,7 +1259,7 @@
     "meetingStart": "2027-06-01",
     "meetingEnd": "2027-06-05",
     "sourceId": "naacl-27-main",
-    "verifiedAt": "2026-11-09",
+    "verifiedAt": "2026-12-26",
     "website": "https://2027.naacl.org/",
     "tracks": [
       {
@@ -918,9 +1367,9 @@
             "kind": "paper",
             "title": "System demonstration paper submission",
             "precision": "minute",
-            "original": "2026-12-04T23:59",
+            "original": "2026-12-11T23:59",
             "timezone": "Etc/GMT+12",
-            "utc": "2026-12-05T11:59:00.000Z"
+            "utc": "2026-12-12T11:59:00.000Z"
           },
           {
             "id": "decision",
@@ -954,6 +1403,11 @@
         "date": "2026-11-09",
         "note": "NAACL 2027 organizer extended the separate Industry Track direct full-paper submission from Oct 31 to Nov 13, 2026, 23:59 AoE (UTC−12). Explicit extension notice in Industry CFP and corrected NAACL homepage take precedence over an obsolete Oct 31 date still visible in the CFP's older Important Dates table; ARR main-track submission and Dec 23 commitment remain unchanged.",
         "sourceId": "naacl-27-industry"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "System Demonstrations submission moved from December 4 to December 11, 2026, 23:59 AoE. Other NAACL tracks are unchanged.",
+        "sourceId": "naacl-27-demo"
       }
     ],
     "websiteSourceId": "naacl-27-main"
@@ -962,11 +1416,11 @@
     "id": "siggraph-2027",
     "conferenceId": "siggraph",
     "year": 2027,
-    "location": null,
-    "meetingStart": null,
-    "meetingEnd": null,
+    "location": "Anaheim, CA, USA",
+    "meetingStart": "2027-08-08",
+    "meetingEnd": "2027-08-12",
     "sourceId": "siggraph-27-papers",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "website": "https://s2027.siggraph.org/",
     "tracks": [
       {
@@ -976,7 +1430,7 @@
           {
             "id": "forms",
             "kind": "abstract",
-            "title": "Submission form and conflicts deadline",
+            "title": "Submission form deadline",
             "precision": "minute",
             "original": "2027-01-21T22:00",
             "timezone": "UTC",
@@ -994,11 +1448,63 @@
           {
             "id": "upload",
             "kind": "supplement",
-            "title": "Technical papers upload deadline",
+            "title": "Uploads, conflicts of interest and reviewing commitment deadline",
             "precision": "minute",
             "original": "2027-01-29T22:00",
             "timezone": "UTC",
             "utc": "2027-01-29T22:00:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Reviews available and rebuttal opens",
+            "precision": "date",
+            "original": "2027-03-08",
+            "timezone": "UTC"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Rebuttals due",
+            "precision": "minute",
+            "original": "2027-03-15T22:00",
+            "timezone": "UTC",
+            "utc": "2027-03-15T22:00:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Decisions announced",
+            "precision": "date",
+            "original": "2027-04-05",
+            "timezone": "UTC"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Revised paper submission for final review",
+            "precision": "minute",
+            "original": "2027-05-04T22:00",
+            "timezone": "UTC",
+            "utc": "2027-05-04T22:00:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Final version deadline",
+            "precision": "minute",
+            "original": "2027-05-11T22:00",
+            "timezone": "UTC",
+            "utc": "2027-05-11T22:00:00.000Z"
+          },
+          {
+            "id": "video",
+            "kind": "supplement",
+            "title": "Papers Fast Forward video deadline",
+            "precision": "minute",
+            "original": "2027-06-18T22:00",
+            "timezone": "UTC",
+            "utc": "2027-06-18T22:00:00.000Z"
           }
         ],
         "pending": [],
@@ -1010,9 +1516,19 @@
         "date": "2026-10-26",
         "note": "Added from official year-specific dates/CFP; only independently published deadlines were retained.",
         "sourceId": "siggraph-27-papers"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Added August 8–12 in Anaheim from the conference homepage.",
+        "sourceId": "siggraph-27-home"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Corrected conflicts of interest from January 21 to the January 29 upload and reviewing commitment deadline. The January 28 paper deadline is unchanged.",
+        "sourceId": "siggraph-27-papers"
       }
     ],
-    "websiteSourceId": "siggraph-27-papers"
+    "websiteSourceId": "siggraph-27-home"
   },
   {
     "id": "emnlp-2026",
@@ -1181,10 +1697,10 @@
     "conferenceId": "icml",
     "year": 2026,
     "location": "Seoul, South Korea",
-    "meetingStart": null,
-    "meetingEnd": null,
+    "meetingStart": "2026-07-06",
+    "meetingEnd": "2026-07-11",
     "sourceId": "icml-26",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "website": "https://icml.cc/Conferences/2026",
     "tracks": [
       {
@@ -1244,9 +1760,14 @@
         "date": "2026-10-26",
         "note": "Added from official year-specific dates/CFP; only independently published deadlines were retained.",
         "sourceId": "icml-26"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Confirmed the July 6–11 meeting dates in Seoul from the annual homepage.",
+        "sourceId": "icml-26-home"
       }
     ],
-    "websiteSourceId": "icml-26"
+    "websiteSourceId": "icml-26-home"
   },
   {
     "id": "icra-2027",
@@ -1256,7 +1777,7 @@
     "meetingStart": "2027-05-24",
     "meetingEnd": "2027-05-28",
     "sourceId": "icra-27-papers",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "website": "https://2027.ieee-icra.org/",
     "websiteSourceId": "icra-27-papers",
     "tracks": [
@@ -1270,8 +1791,7 @@
             "kind": "notification",
             "title": "Contributed-paper decisions announced",
             "precision": "date",
-            "original": "2027-01-31",
-            "timezone": "UTC"
+            "original": "2027-01-31"
           }
         ],
         "pending": [
@@ -1288,16 +1808,14 @@
             "kind": "paper",
             "title": "Full workshop/tutorial proposal submission (date updated from Nov 1 to Nov 2)",
             "precision": "date",
-            "original": "2026-11-02",
-            "timezone": "UTC"
+            "original": "2026-11-02"
           },
           {
             "id": "notification",
             "kind": "notification",
             "title": "Workshop/tutorial decisions",
             "precision": "date",
-            "original": "2027-01-31",
-            "timezone": "UTC"
+            "original": "2027-01-31"
           }
         ],
         "pending": []
@@ -1305,16 +1823,16 @@
       {
         "id": "arts",
         "name": "Arts in Robotics (separate call)",
-        "sourceId": "icra-27-contribute",
+        "sourceId": "icra-27-arts",
         "events": [
           {
             "id": "abstract",
             "kind": "abstract",
             "title": "Arts in Robotics abstract deadline (23:59 PST)",
             "precision": "minute",
-            "original": "2026-12-01T23:59",
+            "original": "2027-01-08T23:59",
             "timezone": "America/Los_Angeles",
-            "utc": "2026-12-02T07:59:00.000Z"
+            "utc": "2027-01-09T07:59:00.000Z"
           },
           {
             "id": "notification",
@@ -1322,7 +1840,7 @@
             "title": "Arts in Robotics decision notification",
             "precision": "date",
             "original": "2027-01-31",
-            "timezone": "UTC"
+            "timezone": "America/Los_Angeles"
           },
           {
             "id": "materials",
@@ -1330,7 +1848,7 @@
             "title": "Arts in Robotics final materials deadline (date only)",
             "precision": "date",
             "original": "2027-04-05",
-            "timezone": "UTC"
+            "timezone": "America/Los_Angeles"
           }
         ],
         "pending": []
@@ -1341,6 +1859,11 @@
         "date": "2026-10-26",
         "note": "Added official 2027 meeting dates and independently sourced program tracks; omitted historical contributed-paper clock deadline because notices are conflicting/struck through.",
         "sourceId": "icra-27-papers"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Arts in Robotics moved from December 1, 2026 to January 8, 2027 at 23:59 PST. Removed UTC placeholders from date-only entries.",
+        "sourceId": "icra-27-arts"
       }
     ]
   },
@@ -1352,7 +1875,7 @@
     "meetingStart": "2027-10-03",
     "meetingEnd": "2027-10-07",
     "sourceId": "iccv-27",
-    "verifiedAt": "2026-10-26",
+    "verifiedAt": "2026-12-26",
     "website": "https://iccv.thecvf.com/Conferences/2027",
     "websiteSourceId": "iccv-27",
     "tracks": [
@@ -1360,16 +1883,121 @@
         "id": "main",
         "name": "Main Conference",
         "sourceId": "iccv-27",
-        "events": [],
-        "pending": [
-          "Paper registration and full-paper deadline: not yet published on the official Dates page."
-        ]
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Paper enrollment deadline",
+            "precision": "date",
+            "original": "2027-03-04",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-03-11",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "review",
+            "kind": "review",
+            "title": "Reviews released",
+            "precision": "date",
+            "original": "2027-05-05",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-05-05",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-05-12",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final decisions",
+            "precision": "date",
+            "original": "2027-06-09",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-07-09",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop Proposals",
+        "sourceId": "iccv-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Workshop proposal submission",
+            "precision": "date",
+            "original": "2027-02-17",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-03-24"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "demo",
+        "name": "Demos",
+        "sourceId": "iccv-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Demo submission",
+            "precision": "date",
+            "original": "2027-07-15"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-08-15"
+          }
+        ],
+        "pending": []
       }
     ],
     "changeLog": [
       {
         "date": "2026-10-26",
         "note": "Official conference days Oct 3–7; venue prose also references a wider Oct 2–8 window. No paper deadline guessed.",
+        "sourceId": "iccv-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Replaced the pending paper deadlines with published enrollment, submission, review, rebuttal, decision and final-paper dates. Workshop proposals and demos have their own tracks.",
         "sourceId": "iccv-27"
       }
     ]
@@ -1382,9 +2010,9 @@
     "meetingStart": "2027-09-27",
     "meetingEnd": "2027-10-01",
     "sourceId": "iros-27",
-    "verifiedAt": "2026-10-26",
-    "website": "https://www.ieee-ras.org/event/2027-ieee-rsj-international-conference-on-intelligent-robots-and-systems-iros-70525/",
-    "websiteSourceId": "iros-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2027.ieee-iros.org/",
+    "websiteSourceId": "iros-27-home",
     "tracks": [
       {
         "id": "main",
@@ -1396,8 +2024,7 @@
             "kind": "paper",
             "title": "Paper submission (official date only, time/TZ TBD)",
             "precision": "date",
-            "original": "2027-03-01",
-            "timezone": "UTC"
+            "original": "2027-03-01"
           }
         ],
         "pending": [
@@ -1409,6 +2036,11 @@
       {
         "date": "2026-10-26",
         "note": "Only year-specific IEEE RAS event and March 1 date-only paper deadline recorded; no assumed PaperCept hour.",
+        "sourceId": "iros-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Linked the 2027 website listed by IEEE RAS. Removed the UTC placeholder from the date-only paper deadline.",
         "sourceId": "iros-27"
       }
     ]
@@ -1501,6 +2133,971 @@
         "date": "2026-10-26",
         "note": "Added only Main Track dates and AoE deadline clock from the IJCAI 2027 organizer CFP; kept author-response start as date-only and special-track instructions separate.",
         "sourceId": "ijcai-27-main"
+      }
+    ]
+  },
+  {
+    "id": "icml-2027",
+    "conferenceId": "icml",
+    "year": 2027,
+    "location": "Rio de Janeiro, Brazil",
+    "meetingStart": "2027-07-31",
+    "meetingEnd": "2027-08-06",
+    "sourceId": "icml-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://icml.cc/Conferences/2027",
+    "websiteSourceId": "icml-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "icml-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2027-01-14T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-15T11:59:00.000Z",
+            "sourceId": "icml-27-cfp"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper and supplementary material",
+            "precision": "minute",
+            "original": "2027-01-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-23T11:59:00.000Z",
+            "sourceId": "icml-27-cfp"
+          },
+          {
+            "id": "first-stage",
+            "kind": "notification",
+            "title": "First-stage rejection notification",
+            "precision": "date",
+            "original": "2027-02-23"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final decisions",
+            "precision": "date",
+            "original": "2027-05-03"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-28T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-29T11:59:00.000Z",
+            "sourceId": "icml-27-authors"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop Proposals",
+        "sourceId": "icml-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Workshop application deadline",
+            "precision": "date",
+            "original": "2027-01-29",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-02-26"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Added the 2027 meeting and author schedule separately from 2026. OpenReview account creation by December 31, 2026 is recommended.",
+        "sourceId": "icml-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Abstract and paper deadlines are 23:59 AoE. Pay the submission fee or obtain a waiver by January 28 AoE to avoid desk rejection.",
+        "sourceId": "icml-27-cfp"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Accepted papers require a presentation questionnaire by May 11 and camera-ready submission by May 28, both at 23:59 AoE.",
+        "sourceId": "icml-27-authors"
+      }
+    ]
+  },
+  {
+    "id": "uai-2027",
+    "conferenceId": "uai",
+    "year": 2027,
+    "location": "Toronto, Canada",
+    "meetingStart": "2027-08-16",
+    "meetingEnd": "2027-08-20",
+    "sourceId": "uai-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://auai.org/uai2027/",
+    "websiteSourceId": "uai-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "uai-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Paper and supplementary material",
+            "precision": "minute",
+            "original": "2027-02-26T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-02-27T11:59:00.000Z"
+          },
+          {
+            "id": "review",
+            "kind": "review",
+            "title": "Reviews released",
+            "precision": "minute",
+            "original": "2027-04-23T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-24T11:59:00.000Z"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author discussion opens",
+            "precision": "date",
+            "original": "2027-04-23",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author discussion closes",
+            "precision": "minute",
+            "original": "2027-05-07T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-08T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "minute",
+            "original": "2027-06-01T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-06-02T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-07-08T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-07-09T11:59:00.000Z"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Added the paper schedule, including the shared supplementary deadline and response window.",
+        "sourceId": "uai-27"
+      }
+    ]
+  },
+  {
+    "id": "colt-2027",
+    "conferenceId": "colt",
+    "year": 2027,
+    "location": "Tokyo, Japan",
+    "meetingStart": "2027-06-28",
+    "meetingEnd": "2027-07-02",
+    "sourceId": "colt-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://learningtheory.org/colt2027/",
+    "websiteSourceId": "colt-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "colt-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-01-29",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification (on or before this date)",
+            "precision": "date",
+            "original": "2027-05-03"
+          }
+        ],
+        "pending": [
+          "Final rebuttal window"
+        ]
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Submission is labeled AoE without an exact time. The rebuttal window is tentative.",
+        "sourceId": "colt-27"
+      }
+    ]
+  },
+  {
+    "id": "icme-2027",
+    "conferenceId": "icme",
+    "year": 2027,
+    "location": "Xiamen, China",
+    "meetingStart": "2027-07-13",
+    "meetingEnd": "2027-07-17",
+    "sourceId": "icme-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2027.ieeeicme.org/",
+    "websiteSourceId": "icme-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Regular and Special Session Papers",
+        "sourceId": "icme-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Regular and special session paper submission",
+            "precision": "date",
+            "original": "2027-01-10"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-02-26"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-03-04"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-03-24"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-05-10"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The regular-paper calendar does not give a clock time. Time zones from other calls were not applied.",
+        "sourceId": "icme-27"
+      }
+    ]
+  },
+  {
+    "id": "icip-2027",
+    "conferenceId": "icip",
+    "year": 2027,
+    "location": "Singapore",
+    "meetingStart": "2027-11-29",
+    "meetingEnd": "2027-12-03",
+    "sourceId": "icip-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2027.ieeeicip.org/",
+    "websiteSourceId": "icip-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Regular and Special Session Papers",
+        "sourceId": "icip-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Regular and special session paper submission",
+            "precision": "minute",
+            "original": "2027-03-31T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-01T11:59:00.000Z"
+          },
+          {
+            "id": "review",
+            "kind": "review",
+            "title": "Reviews released",
+            "precision": "date",
+            "original": "2027-06-25",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "rebuttal",
+            "kind": "rebuttal",
+            "title": "Author response deadline",
+            "precision": "minute",
+            "original": "2027-07-07T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-07-08T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-08-06",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-08-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-08-12T11:59:00.000Z"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Added regular papers and special sessions. The journal track uses a separate schedule.",
+        "sourceId": "icip-27"
+      }
+    ]
+  },
+  {
+    "id": "sigir-2027",
+    "conferenceId": "sigir",
+    "year": 2027,
+    "location": "San Jose, CA, USA",
+    "meetingStart": "2027-07-19",
+    "meetingEnd": "2027-07-24",
+    "sourceId": "sigir-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://sigir2027.org/",
+    "websiteSourceId": "sigir-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Full Papers",
+        "sourceId": "sigir-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "date",
+            "original": "2027-01-14",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-01-21",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-04-05",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-04-30",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The full-paper CFP lists dates in AoE without a clock time.",
+        "sourceId": "sigir-27"
+      }
+    ]
+  },
+  {
+    "id": "acm-mm-2027",
+    "conferenceId": "acm-mm",
+    "year": 2027,
+    "location": "Hong Kong, China",
+    "meetingStart": "2027-11-08",
+    "meetingEnd": "2027-11-12",
+    "sourceId": "acm-mm-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://2027.acmmm.org/",
+    "websiteSourceId": "acm-mm-27",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "acm-mm-27",
+        "events": [],
+        "pending": [
+          "Main paper submission schedule"
+        ]
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Added only the announced meeting dates and location.",
+        "sourceId": "acm-mm-27"
+      }
+    ]
+  },
+  {
+    "id": "ecai-2027",
+    "conferenceId": "ecai",
+    "year": 2027,
+    "location": "Athens, Greece",
+    "meetingStart": "2027-10-02",
+    "meetingEnd": "2027-10-07",
+    "sourceId": "ecai-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://ecai2027.org/",
+    "websiteSourceId": "ecai-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Track",
+        "sourceId": "ecai-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Mandatory abstract and keywords",
+            "precision": "minute",
+            "original": "2027-04-26T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-27T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-04-30T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-01T11:59:00.000Z"
+          },
+          {
+            "id": "phase-1",
+            "kind": "notification",
+            "title": "Phase 1 notification",
+            "precision": "date",
+            "original": "2027-06-11",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-06-26",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-06-30",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Final notification",
+            "precision": "date",
+            "original": "2027-07-16",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Mandatory abstract registration and the full paper are separate deadlines.",
+        "sourceId": "ecai-27"
+      }
+    ]
+  },
+  {
+    "id": "gecco-2027",
+    "conferenceId": "gecco",
+    "year": 2027,
+    "location": "Kraków, Poland",
+    "meetingStart": "2027-07-12",
+    "meetingEnd": "2027-07-16",
+    "sourceId": "gecco-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://gecco-2027.sigevo.org/",
+    "websiteSourceId": "gecco-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Full Papers",
+        "sourceId": "gecco-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Mandatory abstract submission",
+            "precision": "date",
+            "original": "2027-01-18"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-01-25"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-03-19"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-04-09"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "poster",
+        "name": "Poster-Only Papers",
+        "sourceId": "gecco-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Poster-only paper submission",
+            "precision": "date",
+            "original": "2027-01-25"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-03-19"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-04-09"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "Abstract registration is mandatory for full papers only. The CFP gives dates without times.",
+        "sourceId": "gecco-27"
+      }
+    ]
+  },
+  {
+    "id": "ieee-cec-2027",
+    "conferenceId": "ieee-cec",
+    "year": 2027,
+    "location": "Edinburgh, Scotland, UK",
+    "meetingStart": "2027-07-25",
+    "meetingEnd": "2027-07-28",
+    "sourceId": "ieee-cec-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://ieeecec.org/2027",
+    "websiteSourceId": "ieee-cec-27",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Full Papers",
+        "sourceId": "ieee-cec-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-02-28"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-04-07"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-05-01"
+          }
+        ],
+        "pending": []
+      },
+      {
+        "id": "short",
+        "name": "Short Papers",
+        "sourceId": "ieee-cec-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Short paper submission",
+            "precision": "date",
+            "original": "2027-03-15"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-04-07"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-05-01"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The annual calendar lists separate dates for full and short papers without clock times.",
+        "sourceId": "ieee-cec-27"
+      }
+    ]
+  },
+  {
+    "id": "icmr-2027",
+    "conferenceId": "icmr",
+    "year": 2027,
+    "location": "Singapore",
+    "meetingStart": "2027-06-07",
+    "meetingEnd": "2027-06-10",
+    "sourceId": "icmr-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://www.icmr2027.org/",
+    "websiteSourceId": "icmr-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Regular Papers (Full and Short)",
+        "sourceId": "icmr-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Regular paper submission",
+            "precision": "minute",
+            "original": "2027-01-31T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-02-01T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "minute",
+            "original": "2027-04-01T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-02T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready and author registration",
+            "precision": "minute",
+            "original": "2027-04-10T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-11T11:59:00.000Z",
+            "sourceId": "icmr-27-dates"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The call states 23:59:59 AoE for all dates. The displayed clock is truncated to minute precision.",
+        "sourceId": "icmr-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Included the final-paper deadline and confirmed meeting dates from the ICMR schedule.",
+        "sourceId": "icmr-27-dates"
+      }
+    ]
+  },
+  {
+    "id": "icaps-2027",
+    "conferenceId": "icaps",
+    "year": 2027,
+    "location": "Columbia, SC, USA",
+    "meetingStart": "2027-06-27",
+    "meetingEnd": "2027-07-02",
+    "sourceId": "icaps-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://icaps27.icaps-conference.org/",
+    "websiteSourceId": "icaps-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "icaps-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "date",
+            "original": "2026-12-07",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2026-12-14",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-opens",
+            "kind": "rebuttal",
+            "title": "Author response opens",
+            "precision": "date",
+            "original": "2027-02-19",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "response-closes",
+            "kind": "rebuttal",
+            "title": "Author response closes",
+            "precision": "date",
+            "original": "2027-02-23",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-03-19",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The organizer specifies UTC−12 without a clock time. Submissions were in the preceding calendar year.",
+        "sourceId": "icaps-27"
+      }
+    ]
+  },
+  {
+    "id": "aistats-2027",
+    "conferenceId": "aistats",
+    "year": 2027,
+    "location": "Montréal, Canada",
+    "meetingStart": "2027-05-03",
+    "meetingEnd": "2027-05-06",
+    "sourceId": "aistats-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://aistats.org/aistats2027/",
+    "websiteSourceId": "aistats-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "aistats-27",
+        "events": [
+          {
+            "id": "abstract",
+            "kind": "abstract",
+            "title": "Abstract submission",
+            "precision": "minute",
+            "original": "2026-09-29T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-09-30T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2026-10-06T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-10-07T11:59:00.000Z"
+          },
+          {
+            "id": "review",
+            "kind": "review",
+            "title": "Reviews released",
+            "precision": "minute",
+            "original": "2026-11-16T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-11-17T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "minute",
+            "original": "2027-01-20T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-21T11:59:00.000Z"
+          }
+        ],
+        "pending": [
+          "Camera-ready deadline"
+        ]
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The key dates page explicitly specifies end of day AoE for all dates. The final-paper deadline is unconfirmed.",
+        "sourceId": "aistats-27"
+      }
+    ]
+  },
+  {
+    "id": "inter-speech-2027",
+    "conferenceId": "inter-speech",
+    "year": 2027,
+    "location": "São Paulo, Brazil",
+    "meetingStart": "2027-08-29",
+    "meetingEnd": "2027-09-02",
+    "sourceId": "inter-speech-27",
+    "verifiedAt": "2026-12-26",
+    "website": "https://interspeech2027.org/",
+    "websiteSourceId": "inter-speech-27-home",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Main Conference",
+        "sourceId": "inter-speech-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Paper submission",
+            "precision": "date",
+            "original": "2027-02-09"
+          },
+          {
+            "id": "revision",
+            "kind": "revision",
+            "title": "Paper update",
+            "precision": "date",
+            "original": "2027-02-16"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Author notification",
+            "precision": "date",
+            "original": "2027-06-02"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "date",
+            "original": "2027-06-09"
+          }
+        ],
+        "pending": []
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-26",
+        "note": "The original submission and paper update are separate dates. No times are stated.",
+        "sourceId": "inter-speech-27"
+      },
+      {
+        "date": "2026-12-26",
+        "note": "Confirmed August 29–September 2 in São Paulo from the ISCA calendar.",
+        "sourceId": "inter-speech-27-meeting"
       }
     ]
   }

@@ -14,3 +14,4 @@ export function canonicalArxiv(entry:BibEntry):string;
 export function bibYear(entry:BibEntry):number|null;
 export function analyzeBibtex(parsed:ParsedBibtex):BibAnalysis;
 export function formatBibtex(parsed:ParsedBibtex,options?:{sort?:string;excluded?:number[]}):string;
+export function sortedBibtex(entries:BibEntry[],sort?:string):BibEntry[];

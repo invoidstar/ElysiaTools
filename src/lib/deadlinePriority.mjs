@@ -1,10 +1,10 @@
 /** Source-backed deadlines: distinguish main submissions from separate calls. */
-const submissionKinds=new Set(['abstract','paper','commitment','supplement','revision']);
+const submissionKinds=new Set(['abstract','paper']);
 export const isSubmissionEvent=event=>submissionKinds.has(event.kind);
 export const isPrimaryTrack=track=>{
   const id=String(track.id||'').toLowerCase();
   const name=String(track.name||'').toLowerCase();
-  if(/workshop|tutorial|industry|applied|arts?|demo|competition|community/.test(id+' '+name))
+  if(/workshop|tutorial|industry|applied|\barts?\b|demo|competition|community/.test(id+' '+name))
     return false;
   if(/^(main|papers|technical|research(?:-|$)|cycle[-_]\d)/.test(id))
     return true;
@@ -12,10 +12,21 @@ export const isPrimaryTrack=track=>{
 };
 export const dateSortMillis=event=>event.utc
   ? Date.parse(event.utc) : Date.parse(event.original+'T12:00:00Z');
-/* A day-only announcement has no official hour or timezone. 23:59 UTC is
- * used solely as a conservative comparison bound, never shown as an event. */
+// A date is a calendar day in the announced zone, never an invented deadline instant.
+// A missing zone keeps the day visible until that date has passed everywhere.
+const dayFormatters=new Map();
+function sourceDay(timezone, now){
+  const zone=timezone||'Etc/GMT+12';
+  let format=dayFormatters.get(zone);
+  if(!format){
+    format=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+    dayFormatters.set(zone,format);
+  }
+  const parts=format.formatToParts(now);
+  return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
+}
 export const isFutureDeadline=(event,now=Date.now())=> event.precision==='date'
-  ? Date.parse(event.original+'T23:59:59Z')>=now
+  ? event.original>=sourceDay(event.timezone,now)
   : Number.isFinite(dateSortMillis(event))&&dateSortMillis(event)>=now;
 export const hasUpcomingDeadline=(rows,now=Date.now())=>
   rows.some(row=>isSubmissionEvent(row.event)&&isFutureDeadline(row.event,now));

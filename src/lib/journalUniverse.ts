@@ -72,10 +72,12 @@ function decode(payload:Payload):Journal[] {
     });
     const prior=catalogue.get(id);
     if(prior){
-      const byKey=new Map<string,JournalIndicator>();
-      for(const m of [...prior.indicators,...metrics]){
-        byKey.set(m.system+'|'+m.year+'|'+(m.category||''),m);
-      }
+      // Older hand-curated examples must not enter the current JIF range,
+      // duplicate a primary division or override an annual subject.
+      const fallback=prior.indicators.filter(m =>
+        !metrics.some(current=>current.system===m.system) &&
+        Object.values(codes).some(spec=>spec.system===m.system && spec.year===m.year)
+      );
       catalogue.set(id,{...prior,
         aliases:[...new Set([...(prior.aliases||[]),...(aliases||[])])],
         extraIssns:[...new Set([...(prior.extraIssns||[]),...(extraIssns||[])])],
@@ -87,7 +89,7 @@ function decode(payload:Payload):Journal[] {
         websiteSource:prior.website?'curated':(websiteSource==='doaj'||websiteSource==='openalex'?websiteSource:undefined),
         websiteReference:prior.website?null:(websiteReference||null),
         websiteMatch:prior.website?'curated':websiteMatch,
-        indicators:[...byKey.values()]});
+        indicators:[...metrics,...fallback]});
     }else{
       const subject=field||'其他 / 待分类';
       catalogue.set(id,{

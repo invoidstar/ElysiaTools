@@ -40,7 +40,7 @@ export interface DeadlineEvent {
   title: string;
   precision: Precision;
   original: string;
-  timezone: string;
+  timezone?: string | null;
   utc?: string;
   sourceId?: string;
 }
@@ -120,7 +120,9 @@ export interface AcademicState {
   conferences: string[];
   journals: string[];
   compare: string[];
-  savedFilters: Array<{ id: string; label: string; keyword: string; grade: string; field: string; status?: string; from?: string; to?: string }>;
+  notes: Record<string,string>;
+  reminderDays: number;
+  savedFilters: Array<{ id: string; label: string; keyword: string; grade: string; field: string; status?: string; from?: string; to?: string; historyOnly?: boolean; track?: string; scope?: string }>;
 }
 
 export interface DeadlineRow {

@@ -1,0 +1,22 @@
+.journal-explorer .filter-panel {
+  position: static;
+  display: block;
+  min-width: 0;
+}
+.journal-explorer .filter-panel .filter-label {margin: 14px 0 6px}
+.journal-explorer .history-check {margin: 16px 0; line-height: 1.5}
+.journal-explorer .jif-range {display:flex; align-items:center; gap:8px; font-size:11px; color:var(--muted)}
+.journal-explorer .jif-range input {min-width:0; flex:1}
+.journal-explorer .journal-sort {width:auto; max-width:100%; min-height:34px}
+.journal-explorer .journal-advanced {margin-top:14px; border-top:1px solid var(--line); padding-top:14px}
+.journal-explorer .journal-advanced summary {cursor:pointer; font-size:11px; font-weight:650; color:var(--primary)}
+.journal-explorer .journal-metric-preview.match-highlight {outline:1px solid var(--primary);outline-offset:1px}
+.journal-explorer .select-input {max-width:100%;text-overflow:ellipsis}
+.journal-explorer .journal-row .journal-publisher {overflow-wrap:anywhere}
+@media(min-width:581px) and (max-width:800px){
+  .journal-explorer .filter-panel {display:grid; grid-template-columns:minmax(100px,1fr) minmax(0,2fr); gap:8px 12px; align-items:center}
+  .journal-explorer .filter-panel .filter-label {margin:0}
+  .journal-explorer .filter-panel :is(.panel-title,.history-check,.filter-footnote,.journal-advanced) {grid-column:1/-1; margin:3px 0}
+  .journal-explorer .filter-panel .chip-choice {grid-column:auto}
+  .journal-explorer .journal-advanced .filter-label {margin:10px 0 6px}
+}

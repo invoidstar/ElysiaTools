@@ -43,7 +43,15 @@
 - PDF-based source monitoring no longer treats legitimate reports over 2 MB as automatically unreachable; a separate 24 MiB cap for official PDF evidence, a 16 MiB cap for large official accepted-paper catalogues, and regression tests guard bounded memory use.
 - Existing unresolved official-versus-institutional acceptance conflicts and private journal-data redistribution grants stay in human-review Issues, with no invented resolution.
 
-## Future candidates (not published as nonfunctional cards)
+## V1.9.0 · 2026-12-26
+
+- Expanded 17 editions to 31, 27 tracks to 51 and 109 events to 229. Added ICML and ICCV 2027 milestones, KDD second cycles and ACL commitment. Corrected NeurIPS 2026 from the final organizer release.
+- Built a [weekly discovery queue and daily monitor](SOURCE_MONITOR.md) with field-level evidence, persistent failure review and notification retries. Journal ratings stay fixed. Journal acceptance rates are reviewed independently.
+- Simplified home and catalogue pages. Added timezone-consistent range search, edition and track selection, saved filters, notes, calendar reminders, annual journal ID retention and backup previews.
+- Linked comparisons and CSV to loaded OpenAlex history and verified publisher disclosures. Preserved missing years, matched JCR subjects and fixed in-flight citation imports.
+- Added regressions for date boundaries, backup merging, ICS precision, source monitoring and multi-subject filters.
+
+## Next priorities
 
 1. LaTeX, Markdown and CSV table conversions — practical formatting transforms including academic three-line tables.
 2. Continued official conference annual website/CFP coverage and source review.

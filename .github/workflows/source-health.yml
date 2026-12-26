@@ -7,14 +7,15 @@ on:
       - 'data/**'
       - 'scripts/sync/check_sources.py'
       - 'scripts/sync/report_source_changes.py'
+      - 'scripts/sync/discover_editions.py'
       - '.github/workflows/source-health.yml'
   schedule:
-    - cron: '14 03 * * *'
+    - cron: '14 3 * * 1-6'
+    - cron: '14 3 * * 0'
   workflow_dispatch:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: elysiatools-official-sources-main
@@ -22,6 +23,10 @@ concurrency:
 
 jobs:
   verify:
+    permissions:
+      contents: read
+      issues: write
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -38,7 +43,9 @@ jobs:
             source-health-v4-main-
       - name: Compare verified official sources
         run: |
-          python3 scripts/sync/check_sources.py --baseline .cache/source-health/previous.json \
+          mode=()
+          if [ "${{ github.event.schedule }}" = "14 3 * * 1-6" ]; then mode+=(--daily); fi
+          python3 scripts/sync/check_sources.py "${mode[@]}" --baseline .cache/source-health/previous.json \
             --snapshot .cache/source-health/current.json \
             --output source-health-report.json --markdown source-health-report.md
           cat source-health-report.md >> "$GITHUB_STEP_SUMMARY"
@@ -47,14 +54,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/sync/report_source_changes.py source-health-report.json
-      - name: Copy latest successful observations
+      - name: Checkpoint observations and pending notifications
         if: always()
         run: |
           if [ -s .cache/source-health/current.json ]; then
             cp .cache/source-health/current.json .cache/source-health/previous.json
           fi
-      - name: Save successful fingerprints
-        if: always()
+      - name: Save fingerprints and delivery queue
+        if: always() && hashFiles('.cache/source-health/current.json') != ''
         uses: actions/cache/save@v4
         with:
           path: .cache/source-health/previous.json
@@ -68,3 +75,31 @@ jobs:
             source-health-report.json
             source-health-report.md
           if-no-files-found: warn
+
+  discover:
+    if: github.event.schedule != '14 3 * * 1-6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Find untracked editions and recently reported acceptance counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/discovery"
+          "$RUNNER_TEMP/discovery/bin/pip" install --quiet PyYAML==6.0.2
+          rev=$(git ls-remote https://github.com/ccfddl/ccf-deadlines.git refs/heads/main | cut -f1)
+          [[ "$rev" =~ ^[a-f0-9]{40}$ ]]
+          curl -fsSL --retry 2 --max-time 40 --max-filesize 25165824 \
+            "https://codeload.github.com/ccfddl/ccf-deadlines/tar.gz/$rev" -o "$RUNNER_TEMP/leads.tgz"
+          "$RUNNER_TEMP/discovery/bin/python" scripts/sync/discover_editions.py "$RUNNER_TEMP/leads.tgz" "$rev"
+          cat edition-candidates.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edition-candidates
+          path: |
+            edition-candidates.json
+            edition-candidates.md
+          retention-days: 21

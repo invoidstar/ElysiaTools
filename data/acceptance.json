@@ -11659,9 +11659,10 @@
     "year": 2026,
     "track": "Main Conference",
     "submissions": 30709,
-    "accepted": 7900,
-    "rate": 25.73,
-    "sourceId": "hist-neurips-2026-institution",
-    "note": "RIKEN AIP institutional reporting: 30,709 valid main-track PDF submissions and 7,900 accepted. Not independently confirmed by NeurIPS program committee; source type is institutional."
+    "accepted": 7899,
+    "rate": 25.72,
+    "sourceId": "hist-neurips-2026-official-fact-sheet",
+    "note": "NeurIPS 2026 final fact sheet, page 2. The organizer reports 7,899 accepted out of 30,709. This supersedes the earlier RIKEN AIP report of 7,900 (hist-neurips-2026-institution).",
+    "provenance": "official-verified"
   }
 ]

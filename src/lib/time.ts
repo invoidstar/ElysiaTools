@@ -24,7 +24,7 @@ export function prettyDate(day: string): string {
   return year + '.' + month + '.' + date;
 }
 export function displayEvent(event: DeadlineEvent, zone: ZoneChoice = 'local'): string {
-  if (event.precision === 'date') return prettyDate(event.original) + ' · 仅公布日期';
+  if (event.precision === 'date') return prettyDate(event.original) + (event.timezone ? ' · '+(event.timezone==='Etc/GMT+12'?'AoE':event.timezone) : '') + ' · 仅公布日期';
   if (!event.utc) return 'TBD';
   const formatter = new Intl.DateTimeFormat('zh-CN', {
     timeZone: zoneValue(zone), year: 'numeric', month: '2-digit', day: '2-digit',
@@ -33,7 +33,7 @@ export function displayEvent(event: DeadlineEvent, zone: ZoneChoice = 'local'): 
   return formatter.format(new Date(event.utc));
 }
 export function originalDate(event: DeadlineEvent): string {
-  if(event.precision==='date')return event.original+' · 仅公布日期（无具体时刻/时区）';
+  if(event.precision==='date')return event.original+' · 仅公布日期'+(event.timezone ? ' · '+(event.timezone==='Etc/GMT+12'?'AoE':event.timezone) : '（时区待定）');
   return event.original.replace('T', ' ') + (event.timezone === 'Etc/GMT+12' ? ' AoE (UTC−12)' : ' · ' + event.timezone);
 }
 export function countdown(event: DeadlineEvent, now = Date.now()): string {
@@ -47,6 +47,19 @@ export function countdown(event: DeadlineEvent, now = Date.now()): string {
   if (hours > 0) return hours + ' 小时';
   return Math.max(1, Math.ceil(diff / 60000)) + ' 分钟';
 }
+const formatters = new Map<string,Intl.DateTimeFormat>();
+export function dayInZone(instant: string | number, zone: ZoneChoice): string {
+  const timeZone = zoneValue(zone);
+  let format = formatters.get(timeZone);
+  if (!format) {
+    format = new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
+    formatters.set(timeZone, format);
+  }
+  const parts = format.formatToParts(new Date(instant));
+  return ['year','month','day'].map(k=>parts.find(p=>p.type===k)?.value).join('-');
+}
+export const eventDay = (event:DeadlineEvent,zone:ZoneChoice) =>
+  event.precision==='date' ? event.original : dayInZone(event.utc!,zone);
 export function monthKey(date: Date): string {
   return date.getFullYear() + '-' + String(date.getMonth() + 1).padStart(2, '0');
 }
