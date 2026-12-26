@@ -394,3 +394,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .comparison-modal .modal-foot .row{flex-wrap:wrap}
  .comparison-modal .modal-foot .secondary-button{padding:8px 10px}
 }
+@media(max-width:359px){
+ .header-inner .brand-copy strong{font-size:15px}
+ .header-inner .brand{gap:6px}
+ .header-actions .zone-picker{max-width:76px;padding:0 5px}
+ .header-actions .zone-picker select{width:61px}
+}
