@@ -11010,5 +11010,113 @@
     "kind": "official-cfp",
     "owner": "ACM SIGMOD/PODS",
     "verifiedAt": "2026-12-26"
+  },
+  {
+    "id": "iccv-27-cfp",
+    "title": "ICCV 2027 Call for Papers",
+    "url": "https://iccv.thecvf.com/Conferences/2027/CallForPapers",
+    "kind": "official-cfp",
+    "owner": "ICCV 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Separate supplementary deadline March 18, 2027 AoE; no explicit time. Enrollment and paper dates fixed."
+  },
+  {
+    "id": "ijcai-27-ai4science",
+    "title": "IJCAI 2027 CFP — AI4Science",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-ai4science/",
+    "kind": "official-cfp",
+    "owner": "IJCAI 2027 Organizing Committee",
+    "verifiedAt": "2026-12-28",
+    "note": "Track-specific dates, 23:59 AoE. No separate abstract date listed."
+  },
+  {
+    "id": "ijcai-27-ai-health",
+    "title": "IJCAI 2027 CFP — AI and Health",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-ai-and-health/",
+    "kind": "official-cfp",
+    "owner": "IJCAI 2027 Organizing Committee",
+    "verifiedAt": "2026-12-28",
+    "note": "Track-specific dates, 23:59 AoE. No separate abstract date listed."
+  },
+  {
+    "id": "ijcai-27-ai-arts",
+    "title": "IJCAI 2027 CFP — AI, the Arts and Creativity",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-ai-arts-and-creativity/",
+    "kind": "official-cfp",
+    "owner": "IJCAI 2027 Organizing Committee",
+    "verifiedAt": "2026-12-28",
+    "note": "Track-specific dates, 23:59 AoE. No separate abstract date listed."
+  },
+  {
+    "id": "ijcai-27-ai-social-good",
+    "title": "IJCAI 2027 CFP — AI for Social Good",
+    "url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-ai-for-social-good/",
+    "kind": "official-cfp",
+    "owner": "IJCAI 2027 Organizing Committee",
+    "verifiedAt": "2026-12-28",
+    "note": "Track-specific dates, 23:59 AoE. No separate abstract date listed."
+  },
+  {
+    "id": "aistats-27-j2c",
+    "title": "AISTATS 2027 Call for Journal-to-Conference Track",
+    "url": "https://virtual.aistats.org/Conferences/2027/CallForJournalTrack",
+    "kind": "official-cfp",
+    "owner": "AISTATS 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Existing eligible journal papers only; deadline firm, no new peer review; dates AoE without a clock."
+  },
+  {
+    "id": "uai-27-cfp",
+    "title": "UAI 2027 Call for Papers",
+    "url": "https://www.auai.org/uai2027/call_for_papers",
+    "kind": "official-cfp",
+    "owner": "UAI 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Opening January 25 at 23:59 AoE; suggested account creation date January 25 has no published clock."
+  },
+  {
+    "id": "nossdav-27",
+    "title": "NOSSDAV 2027 Official Call",
+    "url": "https://nossdav.org/2027/",
+    "kind": "official-cfp",
+    "owner": "NOSSDAV 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Dates listed as AoE without clock; independent workshop series."
+  },
+  {
+    "id": "ismb-27-proceedings",
+    "title": "ISMB/ECCB 2027 Call for Proceedings",
+    "url": "https://www.iscb.org/ismbeccb2027/call-for-submissions/proceedings",
+    "kind": "official-cfp",
+    "owner": "ISCB",
+    "verifiedAt": "2026-12-28",
+    "note": "Full papers due January 14 at 23:59 AoE, no extension; proceedings published in Bioinformatics."
+  },
+  {
+    "id": "ismb-27-home",
+    "title": "ISMB/ECCB 2027 annual website",
+    "url": "https://www.iscb.org/ismbeccb2027/home",
+    "kind": "official-cfp",
+    "owner": "ISCB",
+    "verifiedAt": "2026-12-28",
+    "note": "Official July 18–22 dates and Copenhagen venue."
+  },
+  {
+    "id": "icwsm-27",
+    "title": "ICWSM 2027 Submit",
+    "url": "https://www.icwsm.org/2027/submit/",
+    "kind": "official-cfp",
+    "owner": "ICWSM 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Three full-paper rounds; only January round for poster, demo and dataset papers. January R&R cannot be presented in 2027."
+  },
+  {
+    "id": "icwsm-27-home",
+    "title": "ICWSM 2027 annual website",
+    "url": "https://www.icwsm.org/2027/",
+    "kind": "official-cfp",
+    "owner": "ICWSM 2027",
+    "verifiedAt": "2026-12-28",
+    "note": "Edinburgh confirmed; exact meeting dates not yet published."
   }
 ]
