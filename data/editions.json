@@ -347,7 +347,7 @@
     "meetingStart": "2027-08-17",
     "meetingEnd": "2027-08-22",
     "sourceId": "acl-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "tracks": [
       {
         "id": "main",
@@ -361,6 +361,15 @@
             "timezone": "Etc/GMT+12",
             "utc": "2027-01-05T11:59:00.000Z",
             "id": "main-1"
+          },
+          {
+            "id": "reviewer-registration",
+            "kind": "preparation",
+            "title": "Reviewer registration for all authors",
+            "precision": "minute",
+            "original": "2027-01-06T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-07T11:59:00.000Z"
           },
           {
             "id": "response-opens",
@@ -421,6 +430,11 @@
       {
         "date": "2026-12-26",
         "note": "Added ARR response and review dates, ACL commitment, decision and final-paper deadline. The January ARR submission and March commitment are separate steps.",
+        "sourceId": "acl-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added author reviewer-registration deadline, distinct from ARR paper submission and commitment.",
         "sourceId": "acl-27"
       }
     ],
@@ -2954,7 +2968,7 @@
     "meetingStart": "2027-07-13",
     "meetingEnd": "2027-07-17",
     "sourceId": "icme-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://2027.ieeeicme.org/",
     "websiteSourceId": "icme-27-home",
     "tracks": [
@@ -2997,6 +3011,13 @@
             "title": "Camera-ready deadline",
             "precision": "date",
             "original": "2027-05-10"
+          },
+          {
+            "id": "author-registration",
+            "kind": "finalization",
+            "title": "Regular paper author registration",
+            "precision": "date",
+            "original": "2027-05-10"
           }
         ],
         "pending": [],
@@ -3007,6 +3028,11 @@
       {
         "date": "2026-12-26",
         "note": "The regular-paper calendar does not give a clock time. Time zones from other calls were not applied.",
+        "sourceId": "icme-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Regular-paper author registration and camera-ready are both May 10; separate milestones and date-only precision.",
         "sourceId": "icme-27"
       }
     ]
