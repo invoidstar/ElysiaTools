@@ -347,7 +347,7 @@
     "meetingStart": "2027-08-17",
     "meetingEnd": "2027-08-22",
     "sourceId": "acl-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "tracks": [
       {
         "id": "main",
@@ -361,6 +361,15 @@
             "timezone": "Etc/GMT+12",
             "utc": "2027-01-05T11:59:00.000Z",
             "id": "main-1"
+          },
+          {
+            "id": "reviewer-registration",
+            "kind": "preparation",
+            "title": "Reviewer registration for all authors",
+            "precision": "minute",
+            "original": "2027-01-06T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-07T11:59:00.000Z"
           },
           {
             "id": "response-opens",
@@ -421,6 +430,11 @@
       {
         "date": "2026-12-26",
         "note": "Added ARR response and review dates, ACL commitment, decision and final-paper deadline. The January ARR submission and March commitment are separate steps.",
+        "sourceId": "acl-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added author reviewer-registration deadline, distinct from ARR paper submission and commitment.",
         "sourceId": "acl-27"
       }
     ],
@@ -2120,7 +2134,7 @@
     "meetingStart": "2027-10-03",
     "meetingEnd": "2027-10-07",
     "sourceId": "iccv-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://iccv.thecvf.com/Conferences/2027",
     "websiteSourceId": "iccv-27",
     "tracks": [
@@ -2144,6 +2158,15 @@
             "precision": "date",
             "original": "2027-03-11",
             "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "supplement",
+            "kind": "supplement",
+            "title": "Supplementary materials submission",
+            "precision": "date",
+            "original": "2027-03-18",
+            "timezone": "Etc/GMT+12",
+            "sourceId": "iccv-27-cfp"
           },
           {
             "id": "review",
@@ -2247,6 +2270,11 @@
         "date": "2026-12-26",
         "note": "Replaced the pending paper deadlines with published enrollment, submission, review, rebuttal, decision and final-paper dates. Workshop proposals and demos have their own tracks.",
         "sourceId": "iccv-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added separate March 18 supplementary-material deadline, date-only AoE. Enrollment and paper deadlines are explicitly fixed.",
+        "sourceId": "iccv-27-cfp"
       }
     ]
   },
@@ -2302,7 +2330,7 @@
     "meetingStart": "2027-08-07",
     "meetingEnd": "2027-08-13",
     "sourceId": "ijcai-27-main",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://2027.ijcai.org/",
     "websiteSourceId": "ijcai-27-main",
     "tracks": [
@@ -2321,6 +2349,15 @@
             "utc": "2027-01-05T11:59:00.000Z"
           },
           {
+            "id": "author-info",
+            "kind": "preparation",
+            "title": "Author information deadline",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
             "id": "main-paper",
             "kind": "paper",
             "title": "Main-track full paper submission (incl. appendix)",
@@ -2328,6 +2365,15 @@
             "original": "2027-01-11T23:59",
             "timezone": "Etc/GMT+12",
             "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "non-primary-payment",
+            "kind": "payment",
+            "title": "Non-primary paper payment deadline",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z"
           },
           {
             "id": "summary-reject",
@@ -2372,10 +2418,224 @@
             "utc": "2027-05-08T11:59:00.000Z"
           }
         ],
-        "pending": [
-          "Special tracks publish separate calls. Their CFP states the same overall deadlines; review specific submission instructions on each official track page."
-        ],
+        "pending": [],
         "role": "primary"
+      },
+      {
+        "id": "ai4science",
+        "name": "AI4Science",
+        "sourceId": "ijcai-27-ai4science",
+        "events": [
+          {
+            "id": "author-info",
+            "kind": "preparation",
+            "title": "Author information deadline",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "payment",
+            "kind": "payment",
+            "title": "Non-primary paper payment deadline",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Paper notification",
+            "precision": "minute",
+            "original": "2027-04-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-22T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-24T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-25T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "ai-health",
+        "name": "AI and Health",
+        "sourceId": "ijcai-27-ai-health",
+        "events": [
+          {
+            "id": "author-info",
+            "kind": "preparation",
+            "title": "Author information deadline",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "payment",
+            "kind": "payment",
+            "title": "Non-primary paper payment deadline",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Paper notification",
+            "precision": "minute",
+            "original": "2027-04-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-22T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-06-01T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-06-02T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "ai-arts",
+        "name": "AI, the Arts and Creativity",
+        "sourceId": "ijcai-27-ai-arts",
+        "events": [
+          {
+            "id": "author-info",
+            "kind": "preparation",
+            "title": "Author information deadline",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "payment",
+            "kind": "payment",
+            "title": "Non-primary paper payment deadline",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Paper notification",
+            "precision": "minute",
+            "original": "2027-04-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-22T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-06-01T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-06-02T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "ai-social-good",
+        "name": "AI for Social Good",
+        "sourceId": "ijcai-27-ai-social-good",
+        "events": [
+          {
+            "id": "author-info",
+            "kind": "preparation",
+            "title": "Author information deadline",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-11T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-12T11:59:00.000Z"
+          },
+          {
+            "id": "payment",
+            "kind": "payment",
+            "title": "Non-primary paper payment deadline",
+            "precision": "minute",
+            "original": "2027-01-18T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-19T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Paper notification",
+            "precision": "minute",
+            "original": "2027-04-21T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-04-22T11:59:00.000Z"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready deadline",
+            "precision": "minute",
+            "original": "2027-05-28T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-05-29T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "special"
       }
     ],
     "changeLog": [
@@ -2383,6 +2643,31 @@
         "date": "2026-10-26",
         "note": "Added only Main Track dates and AoE deadline clock from the IJCAI 2027 organizer CFP; kept author-response start as date-only and special-track instructions separate.",
         "sourceId": "ijcai-27-main"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added main-track author-information and non-primary paper payment deadlines; special-track CFPs independently confirm different final-copy dates and omit the main-track abstract milestone.",
+        "sourceId": "ijcai-27-main"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added independent AI4Science track; final-copy date 2027-05-24.",
+        "sourceId": "ijcai-27-ai4science"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added independent AI and Health track; final-copy date 2027-06-01.",
+        "sourceId": "ijcai-27-ai-health"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added independent AI, the Arts and Creativity track; final-copy date 2027-06-01.",
+        "sourceId": "ijcai-27-ai-arts"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added independent AI for Social Good track; final-copy date 2027-05-28.",
+        "sourceId": "ijcai-27-ai-social-good"
       }
     ]
   },
@@ -2530,7 +2815,7 @@
     "meetingStart": "2027-08-16",
     "meetingEnd": "2027-08-20",
     "sourceId": "uai-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://auai.org/uai2027/",
     "websiteSourceId": "uai-27-home",
     "tracks": [
@@ -2539,6 +2824,24 @@
         "name": "Main Conference",
         "sourceId": "uai-27",
         "events": [
+          {
+            "id": "account",
+            "kind": "preparation",
+            "title": "Suggested OpenReview account creation (not a hard deadline)",
+            "precision": "date",
+            "original": "2027-01-25",
+            "sourceId": "uai-27-cfp"
+          },
+          {
+            "id": "open",
+            "kind": "preparation",
+            "title": "Paper submission opens",
+            "precision": "minute",
+            "original": "2027-01-25T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-26T11:59:00.000Z",
+            "sourceId": "uai-27-cfp"
+          },
           {
             "id": "paper",
             "kind": "paper",
@@ -2602,6 +2905,11 @@
         "date": "2026-12-26",
         "note": "Added the paper schedule, including the shared supplementary deadline and response window.",
         "sourceId": "uai-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added submission opening and suggested OpenReview account creation date.",
+        "sourceId": "uai-27-cfp"
       }
     ]
   },
@@ -2660,7 +2968,7 @@
     "meetingStart": "2027-07-13",
     "meetingEnd": "2027-07-17",
     "sourceId": "icme-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://2027.ieeeicme.org/",
     "websiteSourceId": "icme-27-home",
     "tracks": [
@@ -2703,6 +3011,13 @@
             "title": "Camera-ready deadline",
             "precision": "date",
             "original": "2027-05-10"
+          },
+          {
+            "id": "author-registration",
+            "kind": "finalization",
+            "title": "Regular paper author registration",
+            "precision": "date",
+            "original": "2027-05-10"
           }
         ],
         "pending": [],
@@ -2713,6 +3028,11 @@
       {
         "date": "2026-12-26",
         "note": "The regular-paper calendar does not give a clock time. Time zones from other calls were not applied.",
+        "sourceId": "icme-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Regular-paper author registration and camera-ready are both May 10; separate milestones and date-only precision.",
         "sourceId": "icme-27"
       }
     ]
@@ -3276,7 +3596,7 @@
     "meetingStart": "2027-05-03",
     "meetingEnd": "2027-05-06",
     "sourceId": "aistats-27",
-    "verifiedAt": "2026-12-26",
+    "verifiedAt": "2026-12-28",
     "website": "https://aistats.org/aistats2027/",
     "websiteSourceId": "aistats-27-home",
     "tracks": [
@@ -3326,6 +3646,31 @@
           "Camera-ready deadline"
         ],
         "role": "primary"
+      },
+      {
+        "id": "journal-to-conference",
+        "name": "Journal-to-Conference (eligible journal papers)",
+        "sourceId": "aistats-27-j2c",
+        "events": [
+          {
+            "id": "application",
+            "kind": "paper",
+            "title": "Journal-to-Conference presentation request",
+            "precision": "date",
+            "original": "2027-01-18",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "decision",
+            "kind": "notification",
+            "title": "Decision by this date",
+            "precision": "date",
+            "original": "2027-01-24",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "special"
       }
     ],
     "changeLog": [
@@ -3333,6 +3678,11 @@
         "date": "2026-12-26",
         "note": "The key dates page explicitly specifies end of day AoE for all dates. The final-paper deadline is unconfirmed.",
         "sourceId": "aistats-27"
+      },
+      {
+        "date": "2026-12-28",
+        "note": "Added journal-to-conference application and decision deadlines, separate from new research paper submissions.",
+        "sourceId": "aistats-27-j2c"
       }
     ]
   },
@@ -11872,6 +12222,310 @@
         "date": "2026-12-26",
         "note": "按官方日期分轮记录摘要、论文与修订截止，录用通知不补时刻。SIGMOD 与 PODS 单独收录。",
         "sourceId": "pods-28"
+      }
+    ]
+  },
+  {
+    "id": "nossdav-2027",
+    "conferenceId": "nossdav",
+    "year": 2027,
+    "location": "Ghent, Belgium",
+    "meetingStart": "2027-04-02",
+    "meetingEnd": "2027-04-02",
+    "sourceId": "nossdav-27",
+    "verifiedAt": "2026-12-28",
+    "website": "https://nossdav.org/2027/",
+    "websiteSourceId": "nossdav-27",
+    "tracks": [
+      {
+        "id": "main",
+        "name": "Full Papers",
+        "sourceId": "nossdav-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "date",
+            "original": "2027-01-11",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Acceptance notification",
+            "precision": "date",
+            "original": "2027-02-01",
+            "timezone": "Etc/GMT+12"
+          },
+          {
+            "id": "camera-ready",
+            "kind": "camera-ready",
+            "title": "Camera-ready",
+            "precision": "date",
+            "original": "2027-02-19",
+            "timezone": "Etc/GMT+12"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-28",
+        "note": "Added official annual workshop schedule; no invented clock.",
+        "sourceId": "nossdav-27"
+      }
+    ]
+  },
+  {
+    "id": "ismb-2027",
+    "conferenceId": "ismb",
+    "year": 2027,
+    "location": "Copenhagen, Denmark",
+    "meetingStart": "2027-07-18",
+    "meetingEnd": "2027-07-22",
+    "sourceId": "ismb-27-proceedings",
+    "verifiedAt": "2026-12-28",
+    "website": "https://www.iscb.org/ismbeccb2027/home",
+    "websiteSourceId": "ismb-27-home",
+    "tracks": [
+      {
+        "id": "proceedings",
+        "name": "Proceedings Papers",
+        "sourceId": "ismb-27-proceedings",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Proceedings full paper submission",
+            "precision": "minute",
+            "original": "2027-01-14T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-15T11:59:00.000Z"
+          }
+        ],
+        "pending": [
+          "Additional decision, revision and other track dates require separate official verification."
+        ],
+        "role": "primary"
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-28",
+        "note": "Added confirmed proceedings submission and annual meeting dates.",
+        "sourceId": "ismb-27-proceedings"
+      }
+    ]
+  },
+  {
+    "id": "icwsm-2027",
+    "conferenceId": "icwsm",
+    "year": 2027,
+    "location": "Edinburgh, Scotland, UK",
+    "meetingStart": null,
+    "meetingEnd": null,
+    "sourceId": "icwsm-27",
+    "verifiedAt": "2026-12-28",
+    "website": "https://www.icwsm.org/2027/",
+    "websiteSourceId": "icwsm-27-home",
+    "tracks": [
+      {
+        "id": "round-1",
+        "name": "Full Papers — May 2026 round",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2026-05-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-05-16T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      },
+      {
+        "id": "round-2",
+        "name": "Full Papers — September 2026 round",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2026-09-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2026-09-16T11:59:00.000Z"
+          }
+        ],
+        "pending": [],
+        "role": "primary"
+      },
+      {
+        "id": "round-3",
+        "name": "Full Papers — January 2027 round",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Full paper submission",
+            "precision": "minute",
+            "original": "2027-01-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-16T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-03-15"
+          }
+        ],
+        "pending": [
+          "January R&R decisions cannot be presented at ICWSM 2027."
+        ],
+        "role": "primary"
+      },
+      {
+        "id": "poster",
+        "name": "Poster Papers",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Poster Papers submission",
+            "precision": "minute",
+            "original": "2027-01-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-16T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-03-15"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "demo",
+        "name": "Demo Papers",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Demo Papers submission",
+            "precision": "minute",
+            "original": "2027-01-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-16T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-03-15"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "dataset",
+        "name": "Dataset Papers",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Dataset Papers submission",
+            "precision": "minute",
+            "original": "2027-01-15T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-16T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-03-15"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "workshop",
+        "name": "Workshop Proposals",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Workshop Proposals submission",
+            "precision": "minute",
+            "original": "2027-01-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-23T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-02-02"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      },
+      {
+        "id": "tutorial",
+        "name": "Tutorial Proposals",
+        "sourceId": "icwsm-27",
+        "events": [
+          {
+            "id": "paper",
+            "kind": "paper",
+            "title": "Tutorial Proposals submission",
+            "precision": "minute",
+            "original": "2027-01-22T23:59",
+            "timezone": "Etc/GMT+12",
+            "utc": "2027-01-23T11:59:00.000Z"
+          },
+          {
+            "id": "notification",
+            "kind": "notification",
+            "title": "Notification",
+            "precision": "date",
+            "original": "2027-02-12"
+          }
+        ],
+        "pending": [],
+        "role": "special"
+      }
+    ],
+    "changeLog": [
+      {
+        "date": "2026-12-28",
+        "note": "Added three distinct full-paper rounds and independent January-only tracks. Exact meeting days remain pending.",
+        "sourceId": "icwsm-27"
       }
     ]
   }

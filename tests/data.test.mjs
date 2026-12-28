@@ -314,8 +314,10 @@ test('IJCAI 2027 Main Track preserves organizer AoE deadline and separate non-pa
   const source=load('sources.json').find(s=>s.id==='ijcai-27-main');
   assert.equal(source?.kind,'official-cfp');
   const e=editions.find(e=>e.id==='ijcai-2027');
-  assert.ok(e&&e.tracks.length===1);
-  const main=e.tracks[0];
+  assert.ok(e);
+  const main=e.tracks.find(t=>t.id==='main');
+  assert.equal(main.role,'primary');
+  assert.equal(e.tracks.filter(t=>t.role==='primary').length,1);
   const abstract=main.events.find(ev=>ev.kind==='abstract');
   const paper=main.events.find(ev=>ev.kind==='paper');
   assert.equal(abstract.original,'2027-01-04T23:59');
@@ -420,4 +422,39 @@ test('ACL commitment, NAACL Demo extension and SIGGRAPH conflicts stay on the co
   const technical = editions.find(e => e.id === 'siggraph-2027').tracks.find(t => t.id === 'technical');
   const conflicts = technical.events.filter(ev => /conflict/i.test(ev.title));
   assert.deepEqual(conflicts.map(ev => ev.utc), ['2027-01-29T22:00:00.000Z']);
+});
+
+test('IJCAI 2027 special tracks use independent CFPs and distinct camera-ready dates',()=>{
+  const sources=load('sources.json');
+  const e=editions.find(e=>e.id==='ijcai-2027');
+  const main=e.tracks.find(t=>t.id==='main');
+  assert.equal(main.events.find(ev=>ev.id==='author-info').original,'2027-01-11T23:59');
+  assert.equal(main.events.find(ev=>ev.id==='non-primary-payment').kind,'payment');
+  for(const [id,final] of [['ai4science','2027-05-24'],['ai-health','2027-06-01'],['ai-arts','2027-06-01'],['ai-social-good','2027-05-28']]){
+    const t=e.tracks.find(t=>t.id===id);
+    assert.equal(t.role,'special');
+    assert.equal(sources.find(s=>s.id===t.sourceId).kind,'official-cfp');
+    assert.notEqual(t.sourceId,main.sourceId);
+    assert.equal(t.events.find(ev=>ev.kind==='camera-ready').original,final+'T23:59');
+    assert.equal(t.events.find(ev=>ev.kind==='paper').original,'2027-01-11T23:59');
+    assert.ok(!t.events.some(ev=>ev.kind==='abstract'));
+  }
+});
+test('ICCV supplementary deadline is independent and date-only',()=>{
+  const e=editions.find(e=>e.id==='iccv-2027');
+  const event=e.tracks.find(t=>t.id==='main').events.find(ev=>ev.kind==='supplement');
+  assert.equal(event.original,'2027-03-18');
+  assert.equal(event.precision,'date');
+  assert.equal(event.timezone,'Etc/GMT+12');
+  assert.equal(event.utc,undefined);
+  assert.equal(event.sourceId,'iccv-27-cfp');
+});
+test('AISTATS journal presentation and ICWSM rounds stay separate from primary paper deadlines',()=>{
+  const j=editions.find(e=>e.id==='aistats-2027').tracks.find(t=>t.id==='journal-to-conference');
+  assert.equal(j.role,'special');
+  assert.equal(j.events[0].original,'2027-01-18');
+  assert.equal(j.events[0].utc,undefined);
+  const w=editions.find(e=>e.id==='icwsm-2027');
+  assert.deepEqual(w.tracks.filter(t=>t.role==='primary').map(t=>t.events.find(ev=>ev.kind==='paper').original),['2026-05-15T23:59','2026-09-15T23:59','2027-01-15T23:59']);
+  assert.equal(w.tracks.find(t=>t.id==='workshop').role,'special');
 });
